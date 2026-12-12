@@ -114,6 +114,16 @@ test('the Eastern Sea can be played from the dive to the end of Area 3', async (
     await pressAt(x, y, dir, what);
     assert.ok(get('S.friends').includes(id), `${id} is your friend: ${what}`);
   }
+  async function doCalls(what){   // Which one? (the call step): to the one called each time, and A at it, till it's over
+    for (let i = 0; i < 20 && get('!!callingHere()'); i++){
+      const at = get(`(c => { const t = c.things.find(t => !c.done.includes(t.k) && t.word === c.now);
+        if (t.at) return t.at; if (t.who){ const n = NPCS.find(n => n.id === t.who); return [n.x, n.y]; }
+        const o = outHere().find(o => o.a.id === t.animal && o.friend && o.colour === t.colour); return [o.x, o.y]; })(callingHere())`);
+      const [x, y, dir] = beside(at[0], at[1]);
+      await pressAt(x, y, dir, `${what}: ${get('callingHere().now')}`);
+    }
+    assert.ok(!get('callingHere()'), `${what}: all done`);
+  }
   async function through(x, y, to, what){   // into the way at x, y (the place you're in), and on to the next place
     await stepOn(x, y, what);
     assert.equal(get('PLACE'), to, `${what}: in ${to}`);
@@ -139,6 +149,7 @@ test('the Eastern Sea can be played from the dive to the end of Area 3', async (
   }
   assert.equal(area().starFriends, 5, 'all five starfish');
   await talkTo('turtle', 'telling the turtle: all five starfish');
+  await doCalls('the starfish the turtle calls');
   assert.equal(area().turtle, 3);
 
   // The seaweed forest: the turtle's 小心！ and your first shark; the octopus and its feet
@@ -207,7 +218,8 @@ test('the Eastern Sea can be played from the dive to the end of Area 3', async (
   await pressAt(5, 3, 'up', 'beating the drum', 1);
   await pressAt(10, 3, 'up', 'ringing the bell: 钟');
   assert.equal(area().gifts, 3);
-  for (const k of ['southKing', 'westKing', 'northKing']) await talkTo(k, `the gift of the ${k}`);
+  await doCalls('the gifts the Dragon King calls out');
+  for (const [k, done] of [['southKing', 'south'], ['westKing', 'west'], ['northKing', 'north']]) if (!area()[done]) await talkTo(k, `the gift of the ${k}`);   // (any he didn't call)
   assert.equal(area().gifts, 4);
   assert.ok(get('["金色 的 帽子", "金色 的 衣服", "白色 的 鞋"].every(w => wearing(w))'), 'in the dragon kings’ gifts');
 

@@ -198,7 +198,8 @@ test('the human world can be played from sailing in to the end of Area 2', async
   const BY_HAND = {
     a2fishAsk: () => doPrompt('Fish', 'a fish for the fisherman'),
     c1fetch: doFetch, c1chore: doFetch,
-    a2birds: () => { if (get('PLACE') !== 'fields') return goPlace('fields', 'to the farmer’s birds'); const b = someone("n.look === 'bird' && n.shoo"); assert.ok(b, 'a bird on the rice'); return doAt(b[1], b[2], 'shooing a bird off the rice'); },
+    c1sweepCall: () => { const at = get('(c => c.things.find(t => !c.done.includes(t.k) && t.word === c.now).at)(callingHere())'); return doAt(at[0], at[1], 'sweeping the heap on the side the senior pupil calls'); },
+    a2birds: () => { if (get('PLACE') !== 'fields') return goPlace('fields', 'to the farmer’s birds'); const b = someone("n.look === 'bird' && n.shoo && (!callingHere() || n.colour === callingHere().now)"); /* (the one the farmer calls) */ assert.ok(b, 'a bird on the rice'); return doAt(b[1], b[2], 'shooing a bird off the rice'); },
     a2hide: () => {   // hide and seek: where the child said
       if (get('PLACE') !== get('HIDE.place')) return goPlace(get('HIDE.place'), 'back to hide and seek');
       const [x, y] = get('hideSpot(hideState().spot).at[0]');

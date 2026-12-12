@@ -63,16 +63,16 @@ const CAVE_MAP = [
   "RRKKKKKKKKKHHHHHHHKKKKKWWKKKRR",
   "RRKKYKyKyKKHHHHHHHKMKKKWWKKKRR",
   "RRkkkFkkkkjHHHHHHHkkksssssskRR",
+  "RRkkkkk###l######l###sssssskRR",
   "RRkkkkk##############sssssskRR",
-  "RRkkkkk##############sssssskRR",
-  "RRkQkkk##l######El###ssmssskRR",
+  "RRkQkkk#########E####ssmssskRR",
   "RRkkkkk##############kkkkkkkRR",
-  "RRkkkqk##############kkkkkkkRR",
-  "RRkQkkk#####l########pkkkkTkRR",
+  "RRkkkqk############l#kkkkkkkRR",
+  "RRkQkkk##############pkkkkTkRR",
   "RRkkkUk#######B######kkkkkkkRR",
-  "RRkkkkk############l#kkLkLkkRR",
-  "RRqkkqk#l############kkkkkkoRR",
-  "RRkkkkk##############kNkkkkkRR",
+  "RRkkkkk##############kkLkLkkRR",
+  "RRqkkqk##############kkkkkkoRR",
+  "RRkkkkk###l######l###kNkkkkkRR",
   "RRkkkkk##############kkkTkkkRR",
   "RRTkkkkkkTkkkkkkkkkkkkkkkkkkRR",
   "RRRRRRRRRRRRRRkkRRRRRRRRRRRRRR",
@@ -86,8 +86,22 @@ const CAVE_MAP = [
 // as the cave turns, and in the morning you come out into the new season: its part of the story, and its word.
 const NEXT_SEASON = (to, word, note) => [{scene:['', 'toSummer', 'toAutumn', 'toWinter'][to]}, {set:{season:to, evening:0}}, {morning:true}, {goTo:'cave', at:[4, 4], facing:'down'},
   {nextPart:true}, {newWord:word, note}];
+// The farmer's birds (decided 12 December 2026, the practice plan's Which one?): he calls out which to shoo off his rice,
+// by its colour, and you shoo that one; another only hops (the call step).
+const BIRD_CALL = {call:'birdCall', by:'farmer', things:[
+  {who:'bird1', word:'红色', say:'birdRed'}, {who:'bird2', word:'黄色', say:'birdYellow'}, {who:'bird3', word:'白色', say:'birdWhite'},
+  {who:'bird4', word:'黑色', say:'birdBlack'}, {who:'bird5', word:'棕色', say:'birdBrown'}],
+  listen:'Which bird does the farmer mean? Walk up to that one, and press A.', hop:'Not that one: the bird just hops. Listen to the farmer again!'};
 // Sweeping up the autumn leaves (扫), for the senior pupil.
-const SWEEP_LEAVES = [{say:'sweepLeaves', teach:'扫'}, {newWord:'扫', note:'扫 means to sweep. Face a heap of leaves, and press A to sweep it up.'}, {set:{sweep:1}}];
+// The senior pupil calls out which heap to sweep next, by the side of the courtyard it's on (decided 12 December 2026, the
+// practice plan's Which one?: the call step), only the sides you know: 北边 and 南边 from summer's class (东边 comes with
+// autumn's, after the sweeping, so the east heap you sweep once the calling's over).
+const LEAF_CALL = {call:'leafCall', by:'senior', things:[
+  {at:[10, 5], word:'北边', say:'sweepNorth'}, {at:[17, 5], word:'北边', say:'sweepNorth'}, {at:[10, 14], word:'南边', say:'sweepSouth'},
+  {at:[17, 14], word:'南边', say:'sweepSouth'}, {at:[19, 9], word:'东边', say:'sweepEast'}],
+  listen:'Which side of the courtyard? Sweep up a heap there: face it, and press A.', hop:'Not that side! Listen to the senior pupil again.'};
+const SWEEP_LEAVES = [{say:'sweepLeaves', teach:'扫'}, {newWord:'扫', note:'扫 means to sweep. Face a heap of leaves, and press A to sweep it up.'}, {set:{sweep:1}},
+  {message:'The senior pupil calls out which side of the courtyard to sweep next: listen, and sweep up a heap there.'}, LEAF_CALL];
 // A bucket of water from the pool for your little tree (spring): one, filled and carried in your hands.
 const FILL_FOR_TREE = {if:{myTree:2, carrying:false}, label:'Fill', do:[{dip:'水'}, {carry:'水', inHand:true, took:'You fill the bucket with {水|water}. Now water your little tree: face it, and press A.'}]};
 const CAVE_LEGEND = {
@@ -535,7 +549,7 @@ const ACROSS_THE_SEA = {
     {id:'a2askVillager', main:true, if:{hensDone:1, askVillager:0}, text:'Ask the villager by the hens’ yard {哪里|where} the immortals are', arrow:'villager'},
     {id:'a2villageWords', if:{child:3, villageWords:{below:12}}, text:'Learn to {说|talk} like the villagers: learn the village’s words ({villageWords}/12). Still to find: {left:villageWords}', where:'The village and the shore'},
     {id:'a2east', main:true, if:{askedVillage:3, farmer:0}, text:'Follow the {路|road} east, to the fields', arrow:'farmer'},
-    {id:'a2birds', main:true, if:{farmer:1, birdsShooed:{below:5}}, text:'Shoo the {鸟|birds} off the farmer’s rice ({birdsShooed}/5)', where:'fields'},
+    {id:'a2birds', main:true, if:{farmer:1, birdsShooed:{below:5}}, text:'Shoo the {鸟|birds} off the farmer’s rice, the one he calls ({birdsShooed}/5)', where:'fields'},
     {id:'a2birdsDone', main:true, if:{farmer:{atLeast:1}, birdsShooed:{atLeast:5}, lunch:'not asked'}, text:'The {鸟|birds} have gone: go back to the farmer', arrow:'farmer'},   // (decided 6 November 2026: with the birds gone, nothing said what next)
     {id:'a2lunch', main:true, if:{lunch:'asked', holding:{lunch:false}}, text:'The farmer is hungry: ask the granny by the well for some {米饭|rice} for him', arrow:'granny'},
     {id:'a2lunchBack', main:true, if:{lunch:'asked', holding:{lunch:true}}, text:'Take the {米饭|rice} to the farmer in the fields', arrow:'farmer'},
@@ -593,7 +607,8 @@ const ACROSS_THE_SEA = {
     {id:'c1class3', main:true, if:{season:2, wrote:1, class3:0}, text:'The {师父|master}’s autumn class is about to begin', arrow:'master'},
     {id:'c1snow', main:true, if:{season:2, evening:1, new:'雪'}, text:'The first {雪|snow} is settling by your room: face it, and press A', arrow:[5, 4, 'cave']},
     {id:'c1leaves', main:true, if:{season:2, sweep:0, evening:0}, text:'It’s {秋天|autumn}. The senior pupil has jobs for you', arrow:'senior'},
-    {id:'c1sweep', main:true, if:{sweep:1, leavesSwept:{below:5}}, text:'{扫|Sweep} up the five heaps of fallen {叶子|leaves}: face one, and press A ({leavesSwept}/5)', arrow:{sparkle:true}},
+    {id:'c1sweepCall', main:true, if:{calling:'leafCall'}, text:'{扫|Sweep} up a heap of {叶子|leaves} on the side of the courtyard the senior pupil calls ({leavesSwept}/5)', where:'cave'},
+    {id:'c1sweep', main:true, if:{sweep:1, leavesSwept:{below:5}, calling:false}, text:'{扫|Sweep} up the five heaps of fallen {叶子|leaves}: face one, and press A ({leavesSwept}/5)', arrow:{sparkle:true}},
     {id:'c1swept', main:true, if:{sweep:1, leavesSwept:5}, text:'Tell the senior pupil the {叶子|leaves} are swept up', arrow:'senior'},
     {id:'c1chore', main:true, if:{any:[{waterFetch:1}, {axeFetch:1}]}, text:'Bring the senior pupil {什么|what} he asks for. Talk to him again to {听|listen} again', arrow:'senior'},
     {id:'c1axe', main:true, if:{sweep:2, axeFetch:0}, text:'The senior pupil has one more job for you before {冬天|winter}', arrow:'senior'},
@@ -2214,6 +2229,12 @@ const ACROSS_THE_SEA = {
     haveFish: {zh:'你 有 鱼 吗 ？', en:'Do you have a fish?'},
     thisIsMoney: {zh:'这 是 钱 。', en:'Here’s some money.'},
     look: {zh:'你 看 ！ 鸟 ！', en:'Look! Birds!'},
+    // which bird to shoo off the rice (BIRD_CALL: the farmer calls out one at a time)
+    birdRed: {zh:'红色 的 鸟 ！', en:'The red bird!'},
+    birdYellow: {zh:'黄色 的 鸟 ！', en:'The yellow bird!'},
+    birdWhite: {zh:'白色 的 鸟 ！', en:'The white bird!'},
+    birdBlack: {zh:'黑色 的 鸟 ！', en:'The black bird!'},
+    birdBrown: {zh:'棕色 的 鸟 ！', en:'The brown bird!'},
     hungryFarmer: {zh:'我 饿 了 。 你 有 米饭 吗 ？', en:'I’m hungry. Do you have any rice?'},
     isThisCow: {zh:'这 是 牛 吗 ？', en:'Is this a cow?'},
     yes: {zh:'是 ！', en:'Yes!'},
@@ -2271,6 +2292,10 @@ const ACROSS_THE_SEA = {
     // the senior pupil's chores
     manyLeaves: {zh:'很多 叶子 ！', en:'So many leaves!'},
     sweepLeaves: {zh:'你 扫 叶子 吧 。', en:'You sweep up the leaves.'},
+    // which heap next (LEAF_CALL)
+    sweepNorth: {zh:'扫 北边 的 叶子 ！', en:'Sweep the leaves on the north side!'},
+    sweepSouth: {zh:'扫 南边 的 叶子 ！', en:'Sweep the leaves on the south side!'},
+    sweepEast: {zh:'扫 东边 的 叶子 ！', en:'Sweep the leaves on the east side!'},
     thisBucket: {zh:'这 是 桶 。', en:'This is a bucket.'},
     wantWater3: {zh:'我 要 三 桶 水 。', en:'I need three buckets of water.'},
     thisAxe: {zh:'这 是 斧头 。', en:'This is an axe.'},
@@ -2407,8 +2432,8 @@ const ACROSS_THE_SEA = {
     // the farmer: look, birds! (看); shoo them off his rice; then he's hungry (his lunch, from the granny)
     farmer: [
       {if:{farmer:0}, do:[{say:'look', teach:'看'}, {newWord:'看', note:'看 means to look.'}, {set:{farmer:1}},
-        {message:'Birds are eating the farmer’s rice! Shoo them off: walk up to each one, and press A.'}]},
-      {if:{farmer:1, birdsShooed:{below:5}}, do:[{say:'look'}, {message:'Shoo the birds off the rice ({birdsShooed}/5).'}]},
+        {message:'Birds are eating the farmer’s rice! He calls out which one to shoo: listen, walk up to that bird, and press A.'}, BIRD_CALL]},
+      {if:{farmer:1, birdsShooed:{below:5}}, do:[{say:'look'}, {message:'Shoo the birds off the rice ({birdsShooed}/5): the one the farmer calls.'}, BIRD_CALL]},
       {if:{lunch:'not asked'}, do:[{request:'lunch'}]},
       {if:{lunch:'asked'}, do:[{request:'lunch'}]},
       ...ASK('askFarmer', {lunch:'done'}, [{message:'The farmer doesn’t know, but is your friend now. Ask in the town, east along the high road: lots of people live there.'}]),
@@ -2629,7 +2654,7 @@ const ACROSS_THE_SEA = {
       // autumn: the leaves, then firewood for the winter
       {if:{season:2, sweep:0, evening:0, new:'叶子'}, do:[{say:'manyLeaves', teach:'叶子'}, {newWord:'叶子', note:'叶子 means leaves. In autumn they fall all over the cave.'}, {goOn:true}]},
       {if:{season:2, sweep:0, evening:0}, do:SWEEP_LEAVES},   // (叶子 you know from the first yellow leaf, at summer's end; and 很多叶子！ is what everyone says in autumn)
-      {if:{sweep:1, leavesSwept:{below:5}}, do:[{say:'sweepLeaves'}, {message:'Sweep up the heaps of leaves in the courtyard ({leavesSwept}/5): face one, and press A.'}]},
+      {if:{sweep:1, leavesSwept:{below:5}}, do:[{say:'sweepLeaves'}, {message:'Sweep up the heaps of leaves in the courtyard ({leavesSwept}/5): face one, and press A.'}, LEAF_CALL]},
       {if:{sweep:1}, do:[{say:'veryGood'}, {set:{sweep:2}}, {say:'thisAxe', teach:'斧头'}, {newWord:'斧头', note:'斧头 means axe. Chop logs at the chopping blocks: face one, and press A.'}, FETCH_WOOD]},
       {if:{sweep:2, axeFetch:0}, do:[{say:'thisAxe', teach:'斧头'}, FETCH_WOOD]},
       {if:{axeFetch:1}, do:[FETCH_WOOD]},

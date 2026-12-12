@@ -1187,8 +1187,8 @@ function drawWorld(now){
     } else if (n.look && MAP_SPRITES[n.look]){   // a character that looks like an animal, such as the wild boar on the path
       drawAnimal(n, X, Y, now, e.c);
     } else if (n.look === 'bird' && n.pecks){   // a bird pecking at what's on its square, such as a wild melon: its head down now and then
-      const peck = Math.floor(now / 220 + n.x * 5 + n.y) % 7 < 2;
-      b.drawImage(birdSprite(n.colour), X+4, Y+1 + (peck ? 1 : 0));
+      const peck = Math.floor(now / 220 + n.x * 5 + n.y) % 7 < 2, hop = calledHop(n, now);   // (or hopping, not the one called: the call step, js/world.js)
+      b.drawImage(birdSprite(n.colour), X+4, Y+1 + (peck && !hop ? 1 : 0) - hop);
     } else if (n.look === 'bird'){   // a little bird (its colour: colour), hopping
       const hop = Math.floor(Math.abs(Math.sin(now/300)) * 3);
       R(b, X+5, Y+14, 6, 1, 'rgba(0,0,0,.2)'); b.drawImage(birdSprite(n.colour), X+4, Y+6 - hop);
@@ -1210,6 +1210,7 @@ function drawWorld(now){
     }
     if (FOLLOWERS.includes(n) && !n.flies) for (const [x, y, w, h] of feetInGrass(e.c.x, e.c.y)) coverFeet(x, y, w, h, cx, cy);   // the grass over their feet
     drawStrain(n, X, Y, now);   // (sweat flying, straining at your staff: js/sea.js)
+    if (n.offers && matches(n.offers.if)) b.drawImage(itemPic(n.offers.word), X + 2, Y + 6 - Math.round(Math.abs(Math.sin(now / 400 + n.x))), 12, 12);   // (holding out a gift for you, such as a dragon king's hat: offers)
     b.globalAlpha = 1;
     // a ! while they're stopping you (the stopsYou step), a ? while they're puzzled (the shop's, when you've asked for something
     // you didn't point at: buy, in js/world.js), or a ! or ? from the area's bubbles

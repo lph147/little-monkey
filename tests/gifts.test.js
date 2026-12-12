@@ -68,11 +68,14 @@ test('the drum and the bell, either side of the throne: beaten and rung with you
   await press(g, 10, 3, 'up');
   assert.deepEqual(notes(g).filter(n => /^card:/.test(n)), ['card: 钟']);
   assert.deepEqual(get(g, '__scenes'), ['brothers']);
-  assert.deepEqual(said(g), ['dragonKing: 他们来了！']);
+  const heard = said(g);
+  assert.equal(heard[0], 'dragonKing: 他们来了！');
+  assert.ok(['dragonKing: 帽子！', 'dragonKing: 衣服！', 'dragonKing: 鞋！'].includes(heard[1]), 'then he calls out which gift to take first (Which one?)');
   assert.equal(p(g, 'gifts'), 3);
   assert.deepEqual(['southKing', 'westKing', 'northKing'].map(id => at(g, id)), [['hall', 6, 5], ['hall', 8, 5], ['hall', 10, 5]]);
   assert.deepEqual(['southKing', 'westKing', 'northKing'].map(id => bubble(g, id)), ['!', '!', '!']);
-  assert.deepEqual(tasks(g), ['brothers']);
+  assert.deepEqual(tasks(g), ['giftCall']);
+  assert.deepEqual(['southKing', 'westKing', 'northKing'].map(id => get(g, `NPCS.find(n => n.id === "${id}").offers.word`)), ['帽子', '衣服', '鞋'], 'each holding out his gift');
   for (const id of ['南海龙王', '西海龙王', '北海龙王']) assert.equal(get(g, `MAP_SPRITES["${id}"].rows.length`), 22);
   g.run('drawWorld(1000)');
 });

@@ -10,6 +10,11 @@ const {loadGame, ROOT} = require('../tests/fake-browser');
 // in it (py: its pinyin, for a name that isn't in the word bank). Once checked (and corrected), put any corrections
 // into the content and delete them from here.
 const DRAFTS = [
+  ...[['红色 的 鸟 ！', 'The red bird!', 'the farmer, calling out which bird to shoo off his rice (and 黄色, 白色, 黑色 and 棕色 的鸟！ the same way)'],
+    ['扫 北边 的 叶子 ！', 'Sweep the leaves on the north side!', 'the senior pupil, calling out which heap of leaves to sweep in the cave’s courtyard in autumn (and 南边, 东边 the same way)'],
+    ['帽子 ！', 'The hat!', 'the Dragon King, calling out which of his brothers’ gifts to take next (and 衣服！ and 鞋！ the same way)'],
+    ['红色 的 海星 ！', 'The red starfish!', 'the sea turtle, calling out each of your starfish friends by its colour, for you to swim to (and 橙色, 黄色, 粉色 and 蓝色 the same way)']]
+    .map(([zh, en, where]) => ({zh, en, where:`New on 12 December 2026 (the practice plan: more practice that feels like play): ${where}. Is it natural?`})),
   ...[['草 里 有 蛇 ！', 'There are snakes in the grass!', 'the rabbit by the long grass on the mountain path, before you’ve met your first snake (after it, 路上有蛇！ teaches 路)'],
     ['我 不 去 ！', 'I’m not going!', 'the big monkey, as the troop wonders where the river comes from and the old monkey says there are snakes up the mountain'],
     ['谁 去 看看 ？', 'Who will go and take a look?', 'the old monkey, next'],

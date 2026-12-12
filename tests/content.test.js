@@ -23,7 +23,8 @@ const placeholders = text => [...String(text).matchAll(/\{([^}|]+)(?:\|[^}]*)?\}
 // A step, and the steps inside it for if you win (a battle's, or a word game's)
 const withWins = (where, s, who) => [[where, s, who], ...[...(s.win || []), ...((s.wordGame || {}).win || [])].flatMap(w => withWins(`${where}, if you win`, w, who)),
   ...(s.carry && Array.isArray(s.each) ? s.each : []).flatMap(w => withWins(`${where}, for each`, w, who)), ...(s.fetch ? s.done || [] : []).flatMap(w => withWins(`${where}, once it's all brought`, w, who)),
-  ...(s.spy ? s.done || [] : []).flatMap(w => withWins(`${where}, once everything's found`, w, who)),   // (and an I spy's, once you've found everything: the ten kings', Area 3)
+  ...(s.spy ? s.done || [] : []).flatMap(w => withWins(`${where}, once everything's found`, w, who)),
+  ...(s.call ? s.done || [] : []).flatMap(w => withWins(`${where}, once everything called is done`, w, who)),   // (Which one?: the call step's, js/world.js)   // (and an I spy's, once you've found everything: the ten kings', Area 3)
   ...(s.class ? s.do || [] : []).flatMap(w => withWins(`${where}, in the class`, w, who)),   // (and a class's steps: js/year.js)
   ...(s.snowball ? s.lose || [] : []).flatMap(w => withWins(`${where}, if you lose`, w, who))];   // (and a snowball fight's, if you lose: js/snowball.js)   // (and what you do for each one you pick up, carry's each; and a fetch's done)
 const allSteps = () => [
@@ -398,7 +399,7 @@ test('every character has a talk script (or, a bird, is shooed away: shoo), and 
 });
 
 test('every if only checks things the game knows about', () => {
-  const keys = [...remembered, ...Object.keys(AREA.counters), 'new', 'knows', 'holding', 'wanted', 'bought', 'ready', 'place', 'hurt', 'near', 'at', 'around', 'following', 'friends', 'practice', 'lesson', 'lessonWaits', 'wordReady', 'hiding', 'hidesFound', 'any', 'canBuy', 'inBag', 'form', 'away', 'lifted', 'carrying', 'night', 'raining', 'sealsWaiting', 'hasScroll', 'tool', 'decor', 'decorWaiting', 'jarFish', 'treasures'];
+  const keys = [...remembered, ...Object.keys(AREA.counters), 'new', 'knows', 'holding', 'wanted', 'bought', 'ready', 'place', 'hurt', 'near', 'at', 'around', 'following', 'friends', 'practice', 'lesson', 'lessonWaits', 'wordReady', 'hiding', 'hidesFound', 'any', 'canBuy', 'inBag', 'form', 'away', 'lifted', 'carrying', 'night', 'raining', 'sealsWaiting', 'hasScroll', 'tool', 'decor', 'decorWaiting', 'jarFish', 'treasures', 'calling'];
   for (const [where, cond] of allIfs()){
     for (const [k, v] of Object.entries(cond)){
       assert.ok(keys.includes(k), `${where} checks "${k}"; it can check ${keys.join(', ')}`);
@@ -482,6 +483,7 @@ test('every line is said somewhere', () => {
     ...allSteps().filter(([, s]) => s.fetch).flatMap(([, s]) => [s.right, s.wrong, ...s.asks.map(a => a.ask)]),   // (fetching things by their word: the fetch step)
     ...(AREA.unloading ? [AREA.unloading.right, AREA.unloading.wrong, ...AREA.unloading.asks.map(a => a.ask)] : []),   // (unloading a cart, by word: the unload step)
     ...allSteps().filter(([, s]) => s.spy).flatMap(([, s]) => s.things.map(t => t.say)),   // (I spy: the spy step)
+    ...allSteps().filter(([, s]) => s.call).flatMap(([, s]) => s.things.map(t => t.say)),   // (Which one?: the call step)
     ...allSteps().filter(([, s]) => s.chat).flatMap(([, s]) => s.chat),   // (lines that come round in turn: the chat step, js/sea.js)
     ...allSteps().filter(([, s]) => s.tour).map(([, s]) => s.ask),   // (showing someone round: the tour step)
     ...Object.values(AREA.requests).flatMap(asked).flatMap(r => [r.ask, r.offer, r.thanks, r.wrong, r.wrongAnswer].filter(Boolean)),

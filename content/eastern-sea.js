@@ -53,6 +53,12 @@
 // The seabed's letters: sand, seaweed swaying up out of it, shells on the sand, and the sea's things (js/sea.js).
 // Each teaches its word as you press A at it (the sand, a shell, the seaweed). The seaweed is where the five starfish hide,
 // once the sea turtle has brought you to it (W: seaweed with starfish in it, as the bees' tall flowers have bees).
+// The brothers' gifts, each held out for you: the Dragon King calls out which to take next, and you go to the brother holding
+// it (decided 12 December 2026, the practice plan's Which one?: the call step); words you met dressing like a person.
+const GIFT_CALL = {call:'giftCall', by:'dragonKing', things:[
+  {who:'southKing', word:'帽子', say:'takeHat', doneIf:{south:1}}, {who:'westKing', word:'衣服', say:'takeClothes', doneIf:{west:1}},
+  {who:'northKing', word:'鞋', say:'takeShoes', doneIf:{north:1}}],
+  listen:'Which gift does the Dragon King mean? Go to the brother holding it out, and press A.', hop:'Not that one! Listen to the Dragon King again.'};
 const SEA_FLOOR = {look:'seaSand', walk:true, word:'沙子', newNote:'沙子 means sand. The seabed is covered in it, soft and pale.'};
 const SEA_SHELL_NOTE = '贝壳 means shell. The shells you’ve been collecting all along are 贝壳! From now on, your money says so: 🐚 贝壳.';
 const SEA_WEED = {look:'seaweed', walk:true, word:'水草', newNote:'水草 means seaweed: 水 water + 草 grass. It sways round the seabed’s edges.'};
@@ -99,7 +105,7 @@ const HALL_LEGEND = {
     {if:{gifts:1}, do:[{message:'A great bronze bell hangs beside the throne. Beat the {鼓|drum} first, on the other side!'}]},
     {if:{gifts:2}, label:'Ring it', do:[{strike:'bell', times:2}, {newWord:'钟', note:'钟 means bell. DONG… DONG… The sound carries far across the sea, to the South, West and North Seas.'},
       {scene:'brothers'}, {set:{gifts:3}}, {say:'theyCame', by:'dragonKing'},
-      {message:'The Dragon Kings of the South, West and North Seas have come, each with a gift for you!'}]}]}
+      {message:'The Dragon Kings of the South, West and North Seas have come, each with a gift for you! The Dragon King calls out which one to take: go to the brother holding it out, and press A.'}, GIFT_CALL]}]}
 };
 // The treasury's (step 8): its dark stone floor, the back wall, chests, gold and clams with pearls, and the iron pillar,
 // drawn glowing up through the roof (the place's pillar, its foot: js/sea.js), its squares walkable once it's shrunk away
@@ -135,6 +141,13 @@ const TREASURY_LEGEND = {
   'I': {look:'ironPillar', onLook:PILLAR_LOOK, becomes:[{if:{staff:{atLeast:2}}, to:'.'}]},
   'P': {look:'ironPillar', landmark:true, onLook:PILLAR_LOOK, becomes:[{if:{staff:{atLeast:3}}, to:'.'}]}
 };
+// The sea turtle calls out each of your starfish friends by its colour, and you swim to that one (decided 12 December 2026,
+// the practice plan's Which one?: the call step); then shells, and off east to the seaweed forest.
+const STAR_DONE = [{shells:5, note:'The sea turtle gives you 5 🐚 贝壳 it found on the seabed.'}, {set:{turtle:3}},
+  {message:'The sea turtle swims off east, into the seaweed forest. Follow it!'}];
+const STAR_CALL = {call:'starCall', by:'turtle', things:['红色', '橙色', '黄色', '粉色', '蓝色'].map((colour, i) =>
+  ({colour, animal:'starfish', word:colour, say:['starRed', 'starOrange', 'starYellow', 'starPink', 'starBlue'][i]})),
+  listen:'Which {海星|starfish} does the sea turtle mean? Swim to that one, and press A.', hop:'Not that one! Listen to the sea turtle again.', done:STAR_DONE};
 const SEA_LEGEND = {
   '.': SEA_FLOOR,
   'w': {...SEA_WEED, becomes:[{if:{turtle:{atLeast:2}}, to:'W'}]},
@@ -271,7 +284,7 @@ const EASTERN_SEA = {
 
   // The day goes round down here too: no rain under the sea, and no bed, so the night passes by itself, as in the human world.
   dayNight: {if:{}, morning:'Good morning! You wake up with your health full.', sleep:[]},
-  progress: {chapter:0, landed:0, turtle:0, starFriends:0, forest:0, octopus:0, dolphin:0, trench:0, palace:0, hall:0, staff:0, gifts:0, south:0, west:0, north:0, home:0,
+  progress: {chapter:0, landed:0, turtle:0, starFriends:0, starCall:0, forest:0, octopus:0, dolphin:0, trench:0, palace:0, hall:0, staff:0, gifts:0, south:0, west:0, north:0, home:0,
     ear:0, spotTree:0, spotBoulder:0, bridge:0, planks:0, spotIslet:0, spotCrack:0, spotTrainee:0, feast:0, dream:0, kings:0, hallSpy:0, invite:0},
   //   turtle   0 not met yet, 1 said hello (泡泡), 2 led you to the seaweed (游), 3 found all five starfish: off to the forest
   //   forest   0 not in the seaweed forest yet, 1 met your first shark there (小心, 鲨鱼)
@@ -328,7 +341,8 @@ const EASTERN_SEA = {
     {id:'seabedWords', main:true, if:{turtle:1, seabedWords:{below:3}}, text:'Explore the seabed: things that sparkle ✨ have words ({seabedWords}/3). Still to find: {left:seabedWords}', arrow:{sparkle:true}},
     {id:'turtle2', main:true, if:{turtle:1, seabedWords:3}, text:'Go back to the {海龟|sea turtle}', arrow:'turtle'},
     {id:'starfish', main:true, if:{turtle:2, starFriends:{below:5}}, text:'Find the five {海星|starfish} hiding in the {水草|seaweed} ({starCount}/5)', where:'seabed'},
-    {id:'turtle3', main:true, if:{turtle:2, starFriends:5}, text:'Tell the {海龟|sea turtle} you’ve found all five', arrow:'turtle'},
+    {id:'turtle3', main:true, if:{turtle:2, starFriends:5, calling:false}, text:'Tell the {海龟|sea turtle} you’ve found all five', arrow:'turtle'},
+    {id:'starCall', main:true, if:{calling:'starCall'}, text:'Swim to the {海星|starfish} the {海龟|sea turtle} calls out, and press A at it', where:'seabed'},
     {id:'toForest', main:true, if:{turtle:3, forest:0}, text:'Follow the {海龟|sea turtle} east, into the seaweed forest', arrow:{place:'forest'}},
     {id:'octopus', main:true, if:{forest:1, friends:{octopus:false}}, text:'Something is hiding among the {石头|rocks} in the north of the seaweed forest: go and see', arrow:[13, 2, 'forest']},
     {id:'octopus2', main:true, if:{friends:{octopus:true}, octopus:0}, text:'The {章鱼|octopus} wants to show you something', arrow:'octopus'},
@@ -354,7 +368,8 @@ const EASTERN_SEA = {
     {id:'clothes', main:true, if:{staff:4, gifts:0}, text:'The Dragon King has something more for you', arrow:'dragonKing'},
     {id:'drum', main:true, if:{gifts:1}, text:'Beat the Dragon King’s {鼓|drum}, beside his throne, with your staff', arrow:[5, 2, 'hall']},
     {id:'bell', main:true, if:{gifts:2}, text:'Ring the {钟|bell} on the other side of the throne', arrow:[10, 2, 'hall']},
-    {id:'brothers', main:true, if:{gifts:3}, text:'Three dragon kings have come, each with a gift for you: press A beside each of them',
+    {id:'giftCall', main:true, if:{calling:'giftCall'}, text:'Take the gift the Dragon King calls out: go to the brother holding it, and press A', where:'hall'},
+    {id:'brothers', main:true, if:{gifts:3, calling:false}, text:'Three dragon kings have come, each with a gift for you: press A beside each of them',
       arrow:{nearest:[{who:'southKing', if:{south:0}}, {who:'westKing', if:{west:0}}, {who:'northKing', if:{north:0}}]}},
     {id:'home', main:true, if:{gifts:4, home:{below:2}}, text:'Go back to the seabed, where the {海龟|sea turtle} is waiting for you', arrow:'turtle'},
     // Chapter 6
@@ -828,9 +843,9 @@ const EASTERN_SEA = {
       moves:[{if:{gifts:{atLeast:1}}, place:'hall', x:13, y:3, facing:'down'}, {if:{hall:{atLeast:3}}, place:'treasury', x:9, y:7, facing:'left'}]},
     // (step 9) the Dragon King's three younger brothers, come at the sound of his drum and bell, each with a gift for you:
     // the Dragon Kings of the South, West and North Seas, each in his own colours (content/sprites.js)
-    {id:'southKing', place:'hall', x:6, y:5, facing:'down', look:'南海龙王', name:{zh:'南海龙王', py:'Nánhǎi Lóngwáng', en:'Dragon King of the South Sea'}, moves:[{if:{gifts:{below:3}}, place:'gone', x:0, y:0}]},
-    {id:'westKing', place:'hall', x:8, y:5, facing:'down', look:'西海龙王', name:{zh:'西海龙王', py:'Xīhǎi Lóngwáng', en:'Dragon King of the West Sea'}, moves:[{if:{gifts:{below:3}}, place:'gone', x:0, y:0}]},
-    {id:'northKing', place:'hall', x:10, y:5, facing:'down', look:'北海龙王', name:{zh:'北海龙王', py:'Běihǎi Lóngwáng', en:'Dragon King of the North Sea'}, moves:[{if:{gifts:{below:3}}, place:'gone', x:0, y:0}]},
+    {id:'southKing', offers:{word:'帽子', if:{gifts:3, south:0}}, place:'hall', x:6, y:5, facing:'down', look:'南海龙王', name:{zh:'南海龙王', py:'Nánhǎi Lóngwáng', en:'Dragon King of the South Sea'}, moves:[{if:{gifts:{below:3}}, place:'gone', x:0, y:0}]},
+    {id:'westKing', offers:{word:'衣服', if:{gifts:3, west:0}}, place:'hall', x:8, y:5, facing:'down', look:'西海龙王', name:{zh:'西海龙王', py:'Xīhǎi Lóngwáng', en:'Dragon King of the West Sea'}, moves:[{if:{gifts:{below:3}}, place:'gone', x:0, y:0}]},
+    {id:'northKing', offers:{word:'鞋', if:{gifts:3, north:0}}, place:'hall', x:10, y:5, facing:'down', look:'北海龙王', name:{zh:'北海龙王', py:'Běihǎi Lóngwáng', en:'Dragon King of the North Sea'}, moves:[{if:{gifts:{below:3}}, place:'gone', x:0, y:0}]},
     {id:'carrier1', place:'hall', x:12, y:8, facing:'right', look:'虾兵', name:{zh:'虾兵', py:'xiābīng', en:'Shrimp soldier'}},
     {id:'carrier2', place:'hall', x:15, y:8, facing:'left', look:'虾兵', name:{zh:'虾兵', py:'xiābīng', en:'Shrimp soldier'}},
     {id:'soldier1', place:'palace', x:8, y:8, facing:'down', look:'虾兵', drills:true, name:{zh:'虾兵', py:'xiābīng', en:'Shrimp soldier'}},
@@ -1021,6 +1036,12 @@ const EASTERN_SEA = {
     inBubble: {zh:'你 在 泡泡 里 ！', en:'You’re in a bubble!'},
     swimWalk: {zh:'我 游 ， 你 走 。', en:'I swim, you walk.'},
     fiveFriends: {zh:'你 有 五 个 海星 朋友 了 ！', en:'You’ve got five starfish friends now!'},
+    // which starfish (STAR_CALL: the sea turtle calls out one at a time)
+    starRed: {zh:'红色 的 海星 ！', en:'The red starfish!'},
+    starOrange: {zh:'橙色 的 海星 ！', en:'The orange starfish!'},
+    starYellow: {zh:'黄色 的 海星 ！', en:'The yellow starfish!'},
+    starPink: {zh:'粉色 的 海星 ！', en:'The pink starfish!'},
+    starBlue: {zh:'蓝色 的 海星 ！', en:'The blue starfish!'},
     careful: {zh:'小心 ！ 有 鲨鱼 ！', en:'Careful! A shark!'},
     eightFeet: {zh:'我 有 八 只 脚 ！', en:'I’ve got eight feet!'},
     howManyFeet: {zh:'我 有 几 只 脚 ？', en:'How many feet have I got?'},
@@ -1115,6 +1136,7 @@ const EASTERN_SEA = {
     iAmFast: {zh:'我 很 快 ！', en:'I’m fast!'}, youAreSlow: {zh:'你 很 慢 ！', en:'You’re slow!'},
     thisIsHeavy: {zh:'这个 很 重 。', en:'This one’s heavy.'},
     staffHeavy: {zh:'金箍棒 很 重 ！', en:'The staff is so heavy!'},
+    takeHat: {zh:'帽子 ！', en:'The hat!'}, takeClothes: {zh:'衣服 ！', en:'The clothes!'}, takeShoes: {zh:'鞋 ！', en:'The shoes!'},   // (GIFT_CALL)
     iAmSouth: {zh:'我 是 南海龙王 。', en:'I’m the Dragon King of the South Sea.'}, iAmWest: {zh:'我 是 西海龙王 。', en:'I’m the Dragon King of the West Sea.'},
     iAmNorth: {zh:'我 是 北海龙王 。', en:'I’m the Dragon King of the North Sea.'},
     goodbye: {zh:'再见 ！', en:'Goodbye!'},
@@ -1204,8 +1226,12 @@ const EASTERN_SEA = {
         {leadTo:[5, 12], you:[6, 12, 'left']}, {set:{turtle:2}},
         {message:'The sea turtle has brought you to the {水草|seaweed}. Five {海星|starfish} are hiding in it: find them all!'}]},
       {if:{turtle:2, starFriends:{below:5}}, do:[{message:'The sea turtle says five {海星|starfish} are hiding in the {水草|seaweed}. You’ve found {starCount} so far.'}]},
-      {if:{turtle:2, starFriends:5}, do:[{say:'fiveFriends'}, {shells:5, note:'The sea turtle gives you 5 🐚 贝壳 it found on the seabed.'}, {set:{turtle:3}},
-        {message:'The sea turtle swims off east, into the seaweed forest. Follow it!'}]},
+      // (decided 12 December 2026, the practice plan's Which one?: then it calls out each starfish by its colour, and you
+      // swim to that one; then shells, and off to the forest)
+      {if:{turtle:2, starFriends:5, starCall:0, calling:false}, do:[{say:'fiveFriends'},
+        {message:'The sea turtle wants to see your starfish friends. It calls out a colour: swim to that {海星|starfish}, face it, and press A.'}, STAR_CALL]},
+      {if:{turtle:2, starFriends:5, starCall:0}, do:[STAR_CALL]},
+      {if:{turtle:2, starFriends:5}, do:STAR_DONE},
       {do:[{chat:['swimWalk', 'manyShells', 'starsInWeed', 'carefulShark', 'slow', 'bigBubble', 'muchSand', 'weedLong', 'jelliesGlow']}]}   // (a few things to say, in turn, with the sea's words)
     ],
     // the octopus, once it's your friend: its eight feet (脚), how many (几), then counting its feet with you

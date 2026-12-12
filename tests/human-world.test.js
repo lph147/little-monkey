@@ -155,10 +155,17 @@ test('the whole prologue, from landing on the shore to the woodcutter’s song',
   // the fields: look, birds! (看); shoo them off his rice; his lunch, a bowl of rice the granny gives you for him
   goTo(g, 'fields', 1, 8, 'right');
   await press(g, 11, 7, 'up');
-  assert.deepEqual(said(g), ['farmer: 你看！鸟！']);
+  const heard = said(g);
+  assert.equal(heard[0], 'farmer: 你看！鸟！');
+  assert.match(heard[1], /^farmer: (红|黄|白|黑|棕)色的鸟！$/, 'and he calls out which one to shoo (Which one?)');
   assert.ok(knows(g, '看'));
   g.run('S.turn += 10');   // (you've played a few word games since 看)
-  for (const [x, y, d] of [[6, 7, 'up'], [19, 15, 'down'], [24, 15, 'down'], [6, 15, 'down'], [38, 10, 'down']]) await press(g, x, y, d);
+  const beside = [[6, 7, 'up'], [19, 15, 'down'], [24, 15, 'down'], [6, 15, 'down'], [38, 10, 'down']], DXY = {up:[0, -1], down:[0, 1]};
+  while (get(g, '!!callingHere()')){   // (the bird he calls, each time)
+    const [x, y, d] = beside.find(([x, y, d]) => get(g, `(n => !!n && n.colour === callingHere().now)(NPCS.find(n => n.look === 'bird' && n.x === ${x + DXY[d][0]} && n.y === ${y + DXY[d][1]}))`));
+    await press(g, x, y, d);
+  }
+  for (const [x, y, d] of beside) if (get(g, `NPCS.some(n => n.look === 'bird' && n.x === ${x + DXY[d][0]} && n.y === ${y + DXY[d][1]})`)) await press(g, x, y, d);   // (then those he didn't call: their colours you don't know yet)
   assert.equal(g.run('counter("birdsShooed")'), 5, 'five birds shooed off, two of them over the stepping stones');
   goTo(g, 'fields', 35, 8, 'right');
   await play(g, 'runEvents()');

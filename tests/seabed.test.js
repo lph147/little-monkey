@@ -94,7 +94,14 @@ test('five starfish, each staying out on the sand in its own colour; A at a frie
   assert.equal(get(g, '(AREA.bubbles.turtle.find(b => matches(b.if)) || {}).show'), '!', 'the turtle has something for you');
   g.run('NPCS.find(n => n.id === "turtle").x = 5; NPCS.find(n => n.id === "turtle").y = 12');
   await press(g, 6, 12, 'left');
-  assert.deepEqual(said(g), ['turtle: 你有五个海星朋友了！']);
+  const heard = said(g);
+  assert.equal(heard[0], 'turtle: 你有五个海星朋友了！');
+  assert.match(heard[1], /^turtle: (红|橙|黄|粉|蓝)色的海星！$/, 'then it calls a starfish by its colour (Which one?)');
+  assert.equal(g.run('S.shells'), 7, 'no shells yet');
+  while (get(g, '!!callingHere()')){
+    const [x, y] = get(g, 'outHere().find(o => o.colour === callingHere().now)').x !== undefined ? [get(g, 'outHere().find(o => o.colour === callingHere().now).x'), get(g, 'outHere().find(o => o.colour === callingHere().now).y')] : [];
+    await press(g, x, y - 1, 'down');
+  }
   assert.equal(g.run('S.shells'), 12, 'five shells, 贝壳');
   assert.equal(p(g, 'turtle'), 3);
   const told = notes(g);

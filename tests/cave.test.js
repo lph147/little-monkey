@@ -176,15 +176,21 @@ test('inside the cave, from the master to the end of the chapter', async () => {
   await press(g, 4, 4, 'up');
   assert.equal(p(g, 'season'), 2, 'autumn');
   assert.ok(notes(g).includes('card: 秋天'));
-  assert.equal(get(g, 'tileAt(9, 7).look'), 'leafPile', 'leaves have fallen in the courtyard');
+  assert.equal(get(g, 'tileAt(10, 5).look'), 'leafPile', 'leaves have fallen in the courtyard');
   // autumn: the leaves (叶子, which you know from summer's end), sweeping them (扫), then the axe (斧头) and firewood
   await press(g, 17, 9, 'right');
-  assert.deepEqual(said(g), ['senior: 你扫叶子吧。'], 'sweeping the leaves');
+  const sweepSaid = said(g);
+  assert.equal(sweepSaid[0], 'senior: 你扫叶子吧。', 'sweeping the leaves');
+  assert.ok(/^senior: 扫(北|南)边的叶子！ \(no English\)$/.test(sweepSaid[1]), 'and which side first, only in Chinese: ' + sweepSaid[1]);
   n = notes(g);
   assert.ok(n.includes('card: 扫') && !n.includes('card: 叶子'));
-  for (const [x, y] of [[9, 7], [17, 7], [12, 10], [19, 12], [8, 13]]) await press(g, x, y + 1, 'up');
+  for (let i = 0; i < 5; i++){   // (the heap on the side the senior pupil calls, or once that's over, any heap left)
+    const [x, y] = get(g, `(c => { const left = [[10, 5], [17, 5], [10, 14], [17, 14], [19, 9]].filter(([x, y]) => tileAt(x, y).look === 'leafPile');
+      return c ? c.things.find(t => !c.done.includes(t.k) && t.word === c.now).at : left[0]; })(callingHere())`);
+    await press(g, x, y + 1, 'up');
+  }
   assert.equal(g.run('counter("leavesSwept")'), 5);
-  assert.equal(g.run('tileAt(9, 7).look'), 'paving', 'swept up');
+  assert.equal(g.run('tileAt(10, 5).look'), 'paving', 'swept up');
   said(g);
   await press(g, 17, 9, 'right');
   assert.deepEqual(said(g), ['senior: 很好！', 'senior: 这是斧头。', 'senior: 我要四块木头。 (no English)']);

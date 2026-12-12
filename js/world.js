@@ -327,6 +327,7 @@ function matches(cond){   // does the game match everything in an if?
     if (k === 'canBuy') return typeof v === 'string' ? canBuy(SHOPS[v]) : canBuy() === v;   // there's something in the shop you could buy now, that you don't have (the 老板's ?), or in one shop, by its id, such as 'home'
     if (k === 'inBag') return Object.entries(v).every(([w, want]) => ((S.bag[w] || 0) > 0) === want);   // what's in your bag, such as {'米饭':true}
     if (k === 'ready') return chapterDone() === v;
+    if (k === 'calling'){ const c = (here().calling || {}).key; return v === false ? !c : c === v; }   // a Which one? game going on (the call step), by its key, such as the sea turtle's starfish (false: none)
     if (k === 'place') return PLACE === v;   // the place you're in
     if (k === 'away') return ![].concat(v).includes(PLACE);   // anywhere but this place (or these), such as a task that leads you back there (decided 6 November 2026)
     if (k === 'hurt') return hurt() === v;   // you've lost health in a battle
@@ -362,7 +363,7 @@ const CALL_MS = 900;   // how long a character's ! shows before they talk to you
 const LEAP_MS = 450;   // how long a leap takes, when someone stops following you and goes to their place (the follow step)
 const FLY_MS = 1500;   // how long those flying off together take, one a little after another (the fly step)
 let flyers = null;     // those flying off now: {a, from: their squares, to, t0} (drawFlyers, js/draw.js)
-const STEP_OPTIONS = {quiz:['label'], tour:['ask','label'], carry:['howMany','inHand','each','ask','took'], hit:['with','times'], eat:['note'], sail:['ask','go'], practise:['label','pic'], climb:['pulls','label','pic'], fetch:['asks','right','wrong','wrongNote','listen','done'], spy:['things','rounds','listen','found','wrong','done','ask','going','stopped'], turnInto:['label','ms','word','keep'], coins:['note'], pay:['note'], goTo:['at','facing'], say:['teach','hint','showTasks','ok','by'], newWord:['note','met'], leap:['from','to'], fly:['to'], card:['note'], give:['note'], battle:['win','out','meet','boss','back','lost','retry'], bag:['note'], shells:['note'], match:['stop','notYet','words'], reply:['about','pic'],
+const STEP_OPTIONS = {quiz:['label'], tour:['ask','label'], carry:['howMany','inHand','each','ask','took'], hit:['with','times'], eat:['note'], sail:['ask','go'], practise:['label','pic'], climb:['pulls','label','pic'], fetch:['asks','right','wrong','wrongNote','listen','done'], spy:['things','rounds','listen','found','wrong','done','ask','going','stopped'], call:['by','things','listen','hop','right','done'], turnInto:['label','ms','word','keep'], coins:['note'], pay:['note'], goTo:['at','facing'], say:['teach','hint','showTasks','ok','by'], newWord:['note','met'], leap:['from','to'], fly:['to'], card:['note'], give:['note'], battle:['win','out','meet','boss','back','lost','retry'], bag:['note'], shells:['note'], match:['stop','notYet','words'], reply:['about','pic'],
   change:['at'], collect:['for','count','note','each','full','quiet'], leadTo:['you'], hold:['for'], lesson:['by'], grab:['label','missed'], follow:['park'], walk:['from','to','ms','stomp'], sleep:['room'], sell:['first'], decorate:['by', 'line']};   // extra settings a step can have
 const COUNTING = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];   // counting aloud as you collect things (the collect step), and in number lessons
 const COUNT_GAME = 3;   // counting questions in a counting game (the countGame step)
@@ -1035,6 +1036,29 @@ const STEPS = {   // what each step in the content's do-lists does; who is the c
     }
     await spyAsk();
   },
+  // Which one? (decided 12 December 2026, the practice plan: a job you already do at each of several things becomes "do the
+  // one they call out"): the one calling (by, or who you're talking to) says which, only in Chinese, and you go to it and
+  // do the job there as ever (A at it: shoo the bird, sweep the heap, look at the starfish). things: each {word, say} and
+  // where it is: who (a character, such as a bird), at ([x, y]: a square, such as a heap of leaves) or colour (one of the
+  // animal's out in that colour, such as a starfish; animal: its id); word, the word you listen for (红色, 北边), and say,
+  // the line that calls it. Several can share a word, and any of them will do. Only those whose word you know are called
+  // (the rest you do as ever, once the calling's over); each called and done counts as a question answered right, and A at
+  // another one first, wrong: it doesn't do it (hop: what you're told), they call it again, and it counts as missed. The
+  // game in play is kept in the area's progress (calling); call: the key that counts the games you've finished; listen:
+  // what you're told after each call; done: the steps once all are done, the first time. Talking to them again while it's
+  // on calls the same again. callFirst: a call before anything else is done, as a game starts (callCheck, in interact).
+  async call(s, who){
+    const p = here(), by = s.by || (typeof who === 'string' ? who : who.id);
+    if (p.calling && p.calling.place === PLACE){ await callSay(); return; }
+    const things = s.things.map((t, i) => ({...t, k:i})).filter(t => lvl(t.word) >= 1 && !callDone(t));
+    if (!things.length){   // (nothing to call: none whose word you know, or all done already, so the game's over before it began)
+      if (!p[s.call]){ p[s.call] = 1; save(); await runSteps(s.done || [], by); }
+      return;
+    }
+    p.calling = {key:s.call, by, place:PLACE, things, done:[], now:null, listen:s.listen, hop:s.hop, right:s.right, steps:p[s.call] ? [] : (s.done || [])};
+    callPick(); save();
+    await callSay();
+  },
   // Unloading the troop's things off the cart, at home (the area's unloading; decided 7 November 2026, after playing it:
   // they had to come home somehow, so you pull the little demons' cart back, and a wind carries it home with you): the
   // one asking (by) wants each thing only in Chinese, said aloud, its English hidden (asks: each its word, the line that
@@ -1697,7 +1721,62 @@ const ACTIONS = {   // special things that happen when you press A at some tiles
     await showDialog(face, {t:toks(sg.says.zh), en:sg.says.en}, sg.hint ? {hint:sg.hint} : {});
   }
 };
+// Which one? (the call step): something there to call out that's done already (a bird shooed, a heap swept up: its square
+// changed, a starfish not out yet counts as not there); what A at (x, y) faces that's one of them, still to do; whether
+// it's the one called (A does the job there, and then they call the next) or another (it doesn't, and they call again).
+const callingHere = () => { const c = here().calling; return c && c.place === PLACE ? c : null; };
+const BIRD_HOP_MS = 500;   // a bird that isn't the one called only hops (drawn in js/draw.js): how long, and how high, in pixels, now
+const calledHop = (n, now) => n.hopAt && now - n.hopAt < BIRD_HOP_MS ? Math.round(Math.sin(Math.PI * (now - n.hopAt) / BIRD_HOP_MS) * 4) : 0;
+function callDone(t){
+  if (t.doneIf && matches(t.doneIf)) return true;   // (such as a dragon king who's given you his gift)
+  if (t.who) return here().shooed.includes(t.who);
+  if (t.at) return !!here().changed[squareKey(t.at[0], t.at[1], PLACE)];
+  if (t.colour) return !outHere().some(o => o.a.id === t.animal && o.friend && o.colour === t.colour);
+  return false;
+}
+function callThingAt(x, y){
+  const c = callingHere(); if (!c) return null;
+  const n = npcAt(x, y), o = outAt(x, y);
+  return c.things.find(t => !c.done.includes(t.k) && (t.who ? n && n.id === t.who : t.at ? t.at[0] === x && t.at[1] === y : !!o && o.friend && o.a.id === t.animal && o.colour === t.colour)) || null;
+}
+function callPick(){   // which to call next: one still to do, not the word just called if there's another (at random)
+  const c = callingHere(), left = c.things.filter(t => !c.done.includes(t.k)), words = [...new Set(left.map(t => t.word))];
+  const w = words.length > 1 ? shuffle(words.filter(x => x !== c.now))[0] : words[0];
+  c.now = w; c.line = left.find(t => t.word === w).say;
+}
+async function callSay(){
+  const c = callingHere();
+  await showDialog(speaker(c.by), L[c.line], {noEn:true});
+  if (c.listen) toast(fill(c.listen));
+}
+async function callCheck(x, y){   // before A does anything at (x, y): 'right', 'wrong' (dealt with here), or null (as ever)
+  const t = callThingAt(x, y); if (!t) return null;
+  const c = callingHere();
+  if (t.word !== c.now){
+    reviewed(c.now, false); SFX.wrong(); save();
+    const n = npcAt(x, y); if (n) n.hopAt = performance.now();   // (it only hops: drawn in js/draw.js)
+    toast(fill(c.hop || 'Not that one. Listen again!')); await sleep(900); await callSay();
+    return 'wrong';
+  }
+  reviewed(t.word, true); c.done.push(t.k); save();
+  return 'right';
+}
+async function callNext(){   // once the one called is done: the next, or the end of the game
+  const c = callingHere(); if (!c) return;
+  SFX.right();
+  if (c.things.some(t => !c.done.includes(t.k))){ callPick(); save(); await sleep(700); await callSay(); return; }
+  delete here().calling; here()[c.key] = (here()[c.key] || 0) + 1; save();
+  if (c.right) toast(fill(c.right));
+  await runSteps(c.steps, c.by);
+}
 async function interact(x, y){
+  if (!callingHere()) return interactHere(x, y);   // (as ever, at once)
+  const c = await callCheck(x, y);   // (Which one? the one they called, or another)
+  if (c === 'wrong') return;
+  await interactHere(x, y);
+  if (c === 'right') await callNext();
+}
+async function interactHere(x, y){
   const n = npcAt(x, y) || followerAt(x, y);
   if (n && n.asleep) return toast(asleepNote(n));   // (for the night: js/daynight.js)
   if (n) return n.shoo ? shooAway(n) : talk(n);

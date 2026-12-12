@@ -803,6 +803,11 @@ Once you know 大 and 小, a wild creature can be a big one or a little one: its
 | 你有鱼吗？ | nǐ yǒu yú ma? | Do you have a fish? | 渔夫 (Fisherman) |  |
 | 这是钱。 | zhè shì qián. | Here’s some money. | 渔夫 (Fisherman) |  |
 | 你看！鸟！ | nǐ kàn! niǎo! | Look! Birds! | 农民 (Farmer) |  |
+| 红色的鸟！ | hóngsè de niǎo! | The red bird! |  |  |
+| 黄色的鸟！ | huángsè de niǎo! | The yellow bird! |  |  |
+| 白色的鸟！ | báisè de niǎo! | The white bird! |  |  |
+| 黑色的鸟！ | hēisè de niǎo! | The black bird! |  |  |
+| 棕色的鸟！ | zōngsè de niǎo! | The brown bird! |  |  |
 | 我饿了。你有米饭吗？ | wǒ è le. nǐ yǒu mǐfàn ma? | I’m hungry. Do you have any rice? | 农民 (Farmer) |  |
 | 这是牛吗？ | zhè shì niú ma? | Is this a cow? | 小猴子 (You) |  |
 | 是！ | shì! | Yes! | 农民 (Farmer) |  |
@@ -855,6 +860,9 @@ Once you know 大 and 小, a wild creature can be a big one or a little one: its
 | 我看见房子！ | wǒ kànjiàn fángzi! | I can see a house! |  |  |
 | 很多叶子！ | hěn duō yèzi! | So many leaves! | 大师兄 (The senior pupil) |  |
 | 你扫叶子吧。 | nǐ sǎo yèzi ba. | You sweep up the leaves. | 大师兄 (The senior pupil) |  |
+| 扫北边的叶子！ | sǎo běibian de yèzi! | Sweep the leaves on the north side! |  |  |
+| 扫南边的叶子！ | sǎo nánbian de yèzi! | Sweep the leaves on the south side! |  |  |
+| 扫东边的叶子！ | sǎo dōngbian de yèzi! | Sweep the leaves on the east side! |  |  |
 | 这是桶。 | zhè shì tǒng. | This is a bucket. | 大师兄 (The senior pupil) |  |
 | 我要三桶水。 | wǒ yào sān tǒng shuǐ. | I need three buckets of water. |  |  |
 | 这是斧头。 | zhè shì fǔtou. | This is an axe. | 大师兄 (The senior pupil) |  |
@@ -1435,6 +1443,11 @@ Once you know 大 and 小, a wild creature can be a big one or a little one: its
 | 你在泡泡里！ | nǐ zài pàopao lǐ! | You’re in a bubble! | 海龟 (sea turtle) |  |
 | 我游，你走。 | wǒ yóu, nǐ zǒu. | I swim, you walk. | 海龟 (sea turtle) |  |
 | 你有五个海星朋友了！ | nǐ yǒu wǔ gè hǎixīng péngyou le! | You’ve got five starfish friends now! | 海龟 (sea turtle) |  |
+| 红色的海星！ | hóngsè de hǎixīng! | The red starfish! |  |  |
+| 橙色的海星！ | chéngsè de hǎixīng! | The orange starfish! |  |  |
+| 黄色的海星！ | huángsè de hǎixīng! | The yellow starfish! |  |  |
+| 粉色的海星！ | fěnsè de hǎixīng! | The pink starfish! |  |  |
+| 蓝色的海星！ | lánsè de hǎixīng! | The blue starfish! |  |  |
 | 小心！有鲨鱼！ | xiǎoxīn! yǒu shāyú! | Careful! A shark! |  |  |
 | 我有八只脚！ | wǒ yǒu bā zhī jiǎo! | I’ve got eight feet! | 章鱼 (octopus) |  |
 | 我有几只脚？ | wǒ yǒu jǐ zhī jiǎo? | How many feet have I got? | 章鱼 (octopus) |  |
@@ -1534,6 +1547,9 @@ Once you know 大 and 小, a wild creature can be a big one or a little one: its
 | 你很慢！ | nǐ hěn màn! | You’re slow! |  |  |
 | 这个很重。 | zhège hěn zhòng. | This one’s heavy. |  |  |
 | 金箍棒很重！ | Jīngū Bàng hěn zhòng! | The staff is so heavy! |  |  |
+| 帽子！ | màozi! | The hat! |  |  |
+| 衣服！ | yīfu! | The clothes! |  |  |
+| 鞋！ | xié! | The shoes! |  |  |
 | 我是南海龙王。 | wǒ shì Nánhǎi Lóngwáng. | I’m the Dragon King of the South Sea. |  |  |
 | 我是西海龙王。 | wǒ shì Xīhǎi Lóngwáng. | I’m the Dragon King of the West Sea. |  |  |
 | 我是北海龙王。 | wǒ shì Běihǎi Lóngwáng. | I’m the Dragon King of the North Sea. |  |  |
@@ -2067,6 +2083,10 @@ Sentences that haven't been checked yet: new ones waiting to go into the game, a
 
 | Chinese | Pinyin | English | Where | Notes |
 | --- | --- | --- | --- | --- |
+| 红色的鸟！ | hóngsè de niǎo! | The red bird! | New on 12 December 2026 (the practice plan: more practice that feels like play): the farmer, calling out which bird to shoo off his rice (and 黄色, 白色, 黑色 and 棕色 的鸟！ the same way). Is it natural? |  |
+| 扫北边的叶子！ | sǎo běibian de yèzi! | Sweep the leaves on the north side! | New on 12 December 2026 (the practice plan: more practice that feels like play): the senior pupil, calling out which heap of leaves to sweep in the cave’s courtyard in autumn (and 南边, 东边 the same way). Is it natural? |  |
+| 帽子！ | màozi! | The hat! | New on 12 December 2026 (the practice plan: more practice that feels like play): the Dragon King, calling out which of his brothers’ gifts to take next (and 衣服！ and 鞋！ the same way). Is it natural? |  |
+| 红色的海星！ | hóngsè de hǎixīng! | The red starfish! | New on 12 December 2026 (the practice plan: more practice that feels like play): the sea turtle, calling out each of your starfish friends by its colour, for you to swim to (and 橙色, 黄色, 粉色 and 蓝色 the same way). Is it natural? |  |
 | 草里有蛇！ | cǎo lǐ yǒu shé! | There are snakes in the grass! | New on 16 November 2026 (the start of the game, after playing it): the rabbit by the long grass on the mountain path, before you’ve met your first snake (after it, 路上有蛇！ teaches 路). Is it natural? |  |
 | 我不去！ | wǒ bù qù! | I’m not going! | New on 16 November 2026 (the start of the game, after playing it): the big monkey, as the troop wonders where the river comes from and the old monkey says there are snakes up the mountain. Is it natural? |  |
 | 谁去看看？ | shéi qù kànkan? | Who will go and take a look? | New on 16 November 2026 (the start of the game, after playing it): the old monkey, next. Is it natural? |  |
