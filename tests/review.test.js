@@ -9,8 +9,8 @@ const {loadGame} = require('./fake-browser');
 const get = (game, expr) => JSON.parse(game.run(`JSON.stringify(${expr})`));
 // A game with these words caught, known well (right three times in a row), in this order in the list.
 const WORDS = ['石头', '山', '花', '草', '树', '河', '水', '鱼', '桃子', '苹果', '猴子', '鸟', '兔子', '狐狸', '松鼠', '山羊'];
-function game(words = WORDS){
-  const g = loadGame({save: {version: 29, started: true, turn: 0, w: Object.fromEntries(words.map((w, i) => [w, {lv: 1, ok: 3, next: i}]))}});
+function game(words = WORDS, area = 1){
+  const g = loadGame({save: {version: 29, started: true, area, turn: 0, w: Object.fromEntries(words.map((w, i) => [w, {lv: 1, ok: 3, next: i}]))}});
   g.run('save = () => {}');   // (no need to keep it)
   return g;
 }
@@ -31,13 +31,42 @@ test('a new word comes back within a few questions', () => {
   assert.ok(get(g, "needsPractice('蛇')"), 'and it needs practice');
 });
 
-test('a word you get right goes further back each time in a row: 4, 8, 16, 32, then 64 questions', () => {
+const gapsOf = (g, n) => { const gaps = []; for (let i = 0; i < n; i++){ g.run("answer('石头', true, 'listen')"); gaps.push(get(g, "rec('石头').next - S.turn")); } return gaps; };
+test('a word you get right once stays near the front; then it goes further back each time in a row: 8, 16, 32, then 64 questions', () => {
   const g = game();
   g.run("S.w['石头'].ok = 0");
-  const gaps = [];
-  for (let i = 0; i < 6; i++){ g.run("answer('石头', true, 'listen')"); gaps.push(get(g, "rec('石头').next - S.turn")); }
-  assert.deepEqual(gaps, [4, 8, 16, 32, 64, 64]);
+  g.run("answer('石头', true, 'listen')");
+  assert.equal(order(g).indexOf('石头'), 4, 'right once: four words ahead of it');
+  assert.ok(get(g, "needsPractice('石头')"), 'and it still needs practice');
+  assert.deepEqual(gapsOf(g, 6), [8, 16, 32, 64, 64, 64]);
   assert.ok(!get(g, "needsPractice('石头')"), 'right twice in a row: it doesn’t need practice');
+});
+
+// (as many of the game's words as a game by the sea knows, 265 in all, 石头 first)
+const manyWords = n => [...new Set(['石头', ...get(game([], 3), 'ORDER')])].slice(0, n);
+test('knowing hundreds of words, one you know very well waits longer: as many questions as you know words, up to 256', () => {
+  for (const [n, gaps] of [[150, [8, 16, 32, 64, 128, 150, 150]], [265, [8, 16, 32, 64, 128, 256, 256]]]){
+    const words = manyWords(n);
+    assert.equal(words.length, n);
+    const g = game(words, 3);
+    g.run("S.w['石头'].ok = 1");
+    assert.deepEqual(gapsOf(g, 7), gaps, `${n} words`);
+  }
+});
+
+test('a new word comes back first, even behind hundreds of overdue words, till it’s right twice in a row (the practice plan, 12 December 2026)', () => {
+  // (lots of words, all overdue: each came back long ago, as with hundreds of words they are)
+  const many = manyWords(200);
+  const g = game(many, 3);
+  g.run('S.turn = 1000');
+  const w = get(g, 'ORDER.find(w => WORDS[w].pic && lvl(w) < 1)');
+  g.run(`setSeen(${JSON.stringify(w)})`);
+  for (const time of ['caught', 'right once']){
+    assert.ok(order(g).indexOf(w) <= 4, `${time}: near the front`);
+    g.run(`answer(${JSON.stringify(w)}, true, 'listen')`);
+  }
+  assert.ok(!get(g, `needsPractice(${JSON.stringify(w)})`), 'right twice in a row');
+  assert.ok(order(g).indexOf(w) > 100, 'and now it waits its turn with the rest');
 });
 
 test('a wrong choice in a fill-the-gap question counts too: the word comes back soon (nothing else is taken away)', async () => {

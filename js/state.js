@@ -447,11 +447,16 @@ function answer(w, ok, type){
 // A new word goes in behind the first NEW_PLACE words you got right last time, and a word you get wrong behind the
 // first WRONG_PLACE, so they come back within a few questions, however many words are waiting. (Only behind words
 // you got right: words you keep missing never fill the front between them, keeping every other word waiting.)
-// A word you get right comes back RIGHT_GAPS questions later, more the more times in a row you've got it right.
+// A word needs practice until you've got it right twice in a row (new, or missed since): the practice post's !, its
+// shells and the title screen count those. Right once, it stays near the front, behind the first AGAIN_PLACE (decided
+// 12 December 2026, the practice plan's second step: it came back 4 questions later, which with hundreds of words
+// meant behind every word that was overdue, so a new word was often asked once and never again). Right twice in a row
+// or more, it comes back RIGHT_GAPS questions later, more the more times in a row you've got it right, up to 64, or
+// once you know more words than that, as many as you know, up to 256 (64 till then, set when the game had about 60
+// words: with hundreds, words you know very well filled the front; with a few, they'd wait far too long).
 // Because the count only goes up, every word's turn comes round: nothing gets stuck at the back. Questions pick at random from the first few that
-// suit them (nextWords), so you can't tell what's coming. A word needs practice until you've got it right twice
-// in a row (new, or missed since): the practice post's !, its shells and the title screen count those.
-const NEW_PLACE = 3, WRONG_PLACE = 2, RIGHT_GAPS = [4, 8, 16, 32, 64], PICK_FROM = 3;
+// suit them (nextWords), so you can't tell what's coming.
+const NEW_PLACE = 3, WRONG_PLACE = 2, AGAIN_PLACE = 4, RIGHT_GAPS = [8, 16, 32, 64, 128, 256], PICK_FROM = 3;
 const reviewKey = w => { const n = (S.w[w] || {}).next; return typeof n === 'number' ? n : -1e9; };
 const reviewOrder = words => [...words].sort((a, b) => (reviewKey(a) - reviewKey(b)) || (lvl(a) - lvl(b)));   // (the least known first, if level)
 const nextWords = (words, n = 1) => shuffle(reviewOrder(words).slice(0, n + PICK_FROM - 1)).slice(0, n);   // n of them, from near the front
@@ -464,6 +469,10 @@ function reviewed(w, ok){   // you answered a question about w: a turn goes by, 
   if (lvl(w) < 1) return;
   const r = rec(w);
   S.turn = (S.turn || 0) + 1;
-  if (ok){ r.ok = (r.ok || 0) + 1; r.next = S.turn + RIGHT_GAPS[Math.min(r.ok, RIGHT_GAPS.length) - 1]; }
+  if (ok){
+    r.ok = (r.ok || 0) + 1;
+    if (r.ok < 2) slotIn(w, AGAIN_PLACE);
+    else r.next = S.turn + Math.min(RIGHT_GAPS[Math.min(r.ok - 1, RIGHT_GAPS.length) - 1], Math.max(64, ORDER.filter(x => lvl(x) >= 1).length));
+  }
   else { r.ok = 0; slotIn(w, WRONG_PLACE); }
 }
