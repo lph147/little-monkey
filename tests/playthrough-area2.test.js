@@ -15,13 +15,14 @@ const path = require('node:path');
 const {loadGame} = require('./fake-browser');
 const {watchBeside, besideTasks} = require('./beside');
 const {startsKeeper} = require('./starts');   // (the game just before each part begins: Start at…, js/starts.js)
+const {practiceKeeper} = require('./practice');   // (every question and word caught, for the practice report: npm run practice)
 const SHOW = !!process.env.SHOW_PLAY;   // (each thing done, as it's done: to see where it gets stuck)
 
 test('the human world can be played from sailing in to the end of Area 2', async () => {
   const start = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'tools', 'area2-start.json'), 'utf8'));
   const game = loadGame({dom: true, save: {...start, area: 2}});   // (as the sail leaves it: the page loads again in Area 2)
   watchBeside(game);
-  const starts = startsKeeper(game);
+  const starts = startsKeeper(game), practice = practiceKeeper(game);
   const run = code => game.run(code);
   const get = expr => JSON.parse(run(`JSON.stringify(${expr})`));
   const sheet = game.el('#sheet'), talkBox = game.el('#talk');
@@ -256,7 +257,7 @@ test('the human world can be played from sailing in to the end of Area 2', async
   // The game just before each part begins, to start at for testing (npm run starts writes them to tools/starts/; Area 2's
   // first is Area 1's, beside your raft)
   assert.deepEqual(Object.keys(starts.kept).sort(), [...Array.from({length: 17}, (_, i) => 'a2p' + (i + 1)), 'a3p0'].sort(), 'a start for every part, and for Chapter 5');
-  starts.write();
+  starts.write(); practice.write();
   // Everything said on the way has a voice clip
   const clips = require('../tools/make-voices').plan().clips, said = get('__said');
   assert.ok(said.length > 200, 'the game should say plenty aloud');

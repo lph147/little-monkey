@@ -9,11 +9,12 @@ const assert = require('node:assert/strict');
 const {loadGame} = require('./fake-browser');
 const {watchBeside, besideTasks} = require('./beside');
 const {startsKeeper} = require('./starts');   // (the game just before each part begins: Start at…, js/starts.js)
+const {practiceKeeper} = require('./practice');   // (every question and word caught, for the practice report: npm run practice)
 
 test('Flower Fruit Mountain can be played from start to finish', async () => {
   const game = loadGame({dom: true});
   watchBeside(game);   // (no task about someone as you finish with them, still beside them: they go straight on)
-  const starts = startsKeeper(game);
+  const starts = startsKeeper(game), practice = practiceKeeper(game);
   const run = code => game.run(code);
   const get = expr => JSON.parse(run(`JSON.stringify(${expr})`));
   const sheet = game.el('#sheet'), talkBox = game.el('#talk');
@@ -1021,7 +1022,7 @@ test('Flower Fruit Mountain can be played from start to finish', async () => {
     'Part 1: A new home ground', 'Part 2: The school', 'Part 3: Food for the feast', 'Part 4: The feast', 'Part 5: Setting sail'], 'the story, part by part');
   // The game just before each part begins, to start at for testing (npm run starts writes them to tools/starts/)
   assert.deepEqual(Object.keys(starts.kept).sort(), ['a1p1', 'a1p2', 'a1p3', 'a1p4', 'a1p5', 'a1p6', 'a1p7', 'a1p8', 'a2p0'], 'a start for every part after the first (a new game), and for Chapter 2');
-  starts.write();
+  starts.write(); practice.write();
   // Till everything built is done, there's always a task to say what's next (28 October 2026: once the cow was home, the
   // garden waited with only a ! over the big monkey, and your tasks said the rest was coming soon)
   assert.deepEqual(deadEnds, [], 'your tasks were never empty while there was more to do');
