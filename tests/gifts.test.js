@@ -30,6 +30,19 @@ const tick = () => new Promise(r => setImmediate(r));
 async function play(g, code){ let done = false; const p = Promise.resolve(g.run(code)).then(() => { done = true; }); for (let i = 0; i < 4000 && !done; i++){ await tick(); g.flush(); } await p; }
 const goTo = (g, place, x, y, dir) => g.run(`S.pos = {place: '${place}', x: ${x}, y: ${y}, dir: '${dir}'}; setPlace('${place}'); placeCharacters(); placePlayer(); lastTalk = null`);
 const press = (g, x, y, dir) => { g.run(`S.pos = {place: PLACE, x: ${x}, y: ${y}, dir: '${dir}'}; placePlayer(); lastTalk = null`); return play(g, 'interact(...facing()).then(runEvents)'); };
+// Beating the drum yourself (the beat step): he says how many (三！, 四！ or 五！), and you press Beat it that many times
+// (how many: right, or one more, wrong), then That's it.
+async function beatDrum(g, x, y, dir, {off = 0} = {}){
+  g.run(`S.pos = {place: PLACE, x: ${x}, y: ${y}, dir: '${dir}'}; placePlayer(); lastTalk = null`);
+  let done = false; const pr = Promise.resolve(g.run('interact(...facing()).then(runEvents)')).then(() => { done = true; });
+  for (let i = 0; i < 200 && !g.el('#sheet').querySelector('[data-a=beat]'); i++){ await tick(); g.flush(); }
+  const n = {'三': 3, '四': 4, '五': 5}[get(g, '__said').at(-1).slice(-2, -1)] + off;
+  for (let i = 0; i < n; i++){ g.el('#sheet').querySelector('[data-a=beat]').click(); await tick(); }
+  g.el('#sheet').querySelector('[data-a=done]').click();
+  for (let i = 0; i < 4000 && !done; i++){ await tick(); g.flush(); }
+  await pr;
+  return n;
+}
 const said = g => { const s = get(g, '__said'); g.run('__said.length = 0'); return s; };
 const notes = g => { const s = get(g, '__notes'); g.run('__notes.length = 0'); return s; };
 const p = (g, k) => get(g, `here().${k}`);
@@ -58,9 +71,13 @@ test('the drum and the bell, either side of the throne: beaten and rung with you
   assert.ok(notes(g).some(n => /Beat the (鼓 \()?drum\)? first/.test(n)), 'the drum first');
   assert.equal(p(g, 'gifts'), 1);
   assert.equal(get(g, 'promptFor(5, 2)'), 'Beat it');
-  await press(g, 5, 3, 'up');
+  const turn = get(g, 'S.turn || 0');
+  await beatDrum(g, 5, 3, 'up');
   assert.deepEqual(notes(g).filter(n => /^card:/.test(n)), ['card: 鼓'], 'for a game that never bought the cave’s drum');
-  assert.deepEqual(said(g), ['dragonKing: 还有钟！']);
+  const heard = said(g);
+  assert.match(heard[0], /^dragonKing: [三四五]！$/, 'he says how many beats');
+  assert.equal(heard.at(-1), 'dragonKing: 还有钟！');
+  assert.equal(get(g, 'S.turn'), turn + 1, 'and it counts as a question');
   assert.equal(p(g, 'gifts'), 2);
   assert.deepEqual(tasks(g), ['bell']);
   assert.ok(get(g, 'seaRings.length') > 0, 'rings of sound spreading through the water');
@@ -68,9 +85,9 @@ test('the drum and the bell, either side of the throne: beaten and rung with you
   await press(g, 10, 3, 'up');
   assert.deepEqual(notes(g).filter(n => /^card:/.test(n)), ['card: 钟']);
   assert.deepEqual(get(g, '__scenes'), ['brothers']);
-  const heard = said(g);
-  assert.equal(heard[0], 'dragonKing: 他们来了！');
-  assert.ok(['dragonKing: 帽子！', 'dragonKing: 衣服！', 'dragonKing: 鞋！'].includes(heard[1]), 'then he calls out which gift to take first (Which one?)');
+  const heard2 = said(g);
+  assert.equal(heard2[0], 'dragonKing: 他们来了！');
+  assert.ok(['dragonKing: 帽子！', 'dragonKing: 衣服！', 'dragonKing: 鞋！'].includes(heard2[1]), 'then he calls out which gift to take first (Which one?)');
   assert.equal(p(g, 'gifts'), 3);
   assert.deepEqual(['southKing', 'westKing', 'northKing'].map(id => at(g, id)), [['hall', 6, 5], ['hall', 8, 5], ['hall', 10, 5]]);
   assert.deepEqual(['southKing', 'westKing', 'northKing'].map(id => bubble(g, id)), ['!', '!', '!']);
@@ -82,9 +99,19 @@ test('the drum and the bell, either side of the throne: beaten and rung with you
 
 test('a game that knows 鼓 (it bought the cave’s drum) just beats it', async () => {
   const g = game({gifts: 1}, {pos: {place: 'hall', x: 4, y: 2, dir: 'right'}, known: [...KNOWN, '鼓']});
-  await press(g, 4, 2, 'right');
+  await beatDrum(g, 4, 2, 'right');
   assert.deepEqual(notes(g).filter(n => /^card:/.test(n)), []);
   assert.equal(p(g, 'gifts'), 2);
+});
+
+test('beat the drum too many times, and it counts as missed: he beats it with you, so you hear how many; after, you can beat it again whenever you like', async () => {
+  const g = game({gifts: 1}, {pos: {place: 'hall', x: 5, y: 3, dir: 'up'}, known: [...KNOWN, '鼓']});
+  const n = await beatDrum(g, 5, 3, 'up', {off: 1});
+  const w = ['三', '四', '五'][n - 4];
+  assert.equal(get(g, `rec("${w}").ok`), 0, 'missed');
+  assert.ok(notes(g).some(t => new RegExp(`${n - 1} beats`).test(t)), 'told how many it was');
+  assert.equal(p(g, 'gifts'), 2, 'and the story goes on');
+  assert.equal(get(g, 'promptFor(5, 2)'), 'Beat it', 'whenever you like after');
 });
 
 test('the three dragon kings’ gifts: 给你！, each put on as you watch, its card, and what you say wearing it; then the Dragon Queen’s 好看！', async () => {

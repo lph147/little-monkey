@@ -59,6 +59,10 @@ const GIFT_CALL = {call:'giftCall', by:'dragonKing', things:[
   {who:'southKing', word:'帽子', say:'takeHat', doneIf:{south:1}}, {who:'westKing', word:'衣服', say:'takeClothes', doneIf:{west:1}},
   {who:'northKing', word:'鞋', say:'takeShoes', doneIf:{north:1}}],
   listen:'Which gift does the Dragon King mean? Go to the brother holding it out, and press A.', hop:'Not that one! Listen to the Dragon King again.'};
+// The crab general's orders (Fall in!: the fallIn step, js/sea.js), in the master's compass words; and the Dragon King's
+// count for his drum (the beat step), beaten yourself. Decided 12 December 2026, the practice plan.
+const FALL_IN = n => ({fallIn:n, lines:{'北边':'fallNorth', '南边':'fallSouth', '东边':'fallEast', '西边':'fallWest'}, done:'The shrimp soldiers turn with you, every one!'});
+const BEAT_IT = {beat:'drum', by:'dragonKing', from:{'三':'beatThree', '四':'beatFour', '五':'beatFive'}, label:'The Dragon King says how many beats. Beat it that many times!'};
 const SEA_FLOOR = {look:'seaSand', walk:true, word:'沙子', newNote:'沙子 means sand. The seabed is covered in it, soft and pale.'};
 const SEA_SHELL_NOTE = '贝壳 means shell. The shells you’ve been collecting all along are 贝壳! From now on, your money says so: 🐚 贝壳.';
 const SEA_WEED = {look:'seaweed', walk:true, word:'水草', newNote:'水草 means seaweed: 水 water + 草 grass. It sways round the seabed’s edges.'};
@@ -98,8 +102,9 @@ const HALL_LEGEND = {
   'E': {look:'treasuryDoor', becomes:[{if:{hall:{atLeast:3}}, to:'e'}]}, 'e': {look:'treasuryDoorOpen', walk:true},   // (the treasury's door, at the back: open once the Dragon Queen opens it)
   // (step 9) the Dragon King's drum and bell, either side of his throne: beaten and rung with your staff, to call his brothers
   'G': {look:'palaceDrum', landmark:true, word:'鼓', newNote:'鼓 means drum. The Dragon King’s great drum stands beside his throne.', onLook:[
-    {if:{gifts:1}, label:'Beat it', do:[{strike:'drum', times:3}, {if:{new:'鼓'}, newWord:'鼓', note:'鼓 means drum. BOOM! BOOM! BOOM! The sound rolls out across the sea.'},
-      {set:{gifts:2}}, {say:'bellToo', by:'dragonKing'}, {message:'Now ring the bell, on the other side of the throne!'}]}]},
+    {if:{gifts:1}, label:'Beat it', do:[BEAT_IT, {if:{new:'鼓'}, newWord:'鼓', note:'鼓 means drum. BOOM! BOOM! BOOM! The sound rolls out across the sea.'},
+      {set:{gifts:2}}, {say:'bellToo', by:'dragonKing'}, {message:'Now ring the bell, on the other side of the throne!'}]},
+    {if:{gifts:{atLeast:2}}, label:'Beat it', do:[BEAT_IT]}]},
   'B': {look:'palaceBell', landmark:true, word:'钟', onLook:[
     {if:{gifts:0}, do:[{message:'A great bronze bell hangs beside the Dragon King’s throne.'}]},
     {if:{gifts:1}, do:[{message:'A great bronze bell hangs beside the throne. Beat the {鼓|drum} first, on the other side!'}]},
@@ -1136,6 +1141,8 @@ const EASTERN_SEA = {
     iAmFast: {zh:'我 很 快 ！', en:'I’m fast!'}, youAreSlow: {zh:'你 很 慢 ！', en:'You’re slow!'},
     thisIsHeavy: {zh:'这个 很 重 。', en:'This one’s heavy.'},
     staffHeavy: {zh:'金箍棒 很 重 ！', en:'The staff is so heavy!'},
+    fallNorth: {zh:'看 北边 ！', en:'Eyes north!'}, fallSouth: {zh:'看 南边 ！', en:'Eyes south!'}, fallEast: {zh:'看 东边 ！', en:'Eyes east!'}, fallWest: {zh:'看 西边 ！', en:'Eyes west!'},   // (the crab general: FALL_IN)
+    beatThree: {zh:'三 ！', en:'Three!'}, beatFour: {zh:'四 ！', en:'Four!'}, beatFive: {zh:'五 ！', en:'Five!'},   // (the Dragon King: BEAT_IT)
     takeHat: {zh:'帽子 ！', en:'The hat!'}, takeClothes: {zh:'衣服 ！', en:'The clothes!'}, takeShoes: {zh:'鞋 ！', en:'The shoes!'},   // (GIFT_CALL)
     iAmSouth: {zh:'我 是 南海龙王 。', en:'I’m the Dragon King of the South Sea.'}, iAmWest: {zh:'我 是 西海龙王 。', en:'I’m the Dragon King of the West Sea.'},
     iAmNorth: {zh:'我 是 北海龙王 。', en:'I’m the Dragon King of the North Sea.'},
@@ -1288,7 +1295,7 @@ const EASTERN_SEA = {
     ],
     // the Dragon Queen's idea: the iron pillar in the treasury, glowing (her whisper), and she leads you to its door
     dragonQueen: [
-      {if:{hall:2}, do:[{say:'queenWhisper'}, {leadTo:[12, 1], you:[12, 2, 'up']}, {set:{hall:3}},
+      {if:{hall:2}, do:[{say:'queenWhisper'}, {whisper:['柱子', '光', '重'], by:'dragonQueen', label:'The Dragon Queen whispers a clue', done:'A pillar, a light, something heavy: what could it be?'}, {leadTo:[12, 1], you:[12, 2, 'up']}, {set:{hall:3}},
         {message:'The Dragon Queen opens the {门|door} at the back of the throne hall, and the Dragon King follows her in, to the treasury.'}]},
       {do:[{chat:['queenHello', 'goldenLight', 'lovely', 'goldHatLovely', 'kingHasBell']}]}],
     carrier1: [{do:[{chat:['tooHeavy', 'thisIsHeavy', 'drillShout', 'notLight']}]}], carrier2: [{do:[{chat:['tooHeavy', 'thisIsHeavy', 'drillShout', 'notLight']}]}],
@@ -1303,10 +1310,11 @@ const EASTERN_SEA = {
     crab: [
       {if:{palace:1}, do:[
         {say:'mySoldiers', teach:'兵'}, {newWord:'兵', note:'兵 means soldier. 虾兵, the shrimp soldiers, are shrimp + soldier!'},
-        {countTens:["ten","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety","hundred"]},
+        {message:'Fall in! You join the end of the line, and the crab general barks his orders.'}, FALL_IN(4),
+        {countTens:["ten","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety","hundred"], stops:[1, 2, 10]},
         {newWord:'百', note:'百 means hundred: 一百, one hundred. Ten rows of ten soldiers!'},
         {say:'hundredSoldiers'}, {set:{palace:2}}, {message:'Something is guarding the palace door. Go and meet it!'}]},
-      {if:{palace:{atLeast:2}}, do:[{chat:['mySoldiers', 'hundredSoldiers', 'lobsterFriend']}, {countTens:["ten","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety","hundred"]}]},
+      {if:{palace:{atLeast:2}}, do:[{chat:['mySoldiers', 'hundredSoldiers', 'lobsterFriend']}, FALL_IN(2), {countTens:["ten","twenty","thirty","forty","fifty","sixty","seventy","eighty","ninety","hundred"], stops:[1, 2, 10]}]},
       {do:[{say:'mySoldiers'}]}
     ],
     // the shrimp soldiers: drilling, and a few things to say (the staff, once it's yours)

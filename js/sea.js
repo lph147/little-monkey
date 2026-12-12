@@ -256,7 +256,23 @@ Object.assign(SCENE_ART, {dive: drawDive});
 // as the master's class counted on from ten (decided 15 November 2026, the Eastern Sea's plan): a row of ten soldiers
 // marches in at a time, and he says how many now, 十, 二十, 三十… till ten rows, a hundred. The tens are heard and counted,
 // made of words you know; the last line teaches 百.
-function countTens(who, keys){
+// At a row in stops (the practice plan, 12 December 2026: Fall in!), he stops first, and asks how many there are now: you
+// choose its number (十, 二十 or 一百, those you know), the rows in front of you, then hear him say it.
+const TENS_AT = {1:'十', 2:'二十', 10:'百'};
+async function tensQ(n, who){
+  const w = TENS_AT[n], soldier = mapSprite('虾兵').toDataURL();
+  const tens = shuffle(Object.values(TENS_AT).filter(x => x !== w && lvl(x) >= 1)), teens = shuffle(TEENS.filter(x => x !== w && lvl(x) >= 1));
+  const opts = shuffle([w, ...tens, ...teens].slice(0, 3));   // (the other tens you know first, then numbers you know near them)
+  const shown = o => o === '百' ? '一百' : o;
+  const rows = Array.from({length: n}, () => `<div class="tenrow">${`<img alt="" src="${soldier}">`.repeat(10)}</div>`).join('');
+  const ok = await pictureQ({head:`<div class="qhead lessonhead"><div class="who" aria-hidden="true">${portrait(who)}</div><p class="label">How many soldiers now? Read it. Which is it?</p></div>`,
+    body:`<div class="tens">${rows}</div>`, options:opts.map(o => `${shown(o)}<span class="cap">${o === '百' ? 'yìbǎi' : WORDS[o].py}</span>`), text:true,
+    answerIdx:opts.indexOf(w), word:w, type:'read'});
+  closeCard();
+  answer(w, ok, 'read');
+  return ok;
+}
+function countTens(who, keys, stops = []){
   return new Promise(res => {
     const soldier = mapSprite('虾兵').toDataURL(), face = speaker(who);
     let n = 1;
@@ -271,14 +287,74 @@ function countTens(who, keys){
       on('[data-a=say]', () => say(line.t.join(''), null, who));
       on('[data-a=next]', next);
     };
-    const next = () => {
+    const asks = k => stops.includes(k) && TENS_AT[k] && lvl(TENS_AT[k]) >= 1;
+    const next = async () => {
       if (n === keys.length){ closeCard(); res(); return; }
-      n++; SFX.tock(); show(); say(L[keys[n - 1]].t.join(''), null, who);
+      n++; SFX.tock();
+      if (asks(n)){ closeCard(); await tensQ(n, who); }
+      show(); say(L[keys[n - 1]].t.join(''), null, who);
     };
-    show(); say(L[keys[0]].t.join(''), null, who);
+    (async () => { if (asks(1)) await tensQ(1, who); show(); say(L[keys[0]].t.join(''), null, who); })();
   });
 }
-STEPS.countTens = async (s, who) => { await countTens(who, s.countTens); };
+STEPS.countTens = async (s, who) => { await countTens(who, s.countTens, s.stops || []); };
+
+/* ================= FALL IN! ================= */
+// The crab general's orders (fallIn: how many; lines: each side's line, such as 看北边！), only in Chinese, the sides you
+// know, those needing practice first: you turn to face it with the D-pad and press A, with his soldiers (the master's face
+// question: faceQ in js/year.js). Decided 12 December 2026, the practice plan.
+STEPS.fallIn = async (s, who) => {
+  const pool = Object.keys(s.lines).filter(w => WORDS[w] && lvl(w) >= 1);
+  const words = nextWords(pool, Math.min(s.fallIn, pool.length));
+  for (let i = 0; i < words.length; i++) await faceQ(who, s.lines[words[i]], words[i], {check:true});
+  if (words.length && s.done) toast(fill(s.done));
+};
+
+/* ================= THE QUEEN'S WHISPER ================= */
+// She whispers clue words, one at a time (whisper: the words; those you know), and you choose what you heard: listening
+// questions (decided 12 December 2026, the practice plan: 柱子, 光, 重, a pillar, a light and something heavy).
+STEPS.whisper = async s => {
+  const words = s.whisper.filter(w => WORDS[w] && lvl(w) >= 1 && WORDS[w].pic);
+  for (let i = 0; i < words.length; i++){
+    const w = words[i], q = wordQuestion(w, null, 'listen');
+    const ok = await pictureQ({head:`<div class="qhead lessonhead"><div class="who" aria-hidden="true">${portrait(s.by || 'dragonQueen')}</div><p class="label">${esc(fill(s.label || 'A whisper'))} (${i + 1} of ${words.length}) Listen. Which is it?</p></div>`,
+      body:q.body, options:q.options, answerIdx:q.answerIdx, word:w, type:'listen', onShow:() => setTimeout(() => say(w), 300)});
+    closeCard();
+    answer(w, ok, 'listen');
+  }
+  if (words.length && s.done) toast(fill(s.done));
+};
+
+/* ================= BEAT IT YOURSELF ================= */
+// The Dragon King says how many beats (beat: 'drum'; from: the numbers he might say, each with its line, those you know):
+// you beat the drum that many times, a press of A each, counted aloud, then That's it (B). Too few or too many and he
+// beats the rest with you, so you hear how many (decided 12 December 2026, the practice plan).
+const BEAT_SAYS = n => COUNTING[n - 1];
+let beating = null;   // (while the card's up: how many he said, want, and how many so far, n)
+STEPS.beat = async (s, who) => {
+  const by = s.by || who, pool = Object.keys(s.from).filter(w => lvl(w) >= 1);
+  if (!pool.length) return STEPS.strike({strike:s.beat, times:3});
+  const w = nextWords(pool, 1)[0], want = COUNTING.indexOf(w) + 1;
+  await showDialog(speaker(by), L[s.from[w]], {noEn:true});
+  let n = 0;
+  beating = {want, n:0};
+  const ok = await new Promise(res => {
+    const show = () => {
+      openCard(`<p class="label">${esc(fill(s.label || 'Beat the drum as many times as he says'))}</p>
+        <div class="hearit"><button class="sayBig" data-a="again" aria-label="Hear him again">🔊</button></div>
+        <div class="beats">${n ? COUNTING.slice(0, Math.min(n, 10)).join(' ') : '<span class="small">Press A to beat it</span>'}</div>
+        <div class="actions"><button class="btn" data-a="done" data-b>That’s it</button><button class="btn primary" data-a="beat">Beat it</button></div>`);
+      on('[data-a=again]', () => say(L[s.from[w]].t.join(''), null, by));
+      on('[data-a=beat]', () => { n++; beating.n = n; SFX.drum(); const [x, y] = facing(); seaRings.push({x:(x + .5) * T, y:(y + .5) * T, t0:performance.now(), bell:false}); show(); say(BEAT_SAYS(Math.min(n, 10))); });
+      on('[data-a=done]', () => { closeCard(); beating = null; res(n === want); });
+    };
+    show();
+  });
+  answer(w, ok, 'listen');
+  if (ok){ SFX.right(); await STEPS.strike({strike:s.beat, times:want}); }
+  else { SFX.wrong(); await showNarration(`He said ${wz(w)}: ${want} beats. You beat it together, counting.`); await STEPS.strike({strike:s.beat, times:want}); }
+};
+Object.assign(STEP_OPTIONS, {countTens:['stops'], fallIn:['lines', 'done'], whisper:['label', 'by', 'done'], beat:['from', 'by', 'label']});
 
 /* ================= TOO LIGHT: THE WEIGHING ================= */
 // The Dragon King's weapons on the palace's great scale (the weigh step: one of the area's weighing, by its id), a card

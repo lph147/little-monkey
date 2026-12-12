@@ -1547,6 +1547,13 @@ Once you know 大 and 小, a wild creature can be a big one or a little one: its
 | 你很慢！ | nǐ hěn màn! | You’re slow! |  |  |
 | 这个很重。 | zhège hěn zhòng. | This one’s heavy. |  |  |
 | 金箍棒很重！ | Jīngū Bàng hěn zhòng! | The staff is so heavy! |  |  |
+| 看北边！ | kàn běibian! | Eyes north! |  |  |
+| 看南边！ | kàn nánbian! | Eyes south! |  |  |
+| 看东边！ | kàn dōngbian! | Eyes east! |  |  |
+| 看西边！ | kàn xībian! | Eyes west! |  |  |
+| 三！ | sān! | Three! |  |  |
+| 四！ | sì! | Four! |  |  |
+| 五！ | wǔ! | Five! |  |  |
 | 帽子！ | màozi! | The hat! |  |  |
 | 衣服！ | yīfu! | The clothes! |  |  |
 | 鞋！ | xié! | The shoes! |  |  |
@@ -2086,6 +2093,8 @@ Sentences that haven't been checked yet: new ones waiting to go into the game, a
 | 红色的鸟！ | hóngsè de niǎo! | The red bird! | New on 12 December 2026 (the practice plan: more practice that feels like play): the farmer, calling out which bird to shoo off his rice (and 黄色, 白色, 黑色 and 棕色 的鸟！ the same way). Is it natural? |  |
 | 扫北边的叶子！ | sǎo běibian de yèzi! | Sweep the leaves on the north side! | New on 12 December 2026 (the practice plan: more practice that feels like play): the senior pupil, calling out which heap of leaves to sweep in the cave’s courtyard in autumn (and 南边, 东边 the same way). Is it natural? |  |
 | 帽子！ | màozi! | The hat! | New on 12 December 2026 (the practice plan: more practice that feels like play): the Dragon King, calling out which of his brothers’ gifts to take next (and 衣服！ and 鞋！ the same way). Is it natural? |  |
+| 看北边！ | kàn běibian! | Eyes north! | New on 12 December 2026 (the practice plan: more practice that feels like play): the crab general, barking orders at his shrimp soldiers and you as you fall in at the end of the line (and 南边, 东边, 西边 the same way): the master’s line, as a drill order. Would a drill sergeant say something else, such as 向北看！. Is it natural? |  |
+| 三！ | sān! | Three! | New on 12 December 2026 (the practice plan: more practice that feels like play): the Dragon King, saying how many times to beat his drum (and 四！ and 五！). Is it natural? |  |
 | 红色的海星！ | hóngsè de hǎixīng! | The red starfish! | New on 12 December 2026 (the practice plan: more practice that feels like play): the sea turtle, calling out each of your starfish friends by its colour, for you to swim to (and 橙色, 黄色, 粉色 and 蓝色 the same way). Is it natural? |  |
 | 草里有蛇！ | cǎo lǐ yǒu shé! | There are snakes in the grass! | New on 16 November 2026 (the start of the game, after playing it): the rabbit by the long grass on the mountain path, before you’ve met your first snake (after it, 路上有蛇！ teaches 路). Is it natural? |  |
 | 我不去！ | wǒ bù qù! | I’m not going! | New on 16 November 2026 (the start of the game, after playing it): the big monkey, as the troop wonders where the river comes from and the old monkey says there are snakes up the mountain. Is it natural? |  |

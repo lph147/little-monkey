@@ -52,6 +52,7 @@ test('the Eastern Sea can be played from the dive to the end of Area 3', async (
       const right = get('AREA.telling[__tellId].right');
       sheet.querySelectorAll('.tells .opt').find(b => b.querySelector('.hz').textContent === right).click(); return;
     }
+    if (sheet.querySelector('[data-a=beat]')){ sheet.querySelector(run('beating.n < beating.want') ? '[data-a=beat]' : '[data-a=done]').click(); return; }   // beating the drum: as many times as he says
     if (sheet.querySelector('.bookpage')){   // the book of names: yours, then the troop's
       const ok = sheet.querySelector('[data-a=ok]');
       if (!ok.hidden){ ok.click(); return; }

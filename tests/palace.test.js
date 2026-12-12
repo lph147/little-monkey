@@ -75,6 +75,34 @@ test('the crab general: his soldiers (兵), drilling in time, then counting them
   assert.deepEqual(get(g, 'getTasks().map(t => t.id)').sort(), ['dragons', 'lobster'], 'the lobster next (and the pillars, still to look at)');
 });
 
+test('Fall in!: the crab general barks four orders, only in Chinese (看北边！), and you turn to face each with the D-pad and press A', async () => {
+  const g = game({palace: 1}, {pos: {place: 'palace', x: 6, y: 7, dir: 'down'}});
+  g.run("for (const w of ['北边', '南边', '东边', '西边']) S.w[w] = {lv: 2, ok: 2}; countTens = async () => {}");
+  g.run("globalThis.__faced = 0; { const was = showDialog; showDialog = async (who, line, o = {}) => { await was(who, line, o); if (o.turn){ __faced++; const w = {'北': 'up', '南': 'down', '东': 'right', '西': 'left'}[line.t[1][0]]; pl.dir = w; } }; }");
+  const turn = get(g, 'S.turn || 0');
+  await press(g, 6, 7, 'down');
+  const orders = said(g).filter(t => /^crab: 看[北南东西]边！$/.test(t));
+  assert.equal(orders.length, 4, 'four orders');
+  assert.equal(get(g, '__faced'), 4, 'each one to turn and face');
+  assert.ok(get(g, 'S.turn') >= turn + 4, 'each counts as a question');
+  assert.ok(notes(g).some(n => /soldiers turn with you/.test(n)));
+});
+
+test('counting the soldiers again, he stops at one row, two rows and ten, for you to say how many now: 十, 二十, 一百', async () => {
+  const g = game({palace: 2});
+  g.run("S.w['百'] = {lv: 2, ok: 2}; globalThis.__asked = []; pictureQ = async q => { __asked.push([q.word, document.querySelectorAll ? 0 : 0]); return true; }; say = (t, end) => { if (end) end(); }");
+  let done = false;
+  const p2 = Promise.resolve(g.run("countTens('crab', ['ten', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety', 'hundred'], [1, 2, 10])")).then(() => { done = true; });
+  for (let n = 1; n <= 10; n++){
+    for (let i = 0; i < 50 && !g.el('#sheet').querySelector('[data-a=next]'); i++) await tick();
+    assert.equal(g.el('#sheet').querySelectorAll('.tenrow').length, n, `${n} rows`);
+    g.el('#sheet').querySelector('[data-a=next]').click(); await tick(); await tick();
+  }
+  await p2;
+  assert.ok(done);
+  assert.deepEqual(get(g, '__asked.map(a => a[0])'), ['十', '二十', '百']);
+});
+
 test('the counting card: a row of ten soldiers at a time, each ten said, till ten rows, a hundred, 百 the word being taught', async () => {
   const g = game({palace: 1});
   g.run("globalThis.__spoke = []; say = (t, end, who) => { __spoke.push(t); if (end) end(); }");

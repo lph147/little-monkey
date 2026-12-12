@@ -21,6 +21,7 @@ function game(area = {}, {pos = {place: 'treasury', x: 7, y: 6, dir: 'up'}, know
   g.run("showDialog = async (who, line, o = {}) => { __said.push((who.match(/data-id=\"([^\"]*)\"/) || [])[1] + ': ' + line.t.join('')); }");
   g.run("infoBox = async (who, html) => { __notes.push('box: ' + html.replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ').trim()); }");
   g.run("catchQ = async w => { __notes.push('quiz: ' + w); return true; }; gapQ = async q => { __notes.push('gap: ' + q.gap); return true; }");   // (a question on a new word, or a sentence with a gap: answered)
+  g.run("pictureQ = async q => { __notes.push('heard: ' + q.word); return true; }");   // (the Dragon Queen's whisper: answered)
   g.run('placePlayer()');
   return g;
 }
@@ -46,6 +47,7 @@ test('the Dragon Queen’s idea: the iron pillar in the treasury, glowing; she l
   await press(g, 11, 4, 'up');
   assert.deepEqual(said(g), ['dragonQueen: 宝库里有一根铁柱子，它有光！']);
   assert.deepEqual(get(g, '[pl.x, pl.y, pl.dir]'), [12, 2, 'up'], 'led to the door at the back of the hall');
+  assert.deepEqual(get(g, '__notes').filter(n => /^heard:/.test(n)).sort(), ['heard: 光', 'heard: 柱子', 'heard: 重'].sort(), 'she whispers three clue words, one at a time: a pillar, a light, something heavy (those you know)');
   assert.equal(p(g, 'hall'), 3);
   assert.equal(g.run(`isOpen(${way})`), true);
   assert.equal(get(g, 'tileAt(12, 0).look'), 'treasuryDoorOpen');
