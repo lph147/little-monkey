@@ -425,11 +425,11 @@ async function gapQ({who = '', label = 'Fill the gap', t, en, gap, wrong, option
 // word asked about. Gives whether you were right.
 const IS_IT_NO_A = ['衣服', '鞋', '茶', '米饭', '米', '水', '草'], IS_IT_THE = ['海', '河'];   // (clothes, tea; the sea)
 const aWord = w => { const e = enOf(w).split(',')[0].trim(); return IS_IT_THE.includes(w) ? 'the ' + e : IS_IT_NO_A.includes(w) ? e : (/^[aeiou]/.test(e) ? 'an ' : 'a ') + e; };
-async function isItQ({who = '', pic, said}){
+async function isItQ({who = '', pic, said, crop = null}){   // (crop: a close-up of the real thing on the map, not its picture)
   const t = toks(`这 是 ${said} 吗 ？`), yes = pic === said, en = `Is this ${aWord(said)}?`;
   hear(t);
   const ok = await pictureQ({head:`<div class="qhead">${who ? `<div class="who" aria-hidden="true">${who}</div>` : ''}<div><p class="label">Is it?</p><p class="prompt">Listen, and answer 是 (yes) or 不是 (no).</p></div></div>`,
-    body:`<div class="ispic" aria-hidden="true">${picHTML(pic)}</div>${lineHTML(t)}<div class="sentence-en"></div><div class="gloss"></div>`,
+    body:`<div class="ispic" aria-hidden="true">${crop ? `<img class="crop" alt="" src="${crop}">` : picHTML(pic)}</div>${lineHTML(t)}<div class="sentence-en"></div><div class="gloss"></div>`,
     options:[`是<span class="cap">${S.pinyin ? 'shì' : ''}</span><span class="cap">yes</span>`, `不是<span class="cap">${S.pinyin ? 'bú shì' : ''}</span><span class="cap">no</span>`],
     text:true, answerIdx:yes ? 0 : 1,
     onShow:() => say(t.join('')),

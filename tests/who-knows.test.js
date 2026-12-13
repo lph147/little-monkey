@@ -16,7 +16,7 @@ function game(area, pos = {place: 'village', x: 16, y: 13, dir: 'up'}, more = {}
   g.run("mode = 'play'; save = () => {}; globalThis.__notes = []; globalThis.__said = []");
   g.run("showNarration = async t => { __notes.push(t); }; toast = t => { __notes.push(t); }; showNotice = async w => { __notes.push('card: ' + w); setSeen(w); }; practiseFirst = async () => true");
   g.run("showDialog = async (who, line) => { __said.push((who.match(/data-id=\"([^\"]*)\"/) || [])[1] + ': ' + line.t.join('')); }; replyWith = async best => { __said.push('player: ' + best); return true; }");
-  g.run("infoBox = async (who, html) => { __notes.push('box: ' + html.replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ').trim()); }; storyScene = async () => {}; matchWords = async () => new Set()");
+  g.run("infoBox = async (who, html) => { __notes.push('box: ' + html.replace(/<[^>]*>/g, ' ').replace(/\\s+/g, ' ').trim()); }; storyScene = async () => {}; matchWords = async () => new Set(); gapQ = async () => true");   // (gapQ: the storyteller's tale, tests/human-world.test.js)
   g.run('placePlayer()');
   return g;
 }

@@ -363,7 +363,7 @@ const CALL_MS = 900;   // how long a character's ! shows before they talk to you
 const LEAP_MS = 450;   // how long a leap takes, when someone stops following you and goes to their place (the follow step)
 const FLY_MS = 1500;   // how long those flying off together take, one a little after another (the fly step)
 let flyers = null;     // those flying off now: {a, from: their squares, to, t0} (drawFlyers, js/draw.js)
-const STEP_OPTIONS = {quiz:['label'], tour:['ask','label'], carry:['howMany','inHand','each','ask','took'], hit:['with','times'], eat:['note'], sail:['ask','go'], practise:['label','pic'], climb:['pulls','label','pic'], fetch:['asks','right','wrong','wrongNote','listen','done'], spy:['things','rounds','listen','found','wrong','done','ask','going','stopped'], call:['by','things','listen','hop','right','done'], turnInto:['label','ms','word','keep'], coins:['note'], pay:['note'], goTo:['at','facing'], say:['teach','hint','showTasks','ok','by'], newWord:['note','met'], leap:['from','to'], fly:['to'], card:['note'], give:['note'], battle:['win','out','meet','boss','back','lost','retry'], bag:['note'], shells:['note'], match:['stop','notYet','words'], reply:['about','pic'],
+const STEP_OPTIONS = {quiz:['label'], tour:['ask','label'], carry:['howMany','inHand','each','ask','took'], hit:['with','times'], eat:['note'], sail:['ask','go'], practise:['label','pic'], climb:['pulls','label','pic'], fetch:['asks','right','wrong','wrongNote','listen','done'], spy:['things','rounds','listen','found','wrong','done','ask','going','stopped'], call:['by','things','listen','hop','right','done'], isItHere:['things'], stall:['customers'], turnInto:['label','ms','word','keep'], coins:['note'], pay:['note'], goTo:['at','facing'], say:['teach','hint','showTasks','ok','by'], newWord:['note','met'], leap:['from','to'], fly:['to'], card:['note'], give:['note'], battle:['win','out','meet','boss','back','lost','retry'], bag:['note'], shells:['note'], match:['stop','notYet','words'], reply:['about','pic'],
   change:['at'], collect:['for','count','note','each','full','quiet'], leadTo:['you'], hold:['for'], lesson:['by'], grab:['label','missed'], follow:['park'], walk:['from','to','ms','stomp'], sleep:['room'], sell:['first'], decorate:['by', 'line']};   // extra settings a step can have
 const COUNTING = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];   // counting aloud as you collect things (the collect step), and in number lessons
 const COUNT_GAME = 3;   // counting questions in a counting game (the countGame step)
@@ -1205,6 +1205,67 @@ const STEPS = {   // what each step in the content's do-lists does; who is the c
       await isItQ({who:speaker(who), pic, said:Math.random() < .5 || !others.length ? pic : shuffle(others)[0]});
     }
   },
+  // The child's game on the map (isItHere: how many; things, each {word, at, child, you}, those you know): the child runs to
+  // each thing in turn, you with it (as leadTo), points at it, and asks 这是…吗？ about it, the thing's own word or another
+  // you know; a close-up of it on the map in the card, not a picture (decided 12 December 2026, the practice plan). With
+  // fewer than two things whose word you know, the cards, as ever.
+  async isItHere(s, who){
+    const things = s.things.filter(t => WORDS[t.word] && lvl(t.word) >= 1);
+    if (things.length < 2) return STEPS.isIt({isIt:s.isItHere}, who);
+    const pool = [...new Set([...(AREA.isIt || []), ...things.map(t => t.word)])].filter(w => WORDS[w] && WORDS[w].pic && lvl(w) >= 1);
+    const order = nextWords(things.map(t => t.word), Math.min(s.isItHere, things.length));
+    for (const w of order){
+      const t = things.find(x => x.word === w);
+      await STEPS.leadTo({leadTo:t.child, you:t.you}, who);
+      pointing = {place:PLACE, x:t.at[0], y:t.at[1], t0:performance.now()};
+      await sleep(500);
+      const others = pool.filter(x => x !== w && !alike(x, w) && toneless(x) !== toneless(w));
+      const crop = mapCrop(t.at[0], t.at[1]);
+      await isItQ({who:speaker(who), pic:w, said:Math.random() < .5 || !others.length ? w : shuffle(others)[0], crop});
+      pointing = null;
+    }
+  },
+  // Minding a stall (stall: one of the area's stalls; customers, how many): the stallholder steps out (away), leading you
+  // behind the stall (you); then each customer walks up to you and asks, only in Chinese, for so many of something, one
+  // of the orders whose words you know; you choose the thing (takeCard: the stall's goods you know) and how many (the How
+  // many card), each a listening question; the wrong one and they say so, and ask again; the right one you take off the
+  // stall and hold out, and they pay you (pay, coins) and walk back. Then the stallholder comes back (decided 12 December
+  // 2026, the practice plan: you've been the customer all through the town; now you hear it from the other side).
+  async stall(s, who){
+    const st = AREA.stalls[s.stall], goods = st.goods.filter(w => WORDS[w] && lvl(w) >= 1), seller = NPCS.find(n => n.id === who);
+    const orders = shuffle(st.orders.filter(o => goods.includes(o.word) && lvl(HOW_MANY_WORDS[o.n - 1]) >= 1)).slice(0, s.customers || 3);
+    const customers = st.customers.map(id => NPCS.find(n => n.id === id && n.place === PLACE && !n.asleep)).filter(Boolean);
+    if (!orders.length || !customers.length) return;
+    if (!seller) return;
+    const keep = [seller, ...customers]; keep.forEach(n => inClass.add(n.id));   // (kept where they walk to, till it's over, as a class is)
+    await STEPS.walk({walk:who, to:st.away});
+    await STEPS.leadTo({leadTo:[seller.x, seller.y], you:st.you}, who);   // (you step behind the stall)
+    for (const [i, o] of orders.entries()){
+      const c = customers[i % customers.length], was = [c.x, c.y, c.dir];
+      await STEPS.walk({walk:c.id, to:'you'});
+      stallNow = o;
+      for (;;){
+        await showDialog(speaker(c.id), L[o.say], {noEn:true});
+        const w = await takeCard(goods, st.ask); if (!w) break;
+        const n = await howManyCard(w, st.howMany); if (!n) break;
+        answer(o.word, w === o.word, 'listen'); answer(HOW_MANY_WORDS[o.n - 1], n === o.n, 'listen');
+        if (w === o.word && n === o.n){
+          const face = pl.dir; pl.dir = st.you[2]; await pickUpAct(w, {at:st.counter, reach:'in'}); pl.dir = face; pl.turnT = performance.now();
+          await showDialog(speaker(c.id), L[st.thanks]);
+          S.coins = (S.coins || 0) + (st.pay || 1); save(); SFX.right();
+          await showNarration(`You hand over what they asked for, and they pay you ${st.pay || 1} 🪙.`);
+          break;
+        }
+        await showDialog(speaker(c.id), L[st.wrong]);
+      }
+      stallNow = null;
+      await STEPS.walk({walk:c.id, to:was});
+      c.dir = was[2];
+    }
+    await STEPS.leadTo({leadTo:[seller.x, seller.y], you:st.back}, who);   // (back out in front of it)
+    await STEPS.walk({walk:who, to:[seller.home.x, seller.home.y]}); seller.dir = seller.home.facing || seller.dir;
+    keep.forEach(n => inClass.delete(n.id)); placeCharacters();
+  },
   // On to the next area (sail: its number), such as across the sea on your raft at the end of Area 1 (decided 4 November
   // 2026): ask first (ask: what the card says, with Go and Not now), then the game is saved and the page loads again in that
   // area (toArea, js/main.js), where its begin steps run. Your words, friends, shells, bag and clothes come with you.
@@ -1728,6 +1789,16 @@ const ACTIONS = {   // special things that happen when you press A at some tiles
 const callingHere = () => { const c = here().calling; return c && c.place === PLACE ? c : null; };
 const BIRD_HOP_MS = 500;   // a bird that isn't the one called only hops (drawn in js/draw.js): how long, and how high, in pixels, now
 const calledHop = (n, now) => n.hopAt && now - n.hopAt < BIRD_HOP_MS ? Math.round(Math.sin(Math.PI * (now - n.hopAt) / BIRD_HOP_MS) * 4) : 0;
+// What someone's pointing at (pointing: {place, x, y, t0}), such as the village child in its game: a bouncing arrow over it
+// (js/draw.js); and a close-up of the screen round a square, 3 squares across, for a card (mapCrop).
+let pointing = null;
+let stallNow = null;   // (what the customer at the stall you're minding wants: {word, n}, the stall step)
+function mapCrop(x, y){
+  const c = document.createElement('canvas'); c.width = 48; c.height = 48;
+  const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
+  g.drawImage(buf, x * T - camX() - 16, y * T - camY() - 16, 48, 48, 0, 0, 48, 48);
+  return c.toDataURL();
+}
 function callDone(t){
   if (t.doneIf && matches(t.doneIf)) return true;   // (such as a dragon king who's given you his gift)
   if (t.who) return here().shooed.includes(t.who);

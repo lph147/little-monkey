@@ -55,11 +55,14 @@ test('the human world can be played from sailing in to the end of Area 2', async
   const plan = {buy: null, count: 1};   // what to buy in the next shop; how many to pick up
   function answer(){   // do what a player would on the card that's open
     if (talking()){ run('pressA()'); return; }
-    if (sheet.querySelector('.howmany')){ sheet.querySelector(`.opt[data-i="${(plan.count || 1) - 1}"]`).click(); return; }   // how many to pick up: as many as they asked for
+    const order = get('stallNow');   // (minding the stall: as many as the customer asked for)
+    if (sheet.querySelector('.howmany')){ sheet.querySelector(`.opt[data-i="${(order ? order.n : plan.count || 1) - 1}"]`).click(); return; }   // how many to pick up: as many as they asked for
     const opts = sheet.querySelectorAll('.opt').filter(o => !o.hidden && !o.disabled);
     const wanted = opts.length && get('(u => u && (here()[u.key] || 0) >= 1 && here()[u.key] <= u.asks.length ? u.asks[here()[u.key] - 1].word : null)(AREA.unloading)');   // (taking the troop's things off the cart: what she asked for)
     const take = wanted && opts.find(o => (o.querySelector('.cap') || {}).textContent === wanted);
     if (take){ take.click(); return; }
+    const sold = order && opts.find(b => (b.querySelector('.cap') || {}).textContent === order.word);   // (and what they asked for)
+    if (sold){ sold.click(); return; }
     if (opts.length){ (sheet.querySelector(`.opt[data-i="${run('__q && __q.answerIdx')}"]`) || opts[0]).click(); return; }
     const word = sheet.querySelectorAll('.mw').find(b => !b.classList.contains('done'));
     if (word){ word.click(); sheet.querySelector(`.mp[data-w="${word.dataset.w}"]`).click(); return; }

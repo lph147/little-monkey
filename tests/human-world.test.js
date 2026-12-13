@@ -221,7 +221,9 @@ test('the whole prologue, from landing on the shore to the woodcutter’s song',
   said(g);
   await press(g, 3, 5, 'up');
   await press(g, 7, 6, 'up');
-  assert.deepEqual(said(g), ['teaKeeper: 喝茶吧！', 'player: 谢谢', 'player: 神仙在哪里？', 'teaKeeper: 我不知道。', 'teller: 我说，你听。', 'player: 神仙在哪里？', 'teller: 我不知道。']);
+  assert.deepEqual(said(g), ['teaKeeper: 喝茶吧！', 'player: 谢谢', 'player: 神仙在哪里？', 'teaKeeper: 我不知道。', 'teller: 我说，你听。', 'player: 神仙在哪里？', 'teller: 我不知道。',
+    'teller: 我说，你听。', ...['山上有一块石头。 (石头)', '石头里有一只猴子！ (猴子)', '猴子吃桃子。 (桃子)', '山上有一个瀑布。 (瀑布)', '瀑布后面有一个家。 (家)', '猴子是王！ (王)'].map(x => 'gap: ' + x)]);   // (and straight on to his tale: the practice plan)
+  assert.equal(get(g, 'here().tale'), 1);
   assert.equal(g.run('counter("askedTown")'), 3, 'the town’s three asked');
   // the school: listen! (听), children (孩子), learning (学), and their books (书)
   for (let i = 0; i < 3; i++) await press(g, 13, 5, 'up');

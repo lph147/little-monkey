@@ -299,6 +299,22 @@ const ASK = (key, helped, then) => [
     {set:{[key]:1}}, {befriend:true}, ...then]},
   {if:{...helped, [key]:0}, do:[{say:'whereImmortals', by:'player'}, {say:'dontKnow'}, {set:{[key]:1}}, {befriend:true}, ...then]}
 ];
+// The things the village child runs to for its game on the map (the isItHere step): each the thing's square (at), where
+// the child stands (child) and where you stand to look at it (you, with the way you face).
+const VILLAGE_THINGS = [
+  {word:'井', at:[22, 11], child:[21, 11], you:[22, 12, 'up']},
+  {word:'树', at:[17, 11], child:[19, 11], you:[17, 12, 'up']},
+  {word:'房子', at:[31, 8], child:[32, 10], you:[31, 9, 'up']},
+  {word:'门', at:[31, 4], child:[32, 5], you:[31, 5, 'up']}];
+// The storyteller's tale (the practice plan, 12 December 2026): Flower Fruit Mountain's words in new sentences, each with
+// the word the crowd shouts missing.
+const TALE = [
+  {gap:{sentence:'山 上 有 一 块 石头 。', en:'On the mountain there was a stone.', word:'石头', others:['鸟', '猴子']}},
+  {gap:{sentence:'石头 里 有 一 只 猴子 ！', en:'In the stone there was a monkey!', word:'猴子', others:['石头', '山']}},
+  {gap:{sentence:'猴子 吃 桃子 。', en:'The monkey ate peaches.', word:'桃子', others:['石头', '河']}},
+  {gap:{sentence:'山 上 有 一 个 瀑布 。', en:'On the mountain there was a waterfall.', word:'瀑布', others:['桃子', '鱼']}},
+  {gap:{sentence:'瀑布 后面 有 一 个 家 。', en:'Behind the waterfall there was a home.', word:'家', others:['河', '山']}},
+  {gap:{sentence:'猴子 是 王 ！', en:'The monkey was king!', word:'王', others:['鱼', '石头']}}];
 const VILLAGE_NEXT = [
   {if:{askedVillage:{below:3}}, message:'They don’t know, but they’re your friend now. Help the others in the village, and ask them too.'},
   {if:{askedVillage:3}, message:'Nobody in the village knows where the immortals are. Maybe someone further east does: the road east is open now, through the fields.'}];
@@ -472,7 +488,7 @@ const ACROSS_THE_SEA = {
     {if:{chapter:1, grown:0, season:2}, say:'manyLeaves'},
     {if:{chapter:1, grown:0, season:3}, say:'coldToday'}
   ],
-  progress: {season:0, evening:0, askChild:0, askFisher:0, askVillager:0, askFarmer:0, askGranny:0, askTea:0, askTeller:0, askDocker:0, toldSea:0, home2:0, foundBig:0, foundHungry:0, news:0, d1:0, d2:0, d3:0, north:0, lairSeen:0, key:0, freed1:0, freed2:0, freed3:0, freed4:0, freed5:0, cartWon:0, loot:0, king:0, homeAgain:0, unload:0, party:0, stickGiven:0, ch2:0,
+  progress: {childMap:0, stall:0, tale:0, season:0, evening:0, askChild:0, askFisher:0, askVillager:0, askFarmer:0, askGranny:0, askTea:0, askTeller:0, askDocker:0, toldSea:0, home2:0, foundBig:0, foundHungry:0, news:0, d1:0, d2:0, d3:0, north:0, lairSeen:0, key:0, freed1:0, freed2:0, freed3:0, freed4:0, freed5:0, cartWon:0, loot:0, king:0, homeAgain:0, unload:0, party:0, stickGiven:0, ch2:0,
     chapter:0, woodFetch:0, sky:0, door:0, caveSeen:0, teacher:0, named:0, spyGame:0, class1:0, drill:0, myTree:0, trainGame:0, class2:0, spar1:0, herbs:0, wrote:0, class3:0, fire:0, wrapped:0, class4:0, snowman:0, nyTable:0, trip:0, bigMatch:0, snowCave:0, snowTown:0, snowFields:0, snowVillage:0, sweep:0, waterFetch:0, axeFetch:0, newYear:0, grown:0, lecture:0, riddle:0, tests:0, fly:0, pine:0, sentHome:0, landed:0, dressed:0, back:0, oldFisher:0, child:0, knock:0, farmer:0, dogStop:0, exchanged:0, years:0, boat:0, song:0, stepsTop:0, cargo:0, hen1:0, hen2:0, hen3:0, hen4:0, hensDone:0, planter:0},
 
   // Numbers that text can show as {name}, and that an if can check (as Flower Fruit Mountain's).
@@ -522,6 +538,14 @@ const ACROSS_THE_SEA = {
   cloudTravel: {has:{fly:1}, note:'You leap onto a cloud, and somersault away!'},
   // The child's game, 是不是？ (Is it?): a picture of something you know and 这是…吗？ about it, the word one of these
   // (only those you know, with pictures), and you answer 是 or 不是.
+  // Minding a stall (the stall step: js/world.js): where the stallholder steps out to (away), where you stand behind it
+  // (you, facing it) and in front of it after (back), the square you take things from (counter), what it sells (goods),
+  // who comes to buy (customers), and what they say (orders: each line, its word, how many).
+  stalls: {
+    buns: {away:[7, 11], you:[4, 10, 'up'], back:[4, 11, 'up'], counter:[4, 9], goods:['包子', '米饭', '臭豆腐'], customers:['walker1', 'granny2', 'walker2'],
+      orders:[{say:'stallBuns1', word:'包子', n:1}, {say:'stallBuns2', word:'包子', n:2}, {say:'stallBuns3', word:'包子', n:3}, {say:'stallBuns4', word:'包子', n:4}, {say:'stallRice', word:'米饭', n:1}, {say:'stallRice2', word:'米饭', n:2}],
+      ask:'What does the customer want?', howMany:'How many do they want?', thanks:'thanks', wrong:'notRight', pay:1}
+  },
   isIt: ['猴子', '鱼', '鸟', '树', '花', '山', '石头', '桃子', '苹果', '水', '河', '草', '人', '鹅', '鸡', '狗', '猫', '牛', '羊', '兔子',
     '房子', '井', '门', '船', '网', '衣服', '帽子', '书', '茶', '包子', '鞋', '海', '米饭'],
 
@@ -562,6 +586,9 @@ const ACROSS_THE_SEA = {
     {id:'a2askTea', main:true, if:{knows:'茶', askTea:0}, text:'Ask the teahouse keeper {哪里|where} the immortals are', arrow:'teaKeeper'},
     {id:'a2askTeller', main:true, if:{knows:'说', askTeller:0}, text:'Ask the storyteller {哪里|where} the immortals are', arrow:'teller'},
     {id:'a2townWords', if:{exchanged:1, townWords:{below:10}}, text:'Learn to {说|talk} like the townspeople: find someone with a ! over them ({townWords}/10)', where:'town'},
+    {id:'a2tale', if:{askTeller:{atLeast:1}, tale:0, chapter:0}, text:'The storyteller in the town has a story to tell', arrow:'teller'},
+    {id:'a2stall', if:{grannyBuns:'done', stall:0, night:false, chapter:0}, text:'The bun seller in the town needs someone to mind his stall', arrow:'bunSeller'},
+    {id:'a2childMap', if:{askChild:{atLeast:1}, childMap:0, knows:'井', chapter:0}, text:'The {孩子|child} in the village wants to play on the map', arrow:'child'},
     {id:'a2granny', if:{grannyBuns:'asked', inBag:{'包子':false}}, text:'Buy a {包子} at the market for the granny', where:'town'},
     {id:'a2grannyApple', if:{grannyApple:'asked', inBag:{'苹果':false}}, text:'Buy an {苹果} at the market for the granny', where:'town'},
     {id:'a2grannyPeach', if:{grannyPeach:'asked', inBag:{'桃子':false}}, text:'Buy a {桃子} at the market for the granny', where:'town'},
@@ -744,7 +771,7 @@ const ACROSS_THE_SEA = {
     {chapter:2, part:'home2', text:'Take the little monkeys {回家|home}', show:{king:2}, done:{ch2:1}}
   ],
   bubbles: {
-    child: [{if:{dressed:2, child:0}, show:'!'}, {if:{child:{atLeast:1, below:3}}, show:'!'}, {if:{child:3, askChild:0}, show:'!'}],
+    child: [{if:{dressed:2, child:0}, show:'!'}, {if:{child:{atLeast:1, below:3}}, show:'!'}, {if:{child:3, askChild:0}, show:'!'}, {if:{askChild:{atLeast:1}, childMap:0, knows:'井', chapter:0}, show:'?'}],
     villager: [{if:{hensDone:1, askVillager:0}, show:'!'}],
 
     oldFisher: [{if:{back:1, oldFisher:0}, show:'!'}],
@@ -756,14 +783,14 @@ const ACROSS_THE_SEA = {
     fruitSeller: [{if:{exchanged:1, new:'买'}, show:'!'}, {if:{exchanged:1, new:'多少钱'}, show:'!'}, {if:{exchanged:1, new:'两'}, show:'!'}],   // (两: for a game that doesn't know it yet, TWO_WEN)
     changer: [{if:{exchanged:0}, show:'!'}, {if:{new:'卖', treasures:true}, show:'!'}],
     boss: [{if:{new:'卖', treasures:true}, show:'!'}, {if:{new:'两'}, show:'!'}, {if:{canBuy:'home'}, show:'?'}],   // (? only for his own shop at home, not the town's stalls; 两 for a game that doesn't know it yet, TWO_WEN)
-    bunSeller: [{if:{knows:'多少钱', new:'包子'}, show:'!'}, {if:{night:true, knows:'多少钱', new:'臭豆腐'}, show:'!'}],   // (after the fruit stall's 多少钱: one ! at a time, as a game from Flower Fruit Mountain knows 买 already)
+    bunSeller: [{if:{knows:'多少钱', new:'包子'}, show:'!'}, {if:{grannyBuns:'done', stall:0, night:false, chapter:0}, show:'!'}, {if:{night:true, knows:'多少钱', new:'臭豆腐'}, show:'!'}],   // (after the fruit stall's 多少钱: one ! at a time, as a game from Flower Fruit Mountain knows 买 already)
     shoeSeller: [{if:{knows:'包子', grannyBuns:'done', new:'鞋'}, show:'!'}],
     teaKeeper: [{if:{knows:'鞋', new:'茶'}, show:'!'}, {if:{knows:'茶', askTea:0}, show:'!'}],
     granny2: [{if:{knows:'包子', grannyBuns:'not asked'}, show:'!'}, {if:{grannyBuns:'asked', inBag:{'包子':true}}, show:'?'},
       {if:{grannyBuns:'done', grannyApple:'not asked'}, show:'!'}, {if:{grannyApple:'asked', inBag:{'苹果':true}}, show:'?'},
       {if:{grannyApple:'done', grannyPeach:'not asked'}, show:'!'}, {if:{grannyPeach:'asked', inBag:{'桃子':true}}, show:'?'}, {if:{grannyPeach:'done', askGranny:0}, show:'!'}],
     docker: [{if:{years:1, cargo:0}, show:'!'}, {if:{cargo:1, cargoCarried:4}, show:'?'}, {if:{cargo:2, askDocker:0}, show:'!'}],
-    teller: [{if:{knows:'茶', new:'说'}, show:'!'}, {if:{knows:'说', askTeller:0}, show:'!'}],
+    teller: [{if:{knows:'茶', new:'说'}, show:'!'}, {if:{askTeller:{atLeast:1}, tale:0, chapter:0}, show:'!'}, {if:{knows:'说', askTeller:0}, show:'!'}],
     teacher: [{if:{knows:'说', new:'听'}, show:'!'}, {if:{knows:'听', new:'孩子'}, show:'!'}, {if:{knows:'孩子', new:'学'}, show:'!'}],
     teacherOld: [{if:{new:'听'}, show:'!'}, {if:{knows:'听', new:'孩子'}, show:'!'}, {if:{knows:'孩子', new:'学'}, show:'!'}],
     boatman: [{if:{asked:8, toldSea:0}, show:'!'}, {if:{toldSea:1, boat:0}, show:'!'}, {if:{boat:1}, show:'!'}, {if:{trip:2}, show:'!'}],
@@ -2265,6 +2292,13 @@ const ACROSS_THE_SEA = {
     wantStones: {zh:'我 要 两 块 石头 。', en:'I need two stones.'},   // (两, two of something, 9 November 2026: taught here if you don't know it, the fetch's teach)
     rightThanks: {zh:'对 ！ 谢谢 ！', en:'That’s right! Thank you!'},
     notRight: {zh:'不 对 。', en:'That’s not right.'},
+    youSell: {zh:'你 来 卖 包子 ！', en:'You sell the steamed buns!'},
+    stallBuns1: {zh:'我 要 一 个 包子 。', en:'I want one steamed bun.'},
+    stallBuns2: {zh:'我 要 两 个 包子 。', en:'I want two steamed buns.'},
+    stallBuns3: {zh:'我 要 三 个 包子 。', en:'I want three steamed buns.'},
+    stallBuns4: {zh:'我 要 四 个 包子 。', en:'I want four steamed buns.'},
+    stallRice: {zh:'我 要 一 碗 米饭 。', en:'I want a bowl of rice.'},
+    stallRice2: {zh:'我 要 两 碗 米饭 。', en:'I want two bowls of rice.'},
     goUp: {zh:'你 去 山 上 吧 ！', en:'Go on up the mountain!'},
     // the boy at the cave's door
     masterWaits: {zh:'师父 在 等 你 。', en:'The master is waiting for you.'},
@@ -2383,7 +2417,10 @@ const ACROSS_THE_SEA = {
       {if:{child:2}, do:[{say:'whatsThis', teach:'什么'}, {newWord:'什么', note:'什么 means what. 这是什么？ means What’s this?'}, {set:{child:3}},
         {message:'Now you can ask what things are! Face something that sparkles ✨ with a person near, and press A.'}, {goOn:true}]},
       ...ASK('askChild', {child:3}, VILLAGE_NEXT),
-      {do:[{say:'play'}, {isIt:4}]}
+      // (the practice plan, 12 December 2026) once you can ask what things are, the child tests you back on the map: runs to
+      // the well, the big tree, a house and the gate, points, and asks 这是井吗？
+      {if:{childMap:0, knows:'井', chapter:0}, do:[{say:'play'}, {isItHere:3, things:VILLAGE_THINGS}, {set:{childMap:1}}, {message:'The child claps: you know the village as well as they do!'}]},
+      {do:[{say:'play'}, {isItHere:3, things:VILLAGE_THINGS}]}
     ],
     granny: [
       {if:{season:3, trip:1, holding:{tripRice:false}}, do:[{shop:'rice'}]},
@@ -2469,7 +2506,11 @@ const ACROSS_THE_SEA = {
         ...TWO_WEN, {shop:'fruit'}]},
       {do:[{shop:'fruit'}]}],
     bunSeller: [{if:{new:'买'}, do:[{say:'hi'}, {message:'The bun seller is busy. Try the fruit stall first!'}]},
-      {if:{new:'包子'}, do:[{shop:'buns'}]}, {do:[{shop:'buns'}]}],
+      {if:{new:'包子'}, do:[{shop:'buns'}]},
+      // (the practice plan, 12 December 2026) once you've bought buns for the granny, he leaves you minding his stall
+      {if:{grannyBuns:'done', stall:0, night:false, chapter:0}, do:[{say:'youSell'}, {message:'The bun seller has to step out for a moment. Customers will ask, in Chinese, for what they want: give them the right thing, and the right number!'},
+        {stall:'buns'}, {set:{stall:1}}, {say:'thanks'}, {coins:2, note:'The bun seller gives you 2 🪙 for minding his stall.'}]},
+      {do:[{shop:'buns'}]}],
     shoeSeller: [{if:{new:'买'}, do:[{say:'hi'}, {message:'The shoe seller is busy. Try the fruit stall first!'}]},
       {if:{new:'鞋'}, do:[{shop:'shoes'}]}, {do:[{shop:'shoes'}]}],
     teaKeeper: [
@@ -2479,7 +2520,10 @@ const ACROSS_THE_SEA = {
     ],
     teller: [
       {if:{new:'说'}, do:[{say:'iTalk', teach:'说'}, {newWord:'说', note:'说 means to say, or to talk.'}, {message:'The storyteller tells stories in front of the teahouse. People stop to listen.'}, {goOn:true}]},
-      ...ASK('askTeller', {knows:'说'}, [{message:'The storyteller knows lots of stories, but not where the immortals live.'}, ...TOWN_NEXT]),
+      ...ASK('askTeller', {knows:'说'}, [{message:'The storyteller knows lots of stories, but not where the immortals live.'}, ...TOWN_NEXT, {goOn:true}]),
+      // (the practice plan, 12 December 2026) his tale: a monkey born from a stone, and he stops for the crowd to shout the next word
+      {if:{askTeller:{atLeast:1}, tale:0, chapter:0}, do:[{say:'iTalk'}, {message:'The storyteller tells of a monkey born from a stone. Each time he stops, the crowd shouts the next word. Shout it too!'},
+        ...TALE, {set:{tale:1}}, {coins:2, note:'The crowd claps, and throws coins: 2 🪙 land at your feet. The storyteller has no idea the monkey in his story is standing in front of him!'}]},
       {do:[{say:'iTalk'}]}
     ],
     teacher: [

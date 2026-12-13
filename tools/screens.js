@@ -1483,6 +1483,11 @@ const SCREENS = [
     play(); await wait(100); talk(npc('child')); await wait(500); }},
   {id: 'a2-isit', title: 'Area 2: the child’s game, 是不是？', save: 'a2asking', why: 'A picture of something you know and 这是…吗？, answered 是 (yes) or 不是 (no): understanding a word, never grammar.', run: async () => {
     play(); await wait(100); isItQ({who: speaker('child'), pic: '鱼', said: '鸟'}); await wait(500); }},
+  {id: 'a2-isithere', title: 'Area 2: 这是井吗？ on the map', save: 'a2asking', why: 'The practice plan: the village child runs to the real things, points (the gold arrow) and asks 这是井吗？, with a close-up of the real thing in the card, not a picture.', run: async () => {
+    play(); await wait(100); S.w['井'] = {lv: 1, due: 0, ok: 0}; S.pos = {place: 'village', x: 22, y: 12, dir: 'up'}; placePlayer(); pointing = {place: 'village', x: 22, y: 11, t0: performance.now()}; await wait(200);
+    isItQ({who: speaker('child'), pic: '井', said: '井', crop: mapCrop(22, 11)}); await wait(500); }},
+  {id: 'a2-mindstall', title: 'Area 2: minding the stall', save: 'a2town', why: 'The practice plan: the bun seller steps out; a customer asks only in Chinese, 我要两个包子。, and you choose what and how many.', run: async () => {
+    play(); await wait(100); S.w['包子'] = {lv: 1, due: 0, ok: 0}; S.w['两'] = {lv: 1, due: 0, ok: 0}; S.pos = {place: 'town', x: 4, y: 10, dir: 'down'}; placePlayer(); takeCard(['包子', '米饭'], AREA.stalls.buns.ask); await wait(500); }},
   {id: 'a2-asking', title: 'Area 2: asking what something is', save: 'a2asking', why: 'Face something that sparkles with a person near, and A says Ask: your monkey asks 这是什么？, and they tell you.', run: async () => {
     play(); await wait(600); }},
   {id: 'a2-knock', title: 'Area 2: knocking at the gate', save: 'a2knock', why: 'Once you know 门, A at the gate in the white wall knocks: 谁啊？ (Who is it?), and you say 我！', run: async () => {

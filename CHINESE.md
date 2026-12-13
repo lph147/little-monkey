@@ -762,7 +762,7 @@ Once you know 大 and 小, a wild creature can be a big one or a little one: its
 | 雨太大了！ | yǔ tài dà le! | The rain’s too heavy! |  |  |
 | 晚上好！ | wǎnshang hǎo! | Good evening! |  |  |
 | 我长大了！ | wǒ zhǎngdà le! | I’ve grown up! | 老板 (Stallholder), 路人 (Passer-by) |  |
-| 谢谢！ | xièxie! | Thank you! | 工人 (Docker), 猴子 (Monkey), 小猴子 (Little monkey), 老奶奶 (Granny), 渔夫 (Fisherman), 农民 (Farmer) |  |
+| 谢谢！ | xièxie! | Thank you! | 老板 (Stallholder), 工人 (Docker), 猴子 (Monkey), 小猴子 (Little monkey), 老奶奶 (Granny), 渔夫 (Fisherman), 农民 (Farmer) |  |
 | 不客气！ | bú kèqi! | You’re welcome! | 货郎 (Peddler), 老板 (Stallholder), 老奶奶 (Granny), 渔夫 (Fisherman), 换钱的 (Money changer), 老板 (Shop owner) |  |
 | 没关系！ | méi guānxi! | It doesn’t matter! | 货郎 (Peddler), 老板 (Stallholder), 老奶奶 (Granny), 渔夫 (Fisherman), 老板 (Shop owner) |  |
 | 我们玩吧！ | wǒmen wán ba! | Let’s play! | 小孩 (Child), 师姐 (A pupil) |  |
@@ -837,6 +837,13 @@ Once you know 大 and 小, a wild creature can be a big one or a little one: its
 | 我要两块石头。 | wǒ yào liǎng kuài shítou. | I need two stones. |  |  |
 | 对！谢谢！ | duì! xièxie! | That’s right! Thank you! | 师父 (The master), 大师兄 (The senior pupil) |  |
 | 不对。 | bù duì. | That’s not right. |  |  |
+| 你来卖包子！ | nǐ lái mài bāozi! | You sell the steamed buns! | 老板 (Stallholder) |  |
+| 我要一个包子。 | wǒ yào yī gè bāozi. | I want one steamed bun. |  |  |
+| 我要两个包子。 | wǒ yào liǎng gè bāozi. | I want two steamed buns. |  |  |
+| 我要三个包子。 | wǒ yào sān gè bāozi. | I want three steamed buns. |  |  |
+| 我要四个包子。 | wǒ yào sì gè bāozi. | I want four steamed buns. |  |  |
+| 我要一碗米饭。 | wǒ yào yī wǎn mǐfàn. | I want a bowl of rice. |  |  |
+| 我要两碗米饭。 | wǒ yào liǎng wǎn mǐfàn. | I want two bowls of rice. |  |  |
 | 你去山上吧！ | nǐ qù shān shàng ba! | Go on up the mountain! | 樵夫 (Woodcutter) |  |
 | 师父在等你。 | shīfu zài děng nǐ. | The master is waiting for you. | 仙童 (The immortal’s boy) |  |
 | 你来了。 | nǐ lái le. | You’ve come. | 师父 (The master) |  |
@@ -2128,6 +2135,15 @@ Sentences that haven't been checked yet: new ones waiting to go into the game, a
 | 看北边！ | kàn běibian! | Eyes north! | New on 12 December 2026 (the practice plan: more practice that feels like play): the crab general, barking orders at his shrimp soldiers and you as you fall in at the end of the line (and 南边, 东边, 西边 the same way): the master’s line, as a drill order. Would a drill sergeant say something else, such as 向北看！. Is it natural? |  |
 | 三！ | sān! | Three! | New on 12 December 2026 (the practice plan: more practice that feels like play): the Dragon King, saying how many times to beat his drum (and 四！ and 五！). Is it natural? |  |
 | 我在石头后面！ | wǒ zài shítou hòumiàn! | I’m behind the rocks! | New on 12 December 2026 (the practice plan: more practice that feels like play): the octopus, playing hide and seek in the seaweed forest (and 我在水草里！, 我在贝壳下面！ under a big shell, and 我在珊瑚后面！). Is it natural? |  |
+| 你来卖包子！ | nǐ lái mài bāozi! | You sell the steamed buns! | New on 12 December 2026 (the practice plan: more practice that feels like play): the bun seller, leaving you minding his stall. Is it natural? |  |
+| 我要两个包子。 | wǒ yào liǎng gè bāozi. | I want two steamed buns. | New on 12 December 2026 (the practice plan: more practice that feels like play): a customer at the bun stall (and 一个, 三个, 四个 the same). Is it natural? |  |
+| 我要一碗米饭。 | wǒ yào yī wǎn mǐfàn. | I want a bowl of rice. | New on 12 December 2026 (the practice plan: more practice that feels like play): a customer at the bun stall (and 两碗). Is it natural? |  |
+| 山上有一块石头。 | shān shàng yǒu yī kuài shítou. | On the mountain there was a stone. | New on 12 December 2026 (the practice plan: more practice that feels like play): the storyteller’s tale, each with a word missing for the crowd to shout: 石头. Is it natural? |  |
+| 石头里有一只猴子！ | shítou lǐ yǒu yī zhī hóuzi! | In the stone there was a monkey! | New on 12 December 2026 (the practice plan: more practice that feels like play): the storyteller’s tale: 猴子. Is it natural? |  |
+| 猴子吃桃子。 | hóuzi chī táozi. | The monkey ate peaches. | New on 12 December 2026 (the practice plan: more practice that feels like play): the storyteller’s tale: 桃子. Is it natural? |  |
+| 山上有一个瀑布。 | shān shàng yǒu yī gè pùbù. | On the mountain there was a waterfall. | New on 12 December 2026 (the practice plan: more practice that feels like play): the storyteller’s tale: 瀑布 (is 一条瀑布 better?). Is it natural? |  |
+| 瀑布后面有一个家。 | pùbù hòumiàn yǒu yī gè jiā. | Behind the waterfall there was a home. | New on 12 December 2026 (the practice plan: more practice that feels like play): the storyteller’s tale: 家. Is it natural? |  |
+| 猴子是王！ | hóuzi shì wáng! | The monkey was king! | New on 12 December 2026 (the practice plan: more practice that feels like play): the storyteller’s tale: 王 (猴子当了王？). Is it natural? |  |
 | 我知道了！ | wǒ zhīdào le! | Now I know! | New on 12 December 2026 (the practice plan: more practice that feels like play): a little monkey at home, once you’ve taught the little ones the sea’s words (and 这是海马吗？ and the like, as they point at a picture and get it wrong now and then: the child’s game’s sentences, for the sea’s words). Is it natural? |  |
 | 红色的海星！ | hóngsè de hǎixīng! | The red starfish! | New on 12 December 2026 (the practice plan: more practice that feels like play): the sea turtle, calling out each of your starfish friends by its colour, for you to swim to (and 橙色, 黄色, 粉色 and 蓝色 the same way). Is it natural? |  |
 | 草里有蛇！ | cǎo lǐ yǒu shé! | There are snakes in the grass! | New on 16 November 2026 (the start of the game, after playing it): the rabbit by the long grass on the mountain path, before you’ve met your first snake (after it, 路上有蛇！ teaches 路). Is it natural? |  |

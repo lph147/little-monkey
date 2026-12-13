@@ -1217,6 +1217,10 @@ function drawWorld(now){
     const bub = inClass.has(n.id) ? null : talking ? {show:'speaker'} : scared ? {show:'!'} : n.puzzled ? {show:'?'} : now < (n.calls || 0) || keptFor(n) || sealFor(n) ? {show:'!'} : now < (n.callingT || 0) ? {show:'note'} : (AREA.bubbles[n.id] || []).find(x => matches(x.if));   // (a note: calling out what they sell, callOut in js/world.js)   // (and something they kept for you; none in a lesson, such as PE's)
     if (bub) bubbles.push([bub.show === 'speaker' ? X+4 : X+10, Y - (bub.show === 'speaker' ? 6 + Math.round(Math.sin(now / 220)) : 8) - (n.look && MAP_SPRITES[n.look] ? MAP_SPRITES[n.look].rows.length - T : 0) - (inPlaceOf(n) ? spotLift(n, now) : 0), bub.show]);   // (over a big one's head, such as the cow's; up its rocks with it, inPlaceOf)
   }
+  if (pointing && pointing.place === PLACE){   // what someone's pointing at, such as the village child in its game: a bouncing arrow over it
+    const X = pointing.x * T - cx + 8, Y = pointing.y * T - cy - 5 - Math.round(Math.abs(Math.sin((now - pointing.t0) / 180)) * 3);
+    for (let i = 0; i < 4; i++){ R(b, X - 4 + i, Y + i, 9 - 2 * i, 1, '#3A2A10'); R(b, X - 3 + i, Y + i - 1, 7 - 2 * i, 1, '#FFE27A'); }
+  }
   drawGhosts(cx, cy, now);   // (anyone fading out, going to bed or getting up: js/daynight.js)
   drawDragonflies(cx, cy, now);
   drawSwarms(cx, cy, now);

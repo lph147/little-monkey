@@ -486,6 +486,7 @@ test('every line is said somewhere', () => {
     ...allSteps().filter(([, s]) => s.call).flatMap(([, s]) => s.things.map(t => t.say)),   // (Which one?: the call step)
     ...allSteps().filter(([, s]) => s.fallIn).flatMap(([, s]) => Object.values(s.lines)),   // (Fall in!: js/sea.js)
     ...allSteps().filter(([, s]) => s.beat).flatMap(([, s]) => Object.values(s.from)),   // (beat it yourself: js/sea.js)
+    ...Object.values(AREA.stalls || {}).flatMap(st => [...st.orders.map(o => o.say), st.thanks, st.wrong]),   // (minding a stall: its customers, js/world.js)
     ...allSteps().filter(([, s]) => s.chat).flatMap(([, s]) => s.chat),   // (lines that come round in turn: the chat step, js/sea.js)
     ...allSteps().filter(([, s]) => s.tour).map(([, s]) => s.ask),   // (showing someone round: the tour step)
     ...Object.values(AREA.requests).flatMap(asked).flatMap(r => [r.ask, r.offer, r.thanks, r.wrong, r.wrongAnswer].filter(Boolean)),
