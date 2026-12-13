@@ -1575,6 +1575,8 @@ const SCREENS = [
     play(); await wait(400); closeMessage(); await wait(400); }},
   {id: 'c1-autumn', title: 'Autumn in the cave', save: 'c1autumn', why: 'Autumn: gold and red leaves falling, heaps of them to sweep (扫), firewood to chop, and writing practice: your name on your door.', run: async () => {
     play(); await wait(400); closeMessage(); await wait(400); }},
+  {id: 'c1-poles', title: 'Plum-blossom poles', save: 'c1named', why: 'The practice plan: the pupils’ kung fu poles, 梅花桩, in the cave’s east yard. Hopped as stepping stones are: hear a number from eleven to twenty, and hop onto the pole with it; a wrong one wobbles, and you hop back down. Five hops, and the pupils cheer.', run: async () => {
+    play(); await wait(100); S.pos = {place: 'cave', x: 23, y: 8, dir: 'down'}; enterPlace('cave'); placePlayer(); placeCharacters(); await wait(500); clearMessage(); await wait(100); }},
   {id: 'c1-winter', title: 'Winter in the cave', save: 'c1winter', why: 'Winter: snow on everything but the swept paving, snow falling, footprints behind you that fill in again as the seconds pass. It’s cold (冷): wood for the fire.', run: async () => {
     play(); await wait(400); closeMessage(); held = 'down'; await wait(1000); held = null; await wait(250); }},
   {id: 'c1-count-on', title: 'The master’s class: counting on', save: 'c1named', why: 'Spring’s class: ten sticks tied into a bundle, 十, then a stick more at a time, A for each, as the master counts on: 十一, 十二… to 二十, two bundles.', run: async () => {
@@ -1980,7 +1982,7 @@ SCREENS.push(
     play(); await wait(100); countTens('crab', ['ten', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety', 'hundred']);
     for (let i = 0; i < 5; i++){ await wait(60); $('#sheet [data-a=next]').click(); } await wait(400); }},
   {id: 'a3-clams', title: 'Giant clams', save: 'a3trench', why: 'The practice plan: giant clams lying open across the trench’s currents, crossed as stepping stones are: hear a word, and hop onto the clam with its picture. A wrong one snaps shut, and the current carries you back.', run: async () => {
-    play(); await wait(100); S.pos = {place: 'trench', x: 3, y: 4, dir: 'down'}; placePlayer(); clamSnaps.push({x: 4, y: 6, t0: performance.now()}); await wait(300); }},
+    play(); await wait(100); S.pos = {place: 'trench', x: 3, y: 4, dir: 'down'}; placePlayer(); clamSnaps.push({x: 4, y: 6, t0: performance.now()}); await wait(300); clearMessage(); await wait(100); }},
   {id: 'a3-tensq', title: 'How many now?', save: 'a3palace', why: 'The practice plan: counting his soldiers again, the crab general stops at one row, two and ten for you to say how many now, 十, 二十 or 一百, the rows in front of you.', run: async () => {
     play(); await wait(100); S.w['百'] = {lv: 2, due: 0, ok: 2}; tensQ(2, 'crab'); await wait(500); }},
   {id: 'a3-pairs', title: 'Pairs with the seahorse', save: 'a3hall', why: 'The practice plan’s one new game: twelve cards face down on the sand, six of the sea’s words you know as a picture and as its word. Turn two; a picture and its word make a pair, and stay face up.', run: async () => {
