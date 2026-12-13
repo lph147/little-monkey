@@ -1036,7 +1036,7 @@ const EASTERN_SEA = {
     {id:'octopus', word:'章鱼', at:[13, 2, 'forest'], leaves:true, inks:true, home:'海', chapter:0, clue:'The seaweed forest, among the rocks to the north',
       meetNote:'An octopus pops up from behind the rocks, squirts a cloud of ink, and peeks out at you! Answer its questions to make friends.'},
     // a seahorse among the coral reef's coral, to the north
-    {id:'seahorse', word:'海马', at:[13, 2, 'reef'], home:'珊瑚', chapter:0, clue:'The coral reef, among the coral to the north',
+    {id:'seahorse', word:'海马', pairs:true, at:[13, 2, 'reef'], home:'珊瑚', chapter:0, clue:'The coral reef, among the coral to the north',
       meetNote:'A seahorse bobs among the coral, its tail curled round a branch! Answer its questions to make friends.'},
     // a whale gliding in the trench's deep water, met from the edge above it
     {id:'whale', word:'鲸鱼', at:[8, 10, 'trench'], glides:true, home:'海', chapter:0, clue:'The trench, gliding in the deep water below the edge',

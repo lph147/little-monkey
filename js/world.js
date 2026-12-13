@@ -1786,6 +1786,7 @@ async function interactHere(x, y){
   const a = animalAt(x, y);
   if (a && asleepNow(a)) return toast(animalAsleep(a));   // (a day animal at night, or a night one by day: js/art.js)
   if (a && a.waits && lvl(a.hz) === 0 && !await practiseFirst(a.id)) return;   // (an animal whose word is new waits for a little practice: waits)
+  if (a && a.pairs && S.friends.includes(a.id) && typeof pairsGame === 'function') return pairsGame(a);   // (Pairs, with a friend who plays it, such as the seahorse: js/sea.js)
   if (a && friendInColour(x, y)){ await lookAt({word:a.hz, colour:outAt(x, y).colour}); return; }   // (one of several of a kind in colours, your friend now: 红色的海星)
   if (a) return wildAppears(a, {x, y, d:pl.dir});
   const bd = birdAt(x, y);

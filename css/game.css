@@ -318,6 +318,15 @@ rt.hid{visibility:hidden}
 .tiphead .portrait{width:var(--pic-mid);height:var(--pic-mid)}
 /* a tip you try (tipCard in js/quiz.js): its characters in grey, each lit as the drum says it, with a gold beat under it */
 .drumrow{display:flex;align-items:center;justify-content:center;gap:2.2rem;margin:.2rem 0 0}
+.pairs{display:grid;grid-template-columns:repeat(4,1fr);gap:.35rem;margin:.3rem 0}
+.pairs.many{grid-template-columns:repeat(6,1fr)}
+.pcard{min-height:3.2rem;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#E8D7A8;border:2px solid var(--ink);border-radius:6px;box-shadow:0 2px 0 var(--ink);padding:.15rem}
+.pcard .back{width:1.4rem;height:1.4rem;border-radius:50% 50% 45% 45%;background:repeating-linear-gradient(90deg,#C99A6A 0 3px,#E8C49A 3px 6px);border:2px solid #7A5A3A}
+.pcard.up{background:var(--bg)}
+.pcard.found{background:#DCEFD0;border-color:#4C8A3C}
+.pcard .ico img,.pcard .ico canvas{width:2rem;height:2rem}
+.pcard .hz{font-size:1.3rem;line-height:1.1}
+.pcard .cap{font-size:.66rem}
 .beats{display:flex;gap:1.1rem}
 .beat{display:flex;flex-direction:column;align-items:center;gap:.1rem;color:color-mix(in srgb,var(--muted) 45%,transparent);transition:color .25s}
 .beat .bpy{font-family:var(--text);font-size:1.1rem}

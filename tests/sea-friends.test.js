@@ -79,3 +79,35 @@ test('the giant clams across the trench’s currents: hop onto the one with the 
   }
   assert.ok(get(g, 'walkable(pl.x, 8)'), 'and off onto the sand on the far side');
 });
+
+test('Pairs with the seahorse, once it’s your friend: six of the sea’s words, a picture and its word; two that don’t match turn back over; each pair found is a question answered', async () => {
+  const sea = ['珊瑚', '海马', '海豚', '鲸鱼', '龙', '柱子'];
+  const g = game({part: 3, dolphin: 2}, {pos: {place: 'reef', x: 13, y: 3, dir: 'up'}, known: [...KNOWN, ...sea]});
+  g.run("S.friends.push('seahorse'); S.met.push('seahorse')");
+  const turn = get(g, 'S.turn || 0');
+  g.run(`S.pos = {place: PLACE, x: 13, y: 3, dir: 'up'}; placePlayer(); lastTalk = null`);
+  let done = false; const pr = Promise.resolve(g.run('interact(...facing())')).then(() => { done = true; });
+  const tick = () => new Promise(r => setImmediate(r));
+  for (let i = 0; i < 50 && !get(g, '!!pairsNow'); i++){ await tick(); g.flush(); }
+  const cards = get(g, 'pairsNow.cards');
+  assert.equal(cards.length, 12, 'twelve cards');
+  assert.ok(cards.every(c => get(g, `WORD_BANK["${c.w}"].area`) === 3), 'the sea’s words');
+  assert.equal(g.el('#sheet').querySelectorAll('.pcard .back').length, 12, 'all face down');
+  // two that don't match
+  const a = 0, b = cards.findIndex(c => c.w !== cards[0].w);
+  g.el('#sheet').querySelector(`.pcard[data-i="${a}"]`).click(); await tick();
+  g.el('#sheet').querySelector(`.pcard[data-i="${b}"]`).click();
+  for (let i = 0; i < 100 && get(g, 'pairsNow.up.length'); i++){ await tick(); g.flush(); }
+  assert.deepEqual(get(g, 'pairsNow.found'), [], 'no pair');
+  assert.equal(get(g, 'S.turn || 0'), turn, 'and nothing counted');
+  // then every pair
+  for (const w of [...new Set(cards.map(c => c.w))]){
+    for (const i of cards.map((c, k) => c.w === w ? k : -1).filter(k => k >= 0)){ g.el('#sheet').querySelector(`.pcard[data-i="${i}"]`).click(); await tick(); g.flush(); }
+  }
+  for (let i = 0; i < 400 && !done; i++){ await tick(); g.flush(); }
+  await pr;
+  assert.equal(get(g, 'S.turn'), turn + 6, 'six questions answered');
+  assert.equal(get(g, 'S.shells'), 10, 'three shells the first time');
+  assert.equal(get(g, 'here().pairs'), 1);
+  assert.match(get(g, '__notes').at(-1), /all 6 pairs/);
+});

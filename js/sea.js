@@ -1247,3 +1247,53 @@ function drawPlanetCloud(t, now){
   fallOver(FALLING.autumn, 5, 0, 0, VH * T, now);
 }
 Object.assign(SCENE_ART, {staffSky: drawStaffSky, dreamIn: drawDreamIn, heaven: drawTroubleInHeaven, planetCloud: drawPlanetCloud});
+
+/* ================= PAIRS ================= */
+// Pairs with the seahorse (decided 12 December 2026, the practice plan's one new game): twelve cards face down on the sand,
+// six of the sea's words you know (those needing practice first) as a picture and as its word, Chinese and pinyin. Turn two;
+// a picture and its word make a pair, which stays face up, and the word is said, a question on it answered right (reading it
+// is how you know they match); two that don't turn back over. Shells the first time you find them all (pairs: the progress
+// key that counts your games). pairsNow, while it's out: its cards, and which are face up.
+const PAIRS = 6, PAIRS_SHELLS = 3, PAIRS_BACK_MS = 900;
+let pairsNow = null;
+async function pairsGame(a){
+  const pool = trainable().filter(w => WORD_BANK[w].area === AREA.number), words = shuffle(nextWords(pool, PAIRS));
+  if (words.length < 3){ await showNarration(fill(`The {${a.hz}} wants to play Pairs, but you don’t know enough of the sea’s words yet.`), true); return; }
+  if (!await confirmBox(portrait(a.id), 'Pairs! The cards lie face down on the sand: turn two at a time, and find each picture and its word.', 'Play', 'Not now')) return;
+  const cards = shuffle(words.flatMap(w => [{w, kind:'pic'}, {w, kind:'word'}]));
+  pairsNow = {cards, up:[], found:[]};
+  const face = c => c.kind === 'pic' ? `<span class="ico">${picHTML(c.w)}</span>` : `<span class="hz">${c.w}</span>${S.pinyin ? `<span class="cap">${WORDS[c.w].py}</span>` : ''}`;
+  await new Promise(res => {
+    let busy = false;
+    const show = () => {
+      const st = pairsNow;
+      openCard(`<p class="label">Pairs (${st.found.length} of ${words.length})</p>
+        <div class="pairs${cards.length > 8 ? ' many' : ''}" data-nav>${cards.map((c, i) => {
+          const open = st.found.includes(c.w) || st.up.includes(i);
+          return `<button class="pcard${open ? ' up' : ''}${st.found.includes(c.w) ? ' found' : ''}" data-i="${i}" aria-label="${open ? esc(c.kind === 'pic' ? WORDS[c.w].en : c.w) : 'A card, face down'}">${open ? face(c) : '<span class="back"></span>'}</button>`; }).join('')}</div>
+        <div class="actions"><button class="btn" data-a="no" data-b>Stop</button></div>`);
+      sheet.querySelectorAll('.pcard').forEach(b => b.onclick = () => turn(+b.dataset.i));
+      on('[data-a=no]', () => { closeCard(); pairsNow = null; res(); });
+    };
+    const turn = async i => {
+      const st = pairsNow, c = cards[i];
+      if (busy || st.found.includes(c.w) || st.up.includes(i)) return;
+      st.up.push(i); SFX.blip(); show();
+      if (c.kind === 'word') say(c.w);
+      if (st.up.length < 2) return;
+      const [x, y] = st.up.map(k => cards[k]);
+      if (x.w === y.w){
+        st.found.push(x.w); st.up = []; SFX.right(); answer(x.w, true, 'read'); say(x.w); show();
+        if (st.found.length === words.length){
+          busy = true; await sleep(700); closeCard(); pairsNow = null;
+          const first = !here().pairs; here().pairs = (here().pairs || 0) + 1; if (first) earn(PAIRS_SHELLS); save(); SFX.fanfare();
+          await showNarration(`You found all ${words.length} pairs!${first ? ` +${PAIRS_SHELLS} ${MONEY()}` : ''} Play again any time.`, true);
+          res();
+        }
+        return;
+      }
+      busy = true; await sleep(PAIRS_BACK_MS); st.up = []; busy = false; SFX.tock(); show();
+    };
+    show();
+  });
+}

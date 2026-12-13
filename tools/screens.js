@@ -1972,6 +1972,17 @@ SCREENS.push(
   {id: 'a3-tens', title: 'Counting by tens', save: 'a3palace', why: 'Counting the shrimp soldiers with the crab general, as the master counted on from ten: a row of ten at a time, 十, 二十, 三十… till ten rows, 一百 (百, hundred).', run: async () => {
     play(); await wait(100); countTens('crab', ['ten', 'twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety', 'hundred']);
     for (let i = 0; i < 5; i++){ await wait(60); $('#sheet [data-a=next]').click(); } await wait(400); }},
+  {id: 'a3-clams', title: 'Giant clams', save: 'a3trench', why: 'The practice plan: giant clams lying open across the trench’s currents, crossed as stepping stones are: hear a word, and hop onto the clam with its picture. A wrong one snaps shut, and the current carries you back.', run: async () => {
+    play(); await wait(100); S.pos = {place: 'trench', x: 3, y: 4, dir: 'down'}; placePlayer(); clamSnaps.push({x: 4, y: 6, t0: performance.now()}); await wait(300); }},
+  {id: 'a3-tensq', title: 'How many now?', save: 'a3palace', why: 'The practice plan: counting his soldiers again, the crab general stops at one row, two and ten for you to say how many now, 十, 二十 or 一百, the rows in front of you.', run: async () => {
+    play(); await wait(100); S.w['百'] = {lv: 2, due: 0, ok: 2}; tensQ(2, 'crab'); await wait(500); }},
+  {id: 'a3-pairs', title: 'Pairs with the seahorse', save: 'a3hall', why: 'The practice plan’s one new game: twelve cards face down on the sand, six of the sea’s words you know as a picture and as its word. Turn two; a picture and its word make a pair, and stay face up.', run: async () => {
+    play(); await wait(100); S.friends.push('seahorse'); confirmBox = async () => true; pairsGame(ANIMALS.find(a => a.id === 'seahorse')); await wait(200);
+    const st = pairsNow, w = st.cards[0].w; for (const [i, c] of st.cards.entries()) if (c.w === w) $(`#sheet .pcard[data-i="${i}"]`).click();
+    await wait(100); $('#sheet .pcard[data-i="' + st.cards.findIndex(c => c.w !== w) + '"]').click(); await wait(300); }},
+  {id: 'a3-beat', title: 'Beat it yourself', save: 'a3hall', why: 'The practice plan: the Dragon King says how many beats, 三！, and you beat his drum that many times, each counted aloud, then That’s it.', run: async () => {
+    play(); await wait(100); S.pos = {place: 'hall', x: 5, y: 3, dir: 'up'}; placePlayer(); showDialog = async () => {}; STEPS.beat({beat: 'drum', by: 'dragonKing', from: {'三': 'beatThree'}}, 'dragonKing'); await wait(200);
+    for (let i = 0; i < 2; i++){ $('#sheet [data-a=beat]').click(); await wait(60); } await wait(300); }},
   {id: 'a3-hall', title: 'The throne hall', save: 'a3hall', why: 'The Crystal Palace: red pillars with gold dragons (柱子), the Dragon King and Queen by the throne, the great scale, and the shrimp soldiers who carried in his great broadsword.', run: async () => {
     play(); await wait(500); }},
   {id: 'a3-welcome', title: '欢迎！欢迎！', save: 'a3hall', why: 'The Dragon King comes to meet you, in his own voice (Yunyang’s): 欢迎！欢迎！ (欢迎, welcome!).', run: async () => {

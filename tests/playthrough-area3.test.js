@@ -52,6 +52,10 @@ test('the Eastern Sea can be played from the dive to the end of Area 3', async (
       const right = get('AREA.telling[__tellId].right');
       sheet.querySelectorAll('.tells .opt').find(b => b.querySelector('.hz').textContent === right).click(); return;
     }
+    if (sheet.querySelector('.pairs')){   // Pairs: the next pair still face down, a card at a time
+      const st = get('pairsNow'), w = st.cards.find(c => !st.found.includes(c.w)).w, i = st.cards.findIndex((c, k) => c.w === w && !st.up.includes(k));
+      sheet.querySelector(`.pcard[data-i="${i}"]`).click(); return;
+    }
     if (sheet.querySelector('[data-a=beat]')){ sheet.querySelector(run('beating.n < beating.want') ? '[data-a=beat]' : '[data-a=done]').click(); return; }   // beating the drum: as many times as he says
     if (sheet.querySelector('.bookpage')){   // the book of names: yours, then the troop's
       const ok = sheet.querySelector('[data-a=ok]');
@@ -171,6 +175,8 @@ test('the Eastern Sea can be played from the dive to the end of Area 3', async (
   await through(25, 7, 'reef', 'east to the coral reef');
   await pressAt(2, 8, 'left', 'the coral: 珊瑚');
   await meet('seahorse', 'the seahorse among the coral');
+  await meet('seahorse', 'Pairs with the seahorse');   // (its game, now it's your friend: the practice plan)
+  assert.equal(area().pairs, 1, 'all the pairs found');
   await talkTo('dolphin', 'racing the dolphin (海豚, 快, 慢)', 3);
   await talkTo('dolphin', 'racing the dolphin again, and winning');
   assert.equal(area().dolphin, 2);
