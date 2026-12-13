@@ -512,3 +512,61 @@ function morning(){
   ghosts.length = 0; placeCharacters(); clockSeen = null;
 }
 const goodMorning = () => fill((AREA.dayNight && AREA.dayNight.morning) || 'Good morning! You wake up with your health full.');
+
+/* ================= JOBS AROUND THE HOME ================= */
+// One job a day, once the area's jobs say (AREA.jobs: its if, how many shells it pays, pays, and its list), each a different
+// kind, taking turns by the day: someone has it, with a thought bubble over them, by day, never while they've something
+// for the story (a ! or ?), and nothing is lost if you leave it (decided 12 December 2026, the practice plan, the owner's
+// idea from 9 November). Kinds: fetch, so many of something they ask for, only in Chinese (want, one a day in turn; says,
+// each number's line), from a square (from), chosen on the How many card; call, the birds back on the melons, and they come
+// with you to call which to shoo (call, its Which one?; birds, those it un-shoos); hide, the lost little one, found by
+// hide and seek. here().jobDay: the day you last did one; jobAsked, the day you were asked; jobHave, how many you carry.
+function jobToday(){
+  const J = AREA.jobs;
+  if (!J || !S.clock || !matches(J.if)) return null;
+  if (here().jobDay === S.clock.n) return null;
+  const list = J.list.filter(j => !j.if || matches(j.if));
+  return list.length ? list[S.clock.n % list.length] : null;
+}
+const jobFor = n => { const j = jobToday(); return j && j.who === n.id && !isNight() && !(AREA.bubbles[n.id] || []).some(b => matches(b.if)) ? j : null; };
+const jobWant = j => j.want[S.clock.n % j.want.length];
+const jobFetching = () => { const j = jobToday(); return j && j.kind === 'fetch' && here().jobAsked === S.clock.n ? j : null; };
+const jobFetchAt = (x, y) => { const j = jobFetching(); return !!j && !here().jobHave && j.from[0] === x && j.from[1] === y && j.from[2] === PLACE; };
+async function jobDone(j){
+  here().jobDay = S.clock.n; here().jobAsked = null; here().jobHave = 0; save();
+  await STEPS.shells({shells:AREA.jobs.pays || 2, note:`A job done! +${AREA.jobs.pays || 2} ${MONEY()}`});
+}
+// The hide and seek job: done once you find the little one (from js/hide.js).
+function jobFound(kind){ const j = jobToday(); if (j && j.kind === kind) jobDone(j); }
+// Taking what they asked for, at the square it's at (A there: the How many card, then you pick them up).
+async function jobTake(){
+  const j = jobFetching(), n = await howManyCard(j.word, `How many ${wz(j.word)} did they ask for?`);
+  if (!n) return;
+  await pickUpAct(j.word);
+  here().jobHave = n; save();
+  toast(fill(`You take ${n === 1 ? 'one' : 'some'}. Take them back!`));
+}
+STEPS.job = async (s, who) => {
+  const j = AREA.jobs.list.find(x => x.id === s.job), p = here(), face = speaker(who);
+  if (j.kind === 'fetch'){
+    const want = jobWant(j);
+    if (p.jobHave){
+      const have = p.jobHave; p.jobHave = 0; save();
+      answer(HOW_MANY_WORDS[want - 1], have === want, 'listen');
+      if (have === want){ await showDialog(face, L[j.right]); return jobDone(j); }
+      await showDialog(face, L[j.wrong]); await showDialog(face, L[j.says[want]], {noEn:true});
+      toast(fill(j.again)); return;
+    }
+    await showDialog(face, L[j.says[want]], {noEn:true});
+    p.jobAsked = S.clock.n; save(); toast(fill(j.ask)); return;
+  }
+  if (j.kind === 'call'){
+    await showDialog(face, L[j.line]);
+    p.shooed = p.shooed.filter(id => !j.birds.includes(id)); p[j.call.call] = 0; save();   // (the birds back on the melons; the calling to start afresh)
+    await STEPS.follow({follow:[...S.following.filter(id => id !== who), who]});
+    toast(fill(j.ask)); return;
+  }
+  if (j.kind === 'hide') return STEPS.hideSeek({hideSeek:true}, who);
+};
+STEPS.jobDone = async () => { const j = jobToday(); if (j) await jobDone(j); };
+Object.assign(STEP_OPTIONS, {job:[], jobDone:[]});

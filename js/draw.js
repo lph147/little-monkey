@@ -42,6 +42,7 @@ function bubble(X, Y, ch){
   if (ch === 'speaker') return speakerArrow(X, Y);
   R(b, X, Y, 7, 9, '#1E2B26'); R(b, X+1, Y+1, 5, 7, '#FFFFFF'); R(b, X+3, Y+9, 1, 1, '#1E2B26');
   if (ch === '!'){ R(b, X+3, Y+2, 1, 3, '#C0392B'); R(b, X+3, Y+6, 1, 1, '#C0392B'); }
+  else if (ch === 'think'){ R(b, X+1, Y+4, 1, 1, '#5A6A64'); R(b, X+3, Y+4, 1, 1, '#5A6A64'); R(b, X+5, Y+4, 1, 1, '#5A6A64'); R(b, X+2, Y+9, 2, 1, '#1E2B26'); R(b, X+1, Y+11, 1, 1, '#1E2B26'); }   // a thought: a job they'd like doing (js/daynight.js)
   else if (ch === 'note'){ R(b, X+4, Y+2, 1, 4, '#2E5E9A'); R(b, X+5, Y+2, 1, 1, '#2E5E9A'); R(b, X+2, Y+5, 2, 2, '#2E5E9A'); R(b, X+3, Y+5, 1, 1, '#2E5E9A'); }   // a note: someone calling out, or singing
   else { R(b, X+2, Y+2, 3, 1, '#2E7A57'); R(b, X+4, Y+3, 1, 1, '#2E7A57'); R(b, X+3, Y+4, 1, 1, '#2E7A57'); R(b, X+3, Y+6, 1, 1, '#2E7A57'); }
 }
@@ -1214,7 +1215,7 @@ function drawWorld(now){
     b.globalAlpha = 1;
     // a ! while they're stopping you (the stopsYou step), a ? while they're puzzled (the shop's, when you've asked for something
     // you didn't point at: buy, in js/world.js), or a ! or ? from the area's bubbles
-    const bub = inClass.has(n.id) ? null : talking ? {show:'speaker'} : scared ? {show:'!'} : n.puzzled ? {show:'?'} : now < (n.calls || 0) || keptFor(n) || sealFor(n) ? {show:'!'} : now < (n.callingT || 0) ? {show:'note'} : (AREA.bubbles[n.id] || []).find(x => matches(x.if));   // (a note: calling out what they sell, callOut in js/world.js)   // (and something they kept for you; none in a lesson, such as PE's)
+    const bub = inClass.has(n.id) ? null : talking ? {show:'speaker'} : scared ? {show:'!'} : n.puzzled ? {show:'?'} : now < (n.calls || 0) || keptFor(n) || sealFor(n) ? {show:'!'} : now < (n.callingT || 0) ? {show:'note'} : (AREA.bubbles[n.id] || []).find(x => matches(x.if)) || (jobFor(n) ? {show:'think'} : null);   // (a note: calling out what they sell, callOut in js/world.js)   // (and something they kept for you; none in a lesson, such as PE's)
     if (bub) bubbles.push([bub.show === 'speaker' ? X+4 : X+10, Y - (bub.show === 'speaker' ? 6 + Math.round(Math.sin(now / 220)) : 8) - (n.look && MAP_SPRITES[n.look] ? MAP_SPRITES[n.look].rows.length - T : 0) - (inPlaceOf(n) ? spotLift(n, now) : 0), bub.show]);   // (over a big one's head, such as the cow's; up its rocks with it, inPlaceOf)
   }
   if (pointing && pointing.place === PLACE){   // what someone's pointing at, such as the village child in its game: a bouncing arrow over it

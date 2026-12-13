@@ -271,6 +271,7 @@ function promptFor(x, y){
   const n = npcAt(x, y) || followerAt(x, y);
   if (n && n.asleep) return 'Look';   // (asleep for the night: js/daynight.js)
   if (n){ const p = talkPart(n); return (p && p.label) || n.label || 'Talk'; }   // (what their talk says A does, such as Pull at a cart)
+  if (jobFetchAt(x, y)) return 'Take';
   if (animalAt(x, y)) return asleepNow(animalAt(x, y)) || friendInColour(x, y) ? 'Look' : 'Meet';   // (one asleep, for the night or the day: animalAsleep)
   if (BIRD_WORD && birdAt(x, y)) return 'Look';
   const way = exitAt(x, y);
@@ -320,6 +321,8 @@ const compare = (have, want) => (want !== null && typeof want === 'object'
 function matches(cond){   // does the game match everything in an if?
   return Object.entries(cond).every(([k, v]) => {
     if (k === 'new') return lvl(v) === 0;
+    if (k === 'job') return v === false ? !jobToday() : v && v.not ? (jobToday() || {}).id !== v.not : (jobToday() || {}).id === v;   // ({not: a job}: any other, or none)   // (today's job around the home: js/daynight.js)
+    if (k === 'jobAsked') return !!jobFetching() === v;
     if (k === 'knows') return lvl(v) >= 1;
     if (k === 'holding') return Object.entries(v).every(([id, want]) => { const h = here().holding[id]; return want === true ? !!h : want === false ? !h : h === want; });
     if (k === 'wanted') return Object.entries(v).every(([id, want]) => { const h = (here().wanted || {})[id]; return want === true ? !!h : want === false ? !h : h === want; });
@@ -1534,7 +1537,7 @@ function keptSteps(who, w){
 }
 async function talk(n){
   n.dir = OPP[pl.dir];
-  const w = here().kept[n.id], part = w ? {do:keptSteps(n.id, w)} : sealFor(n) && !storyNews(n) ? sealPart() : talkPart(n);   // (something they kept for you comes first; a full page of your scroll to seal, once they've nothing for the story)
+  const w = here().kept[n.id], part = w ? {do:keptSteps(n.id, w)} : sealFor(n) && !storyNews(n) ? sealPart() : jobFor(n) ? {do:[{job:jobFor(n).id}]} : talkPart(n);   // (and today's job, if they have it: js/daynight.js)   // (something they kept for you comes first; a full page of your scroll to seal, once they've nothing for the story)
   if (!part) return;
   lastTalk = {id:n.id, part};
   const outer = caughtBefore, was = talkingTo;   // (a character can stop you during another conversation)
@@ -1862,6 +1865,7 @@ async function interact(x, y){
   if (c === 'right') await callNext();
 }
 async function interactHere(x, y){
+  if (jobFetchAt(x, y)) return jobTake();   // (today's job: what they asked for, js/daynight.js)
   const n = npcAt(x, y) || followerAt(x, y);
   if (n && n.asleep) return toast(asleepNote(n));   // (for the night: js/daynight.js)
   if (n) return n.shoo ? shooAway(n) : talk(n);

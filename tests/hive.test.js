@@ -100,7 +100,7 @@ test('A at the hive takes honey, teaching 蜂蜜 (said straight away); the hungr
   assert.match(g.run('goalText()'), /The hungry monkey has something to ask you: look for his ! by the feast’s 桌子 \(tables\)/, 'then a crab, from the shore (tests/shore.test.js)');
   g.run("here().crab = 'done'; here().crabTable = 1; here().exam = 1; here().feastHeld = 1; here().raft = 3; here().part = PARTS.findIndex(p => p.id === 'sail')");   // (then the exam, the feast and the raft: tests/shore.test.js; that part of the story begun: tests/parts-area1.test.js)
   assert.match(g.run('goalText()'), /Chapter 1 is complete! Your (木筏 \(raft\)|raft) is waiting/, 'and once you’ve sailed away, chapter 1 is complete');
-  g.run('__said.length = 0');
+  g.run('__said.length = 0; here().jobDay = S.clock.n');   // (today's job around the home done: after the feast she has one a day, tests/jobs.test.js)
   await press(g, 20, 7, 'left');
   assert.deepEqual(get(g, '__said'), ['hungry: 我们有蜂蜜了！']);
 });

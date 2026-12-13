@@ -65,6 +65,7 @@ async function lookForHider(p){
   await showDialog(speaker('player'), L[HIDE.found]);
   SFX.fanfare();
   await showNarration(fill(HIDE.result.replace('{where}', p.where)) + (first ? ` +${HIDE.shells} ${MONEY()}` : '') + ' ' + fill(HIDE.again), true);
+  jobFound('hide');   // (the lost little one, if that's today's job: js/daynight.js)
 }
 // Where the little monkey is while you play: off hiding; once you've found it, where it jumped out, until you leave the
 // place (decided 26 October 2026: it walked back to its spot, and jumped the rest of the way as you walked on), then back

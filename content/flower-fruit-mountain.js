@@ -5,6 +5,13 @@
 // between words, like '我 饿 了 。', because each word is coloured and can be tapped on its own.
 // Every word must be in the word bank (content/words.js); the tests check.
 // The thirsty monkey's word game (the prologue), once you've brought him water: a present the first time you win.
+// Birds on the melons, today's job (js/daynight.js): the hungry monkey calls which bird to shoo, by its colour, and you
+// shoo that one; another only hops (the call step; the practice plan, 12 December 2026).
+const MELON_CALL = {call:'melonCall', by:'hungry', things:[
+  {who:'melonBird1', word:'红色', say:'melonRed'}, {who:'melonBird2', word:'黄色', say:'melonYellow'}, {who:'melonBird3', word:'蓝色', say:'melonBlue'},
+  {who:'melonBird4', word:'白色', say:'melonWhite'}, {who:'melonBird5', word:'黑色', say:'melonBlack'}],
+  listen:'Which bird does the hungry monkey mean? Walk up to that one, and press A.', hop:'Not that one: the bird just hops. Listen again!',
+  done:[{say:'thanks', by:'hungry'}, {jobDone:true}]};
 const THIRSTY_GAME = {wordGame:{ask:'Play a word game with the thirsty monkey? If you win, he gives you 2 🐚.', word:'猴子', notYet:'Learn a few more words first, then come back to play.',
   win:[{say:'great'}, {set:{thirstyGame:2}}, {shells:2, note:'The thirsty monkey gives you 2 🐚.'}], lost:[{set:{thirstyGame:1}}]}};
 // What the troop's monkeys in the meadow say before the old monkey sends you to meet them (decided 31 October 2026: the meadow
@@ -285,6 +292,16 @@ const FLOWER_FRUIT_MOUNTAIN = {
   // book (they roamed the mountain by day and slept in the cave by night): in its stone beds and curled up on its floor, a
   // spot each, in the content's order (the rest further in, out of sight), the beds at each end left for you; anyone you
   // have something to do with stays up. morning: what you're told as you wake, after sleeping in a bed.
+  // Jobs around the home (js/daynight.js; the practice plan, 12 December 2026, the owner's idea): one a day, once the troop
+  // has held its feast, once the story's own jobs have run out, each a different kind: setting the table (so many bowls),
+  // birds on the melons again (which to shoo) and the lost little one (hide and seek).
+  jobs: {if:{feastHeld:1}, pays:2, list:[
+    {id:'table', kind:'fetch', who:'hungry', word:'碗', from:[9, 3, 'cave'], want:[4, 2, 5, 3], says:{2:'jobBowls2', 3:'jobBowls3', 4:'jobBowls4', 5:'jobBowls5'},
+      right:'thanks', wrong:'jobNotRight', ask:'The hungry monkey wants some {碗|bowls} from the stack in the Water Curtain Cave. How many? Listen again if you need to!',
+      again:'Not that many! Go back to the stack, and bring the right number.'},
+    {id:'melons', kind:'call', who:'hungry', if:{melonSeeds:'done'}, line:'jobBirds', birds:['melonBird1', 'melonBird2', 'melonBird3', 'melonBird4', 'melonBird5'], call:{call:'melonCall'},
+      ask:'The {鸟|birds} are back on the wild melons! The hungry monkey comes with you to the melon field, to say which to shoo.'},
+    {id:'lost', kind:'hide', who:'hider', if:{hidesFound:{atLeast:1}}}]},
   dayNight: {if:{chapter:1}, morning:'Good morning! The sun is up over Flower Fruit Mountain, and your health is full.',
     sleep:[{who:'monkeys', place:'cave', at:[[3, 1, 'bed'], [5, 1, 'bed'], [10, 1, 'bed'], [12, 1, 'bed'],
       [1, 4, 'right'], [14, 4, 'left'], [2, 8, 'right'], [13, 8, 'left'], [1, 11, 'right'], [14, 11, 'left'], [3, 10, 'right'], [12, 10, 'left'], [10, 12, 'left'], [4, 12, 'right']]}]},
@@ -357,6 +374,9 @@ const FLOWER_FRUIT_MOUNTAIN = {
   // you've bought it from the shop, false if not), and ready:true (everything
   // on the checklist is done apart from the exit test).
   tasks: [
+    {id:'jobTable', if:{jobAsked:true}, text:'Fetch the {碗|bowls} the hungry monkey asked for, from the stack in the Water Curtain Cave', arrow:[9, 3, 'cave']},
+    {id:'jobMelons', if:{job:'melons', following:{hungry:true}, away:'melonField'}, text:'Take the hungry monkey to the wild melons, to shoo the {鸟|birds} off them', where:'melonField'},
+    {id:'jobMelonCall', if:{calling:'melonCall'}, text:'Shoo the {鸟|bird} the hungry monkey calls', where:'melonField'},
     {id:'elder', main:true, if:{elder:0}, text:'Say {你好} to the old monkey, by your {石头}', arrow:'elder'},
     {id:'seal', if:{sealsWaiting:true}, text:'A page of your scroll is full: show it to the old monkey', arrow:'elder'},   // (the old monkey's scroll: js/scrolls.js)
     {id:'elder2', main:true, if:{elder:1, firstWords:2}, text:'Talk to the old monkey again', arrow:'elder'},
@@ -919,6 +939,9 @@ const FLOWER_FRUIT_MOUNTAIN = {
   // request done). Besides what a task's if can check, an event's if can check near:'id' (you're right beside that
   // character) and at:[x, y, 'place'] (you're standing there). A word in {curly brackets} in a message is shown as 汉字 (English).
   events: [
+    // today's job: the birds on the melons (js/daynight.js), the hungry monkey calling which to shoo, by colour
+    {if:{place:'melonField', job:'melons', following:{hungry:true}, calling:false}, do:[MELON_CALL]},
+    {if:{place:'homeGround', job:{not:'melons'}, following:{hungry:true}}, do:[{follow:[]}]},
     // the cave: what you've bought for it from the 老板, set up as you watch, the next time you come in (js/trade.js)
     {if:{place:'cave', decorWaiting:true}, do:[{decorate:true, by:'player', line:'lovely'}]},
     // The first night (the day goes round from chapter 1: js/daynight.js): 晚上, and the troop going back into the Water
@@ -3079,6 +3102,14 @@ const FLOWER_FRUIT_MOUNTAIN = {
 
   // What the characters say. The English shows under a sentence the first time you see it.
   lines: {
+    jobBowls2: {zh:'我 要 两 个 碗 ！', en:'I want two bowls!'},
+    jobBowls3: {zh:'我 要 三 个 碗 ！', en:'I want three bowls!'},
+    jobBowls4: {zh:'我 要 四 个 碗 ！', en:'I want four bowls!'},
+    jobBowls5: {zh:'我 要 五 个 碗 ！', en:'I want five bowls!'},
+    jobNotRight: {zh:'不 对 ！', en:'That’s not right!'},
+    jobBirds: {zh:'鸟 ！ 鸟 ！', en:'Birds! Birds!'},
+    melonRed: {zh:'红色 的 鸟 ！', en:'The red bird!'}, melonYellow: {zh:'黄色 的 鸟 ！', en:'The yellow bird!'}, melonBlue: {zh:'蓝色 的 鸟 ！', en:'The blue bird!'},
+    melonWhite: {zh:'白色 的 鸟 ！', en:'The white bird!'}, melonBlack: {zh:'黑色 的 鸟 ！', en:'The black bird!'},
     hi: {zh:'你好 ！', en:'Hello!'},
     nightNow: {zh:'晚上 了 ， 睡觉 吧 ！', en:'It’s night: time to sleep!'},   // the first night (js/daynight.js)
     raining: {zh:'下 雨 了 ！', en:'It’s raining!'},   // the first rain, and the troop while it rains

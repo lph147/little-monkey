@@ -469,6 +469,13 @@ const ACROSS_THE_SEA = {
   // back home on Flower Fruit Mountain, once everything's back on the feast's tables, the troop sleeps in the Water Curtain
   // Cave again (till then they're hiding, and stay up). Anyone you have something to do with stays up. morning: what
   // you're told as you wake, after sleeping (in your room at the master's cave, or a stone bed at home).
+  // Jobs around the home (js/daynight.js; the practice plan, 12 December 2026): at home, as in Flower Fruit Mountain,
+  // setting the table, so many bowls from the stack in the Water Curtain Cave (only this one here: the melons' birds and
+  // the lost little one are Flower Fruit Mountain's).
+  jobs: {if:{party:1}, pays:2, list:[
+    {id:'table', kind:'fetch', who:'hungry', word:'碗', from:[9, 3, 'ffmCave'], want:[4, 2, 5, 3], says:{2:'jobBowls2', 3:'jobBowls3', 4:'jobBowls4', 5:'jobBowls5'},
+      right:'thanks', wrong:'jobNotRight', ask:'The hungry monkey wants some {碗|bowls} from the stack in the Water Curtain Cave. How many? Listen again if you need to!',
+      again:'Not that many! Go back to the stack, and bring the right number.'}]},
   dayNight: {if:{}, morning:'Good morning! You wake up with your health full.',
     sleep:[{who:'monkeys', if:{party:1}, place:'ffmCave', at:[[3, 1, 'bed'], [5, 1, 'bed'], [10, 1, 'bed'], [12, 1, 'bed'],
       [1, 4, 'right'], [14, 4, 'left'], [2, 8, 'right'], [13, 8, 'left'], [1, 11, 'right'], [14, 11, 'left'], [3, 10, 'right'], [12, 10, 'left'], [10, 12, 'left'], [4, 12, 'right']]},
@@ -561,6 +568,7 @@ const ACROSS_THE_SEA = {
     '房子', '井', '门', '船', '网', '衣服', '帽子', '书', '茶', '包子', '鞋', '海', '米饭'],
 
   tasks: [
+    {id:'jobTable', if:{jobAsked:true}, text:'Fetch the {碗|bowls} the hungry monkey asked for, from the stack in the Water Curtain Cave', arrow:[9, 3, 'ffmCave']},
     {id:'seal', if:{sealsWaiting:true, chapter:1}, text:'A page of your scroll is full: show it to your {师父|master}', arrow:'master'},   // (the old monkey's scroll: js/scrolls.js)
     {id:'sealHome', if:{sealsWaiting:true, chapter:2}, text:'A page of your scroll is full: show it to the {老|old} monkey', arrow:'elder'},
     {id:'a2coat', main:true, if:{landed:1, dressed:0}, text:'The {老|old} man dropped something on the sand as he ran: go and find it', arrow:[23, 10]},
@@ -2215,6 +2223,11 @@ const ACROSS_THE_SEA = {
   ],
 
   lines: {
+    jobBowls2: {zh:'我 要 两 个 碗 ！', en:'I want two bowls!'},
+    jobBowls3: {zh:'我 要 三 个 碗 ！', en:'I want three bowls!'},
+    jobBowls4: {zh:'我 要 四 个 碗 ！', en:'I want four bowls!'},
+    jobBowls5: {zh:'我 要 五 个 碗 ！', en:'I want five bowls!'},
+    jobNotRight: {zh:'不 对 ！', en:'That’s not right!'},
     hi: {zh:'你好 ！', en:'Hello!'},
     nightNow: {zh:'晚上 了 ， 睡觉 吧 ！', en:'It’s night: time to sleep!'},   // the first night, in a game that hasn't had one (js/daynight.js)
     tooSmelly: {zh:'太 臭 了 ！', en:'It’s so smelly!'},   // you, eating a durian you brought from home, in a game that never ate one there

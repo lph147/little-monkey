@@ -1461,6 +1461,8 @@ const SCREENS = [
     play(); await wait(100); storyScene('feast'); introClock = 30.05; advancedTo = 10; await wait(400); }},
   {id: 'feast-find', title: 'I’m going to find them!', save: 'feastSeats', why: 'Sunrise: 我要去找神仙！', run: async () => {
     play(); await wait(100); storyScene('feast'); introClock = 36.05; advancedTo = 12; await wait(400); }},
+  {id: 'a1-job', title: 'A job around the home', save: 'raftWalk', why: 'The practice plan: once the feast is held, one job a day, a thought bubble over whoever has it: here the hungry monkey, wanting so many bowls, only in Chinese (我要四个碗！).', run: async () => {
+    play(); await wait(100); S.clock = {...S.clock, t: 1000, n: 0}; here().raft = 0; S.pos = {place: 'homeGround', x: 18, y: 8, dir: 'right'}; enterPlace('homeGround'); placePlayer(); placeCharacters(); await wait(600); }},
   {id: 'raft-walk', title: 'Down to the shore', save: 'raftWalk', why: 'The big monkey: 我们来做木筏吧！ The old, big and little monkeys follow you down to the shore, where the rest of the troop is waiting.', run: async () => {
     play(); await wait(600); }},
   {id: 'raft-ready', title: 'Your raft', save: 'raftReady', why: 'At the water’s edge, the troop builds your raft (木筏) as you watch, from logs, rope and a pole, and says goodbye: 再见！ 我们等你！', run: async () => {

@@ -292,6 +292,13 @@ const EASTERN_SEA = {
   ],
 
   // The day goes round down here too: no rain under the sea, and no bed, so the night passes by itself, as in the human world.
+  // Jobs around the home (js/daynight.js; the practice plan, 12 December 2026): at home, as in Flower Fruit Mountain,
+  // setting the table, so many bowls from the stack in the Water Curtain Cave (only this one here: the melons' birds and
+  // the lost little one are Flower Fruit Mountain's).
+  jobs: {if:{ear:1}, pays:2, list:[
+    {id:'table', kind:'fetch', who:'hungry', word:'碗', from:[9, 3, 'ffmCave'], want:[4, 2, 5, 3], says:{2:'jobBowls2', 3:'jobBowls3', 4:'jobBowls4', 5:'jobBowls5'},
+      right:'thanks', wrong:'jobNotRight', ask:'The hungry monkey wants some {碗|bowls} from the stack in the Water Curtain Cave. How many? Listen again if you need to!',
+      again:'Not that many! Go back to the stack, and bring the right number.'}]},
   dayNight: {if:{}, morning:'Good morning! You wake up with your health full.', sleep:[]},
   progress: {chapter:0, landed:0, turtle:0, starFriends:0, starCall:0, forest:0, octopus:0, dolphin:0, trench:0, palace:0, hall:0, staff:0, gifts:0, south:0, west:0, north:0, home:0,
     ear:0, spotTree:0, spotBoulder:0, bridge:0, planks:0, spotIslet:0, spotCrack:0, spotTrainee:0, teach:0, feast:0, dream:0, kings:0, hallSpy:0, invite:0},
@@ -346,6 +353,7 @@ const EASTERN_SEA = {
   changes: ['鸟', '鱼', '树', '石头', '猫', '狗', '鸡', '鹅', '鹤', '兔子', '羊', '牛', '花', '桃子', '苹果', '船', '房子', '松树', '妖怪'],
 
   tasks: [
+    {id:'jobTable', if:{jobAsked:true}, text:'Fetch the {碗|bowls} the hungry monkey asked for, from the stack in the Water Curtain Cave', arrow:[9, 3, 'ffmCave']},
     {id:'turtle', main:true, if:{landed:1, turtle:0}, text:'A {海龟|sea turtle} is swimming towards you: talk to it', arrow:'turtle'},
     {id:'seabedWords', main:true, if:{turtle:1, seabedWords:{below:3}}, text:'Explore the seabed: things that sparkle ✨ have words ({seabedWords}/3). Still to find: {left:seabedWords}', arrow:{sparkle:true}},
     {id:'turtle2', main:true, if:{turtle:1, seabedWords:3}, text:'Go back to the {海龟|sea turtle}', arrow:'turtle'},
@@ -1070,6 +1078,11 @@ const EASTERN_SEA = {
   // What's said here (drafts for the native speaker: CHINESE.md), and your monkey's line as you eat a durian you've
   // brought (its food, as in Area 2).
   lines: {
+    jobBowls2: {zh:'我 要 两 个 碗 ！', en:'I want two bowls!'},
+    jobBowls3: {zh:'我 要 三 个 碗 ！', en:'I want three bowls!'},
+    jobBowls4: {zh:'我 要 四 个 碗 ！', en:'I want four bowls!'},
+    jobBowls5: {zh:'我 要 五 个 碗 ！', en:'I want five bowls!'},
+    jobNotRight: {zh:'不 对 ！', en:'That’s not right!'},
     tooSmelly: ACROSS_THE_SEA.lines.tooSmelly,
     hello: {zh:'你好 ！', en:'Hello!'},
     longTime: {zh:'好久不见 ！', en:'Long time no see!'},

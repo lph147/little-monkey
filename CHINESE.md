@@ -14,6 +14,17 @@ shown where the word list has them.
 
 | Chinese | Pinyin | English | Said by | Notes |
 | --- | --- | --- | --- | --- |
+| 我要两个碗！ | wǒ yào liǎng gè wǎn! | I want two bowls! |  |  |
+| 我要三个碗！ | wǒ yào sān gè wǎn! | I want three bowls! |  |  |
+| 我要四个碗！ | wǒ yào sì gè wǎn! | I want four bowls! |  |  |
+| 我要五个碗！ | wǒ yào wǔ gè wǎn! | I want five bowls! |  |  |
+| 不对！ | bù duì! | That’s not right! |  |  |
+| 鸟！鸟！ | niǎo! niǎo! | Birds! Birds! |  |  |
+| 红色的鸟！ | hóngsè de niǎo! | The red bird! |  |  |
+| 黄色的鸟！ | huángsè de niǎo! | The yellow bird! |  |  |
+| 蓝色的鸟！ | lánsè de niǎo! | The blue bird! |  |  |
+| 白色的鸟！ | báisè de niǎo! | The white bird! |  |  |
+| 黑色的鸟！ | hēisè de niǎo! | The black bird! |  |  |
 | 你好！ | nǐ hǎo! | Hello! | 老猴子 (Old monkey), 小猴子 (Little monkey), 饿猴子 (Hungry monkey), 渴猴子 (Thirsty monkey), 兔子 (rabbit), 松鼠 (squirrel), 山羊 (goat), 猴子 (Monkey), 大猴子 (Big monkey) |  |
 | 晚上了，睡觉吧！ | wǎnshang le, shuìjiào ba! | It’s night: time to sleep! |  |  |
 | 下雨了！ | xià yǔ le! | It’s raining! |  |  |
@@ -754,6 +765,11 @@ Once you know 大 and 小, a wild creature can be a big one or a little one: its
 
 | Chinese | Pinyin | English | Said by | Notes |
 | --- | --- | --- | --- | --- |
+| 我要两个碗！ | wǒ yào liǎng gè wǎn! | I want two bowls! |  |  |
+| 我要三个碗！ | wǒ yào sān gè wǎn! | I want three bowls! |  |  |
+| 我要四个碗！ | wǒ yào sì gè wǎn! | I want four bowls! |  |  |
+| 我要五个碗！ | wǒ yào wǔ gè wǎn! | I want five bowls! |  |  |
+| 不对！ | bù duì! | That’s not right! |  |  |
 | 你好！ | nǐ hǎo! | Hello! | 渔夫 (Fisherman), 老渔夫 (Old fisherman), 老奶奶 (Granny), 村民 (Villager), 小孩 (Child), 农民 (Farmer), 老板 (Stallholder), 路人 (Traveller), 工人 (Docker), 学生 (Pupil), 路人 (Passer-by), 船夫 (Boatman), 师姐 (A pupil), 大师兄 (The senior pupil), 师兄 (A pupil), 师弟 (A pupil), 猴子 (Monkey) |  |
 | 晚上了，睡觉吧！ | wǎnshang le, shuìjiào ba! | It’s night: time to sleep! |  |  |
 | 太臭了！ | tài chòu le! | It’s so smelly! |  |  |
@@ -1447,6 +1463,11 @@ Once you know 大 and 小, a wild creature can be a big one or a little one: its
 
 | Chinese | Pinyin | English | Said by | Notes |
 | --- | --- | --- | --- | --- |
+| 我要两个碗！ | wǒ yào liǎng gè wǎn! | I want two bowls! |  |  |
+| 我要三个碗！ | wǒ yào sān gè wǎn! | I want three bowls! |  |  |
+| 我要四个碗！ | wǒ yào sì gè wǎn! | I want four bowls! |  |  |
+| 我要五个碗！ | wǒ yào wǔ gè wǎn! | I want five bowls! |  |  |
+| 不对！ | bù duì! | That’s not right! |  |  |
 | 太臭了！ | tài chòu le! | It’s so smelly! |  |  |
 | 你好！ | nǐ hǎo! | Hello! | 海龟 (sea turtle) |  |
 | 好久不见！ | hǎojiǔ bú jiàn! | Long time no see! | 海龟 (sea turtle) |  |
@@ -2156,6 +2177,8 @@ Sentences that haven't been checked yet: new ones waiting to go into the game, a
 | 看北边！ | kàn běibian! | Eyes north! | New on 12 December 2026 (the practice plan: more practice that feels like play): the crab general, barking orders at his shrimp soldiers and you as you fall in at the end of the line (and 南边, 东边, 西边 the same way): the master’s line, as a drill order. Would a drill sergeant say something else, such as 向北看！. Is it natural? |  |
 | 三！ | sān! | Three! | New on 12 December 2026 (the practice plan: more practice that feels like play): the Dragon King, saying how many times to beat his drum (and 四！ and 五！). Is it natural? |  |
 | 我在石头后面！ | wǒ zài shítou hòumiàn! | I’m behind the rocks! | New on 12 December 2026 (the practice plan: more practice that feels like play): the octopus, playing hide and seek in the seaweed forest (and 我在水草里！, 我在贝壳下面！ under a big shell, and 我在珊瑚后面！). Is it natural? |  |
+| 我要四个碗！ | wǒ yào sì gè wǎn! | I want four bowls! | New on 12 December 2026 (the practice plan: more practice that feels like play): jobs around the home: the hungry monkey setting the table (and 两个, 三个, 五个 the same). Is it natural? |  |
+| 鸟！鸟！ | niǎo! niǎo! | Birds! Birds! | New on 12 December 2026 (the practice plan: more practice that feels like play): jobs around the home: the hungry monkey, the birds back on the wild melons; then 红色的鸟！ and the other colours, which to shoo. Is it natural? |  |
 | 这是鹤吗？ | zhè shì hè ma? | Is this a crane? | New on 12 December 2026 (the practice plan: more practice that feels like play): guess what I am: a pupil guessing what you’ve changed into (and the same for everything you can change into, in the child’s game’s table). Is it natural? |  |
 | 你来卖包子！ | nǐ lái mài bāozi! | You sell the steamed buns! | New on 12 December 2026 (the practice plan: more practice that feels like play): the bun seller, leaving you minding his stall. Is it natural? |  |
 | 我要两个包子。 | wǒ yào liǎng gè bāozi. | I want two steamed buns. | New on 12 December 2026 (the practice plan: more practice that feels like play): a customer at the bun stall (and 一个, 三个, 四个 the same). Is it natural? |  |

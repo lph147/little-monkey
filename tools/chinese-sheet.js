@@ -16,6 +16,8 @@ const DRAFTS = [
     ['看 北边 ！', 'Eyes north!', 'the crab general, barking orders at his shrimp soldiers and you as you fall in at the end of the line (and 南边, 东边, 西边 the same way): the master’s line, as a drill order. Would a drill sergeant say something else, such as 向北看！'],
     ['三 ！', 'Three!', 'the Dragon King, saying how many times to beat his drum (and 四！ and 五！)'],
     ['我 在 石头 后面 ！', 'I’m behind the rocks!', 'the octopus, playing hide and seek in the seaweed forest (and 我在水草里！, 我在贝壳下面！ under a big shell, and 我在珊瑚后面！)'],
+    ['我 要 四 个 碗 ！', 'I want four bowls!', 'jobs around the home: the hungry monkey setting the table (and 两个, 三个, 五个 the same)'],
+    ['鸟 ！ 鸟 ！', 'Birds! Birds!', 'jobs around the home: the hungry monkey, the birds back on the wild melons; then 红色的鸟！ and the other colours, which to shoo'],
     ['这 是 鹤 吗 ？', 'Is this a crane?', 'guess what I am: a pupil guessing what you’ve changed into (and the same for everything you can change into, in the child’s game’s table)'],
     ['你 来 卖 包子 ！', 'You sell the steamed buns!', 'the bun seller, leaving you minding his stall'],
     ['我 要 两 个 包子 。', 'I want two steamed buns.', 'a customer at the bun stall (and 一个, 三个, 四个 the same)'],

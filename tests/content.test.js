@@ -399,7 +399,7 @@ test('every character has a talk script (or, a bird, is shooed away: shoo), and 
 });
 
 test('every if only checks things the game knows about', () => {
-  const keys = [...remembered, ...Object.keys(AREA.counters), 'new', 'knows', 'holding', 'wanted', 'bought', 'ready', 'place', 'hurt', 'near', 'at', 'around', 'following', 'friends', 'practice', 'lesson', 'lessonWaits', 'wordReady', 'hiding', 'hidesFound', 'any', 'canBuy', 'inBag', 'form', 'away', 'lifted', 'carrying', 'night', 'raining', 'sealsWaiting', 'hasScroll', 'tool', 'decor', 'decorWaiting', 'jarFish', 'treasures', 'calling'];
+  const keys = [...remembered, ...Object.keys(AREA.counters), 'new', 'knows', 'holding', 'wanted', 'bought', 'ready', 'place', 'hurt', 'near', 'at', 'around', 'following', 'friends', 'practice', 'lesson', 'lessonWaits', 'wordReady', 'hiding', 'hidesFound', 'any', 'canBuy', 'inBag', 'form', 'away', 'lifted', 'carrying', 'night', 'raining', 'sealsWaiting', 'hasScroll', 'tool', 'decor', 'decorWaiting', 'jarFish', 'treasures', 'calling', 'job', 'jobAsked'];
   for (const [where, cond] of allIfs()){
     for (const [k, v] of Object.entries(cond)){
       assert.ok(keys.includes(k), `${where} checks "${k}"; it can check ${keys.join(', ')}`);
@@ -487,6 +487,7 @@ test('every line is said somewhere', () => {
     ...allSteps().filter(([, s]) => s.fallIn).flatMap(([, s]) => Object.values(s.lines)),   // (Fall in!: js/sea.js)
     ...allSteps().filter(([, s]) => s.beat).flatMap(([, s]) => Object.values(s.from)),   // (beat it yourself: js/sea.js)
     ...Object.values(AREA.stalls || {}).flatMap(st => [...st.orders.map(o => o.say), st.thanks, st.wrong]),   // (minding a stall: its customers, js/world.js)
+    ...((AREA.jobs || {}).list || []).flatMap(j => [...Object.values(j.says || {}), j.right, j.wrong, j.line].filter(Boolean)),   // (jobs around the home: js/daynight.js)
     ...allSteps().filter(([, s]) => s.chat).flatMap(([, s]) => s.chat),   // (lines that come round in turn: the chat step, js/sea.js)
     ...allSteps().filter(([, s]) => s.tour).map(([, s]) => s.ask),   // (showing someone round: the tour step)
     ...Object.values(AREA.requests).flatMap(asked).flatMap(r => [r.ask, r.offer, r.thanks, r.wrong, r.wrongAnswer].filter(Boolean)),
