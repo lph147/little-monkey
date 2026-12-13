@@ -298,6 +298,7 @@ test('the Eastern Sea can be played from the dive to the end of Area 3', async (
   // The game just before each part begins, to start at for testing (npm run starts writes them to tools/starts/; the first, the dive, is Area 2's)
   assert.deepEqual(Object.keys(starts.kept).sort(), Array.from({length: 11}, (_, i) => 'a3p' + (i + 1)).sort(), 'a start for every part after the dive');
   starts.write(); practice.write();
+  assert.deepEqual(require('./practice').varietyProblems(practice.data()), [], 'the variety check: no long runs of one kind of question, and no part that teaches words and barely asks about them (the practice plan)');
   assert.ok(get('areaChecklist()').every(([, done]) => done), 'every job on the checklist done');
   assert.deepEqual(deadEnds, [], 'your tasks were never empty');
   assert.deepEqual(besideTasks(game), [], 'no task ever sends you to someone you’re standing with, just as you finish talking to them');

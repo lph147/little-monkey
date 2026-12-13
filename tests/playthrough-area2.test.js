@@ -262,6 +262,7 @@ test('the human world can be played from sailing in to the end of Area 2', async
   // first is Area 1's, beside your raft)
   assert.deepEqual(Object.keys(starts.kept).sort(), [...Array.from({length: 17}, (_, i) => 'a2p' + (i + 1)), 'a3p0'].sort(), 'a start for every part, and for Chapter 5');
   starts.write(); practice.write();
+  assert.deepEqual(require('./practice').varietyProblems(practice.data()), [], 'the variety check: no long runs of one kind of question, and no part that teaches words and barely asks about them (the practice plan)');
   // Everything said on the way has a voice clip
   const clips = require('../tools/make-voices').plan().clips, said = get('__said');
   assert.ok(said.length > 200, 'the game should say plenty aloud');
