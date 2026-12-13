@@ -16,6 +16,7 @@ const DRAFTS = [
     ['看 北边 ！', 'Eyes north!', 'the crab general, barking orders at his shrimp soldiers and you as you fall in at the end of the line (and 南边, 东边, 西边 the same way): the master’s line, as a drill order. Would a drill sergeant say something else, such as 向北看！'],
     ['三 ！', 'Three!', 'the Dragon King, saying how many times to beat his drum (and 四！ and 五！)'],
     ['我 在 石头 后面 ！', 'I’m behind the rocks!', 'the octopus, playing hide and seek in the seaweed forest (and 我在水草里！, 我在贝壳下面！ under a big shell, and 我在珊瑚后面！)'],
+    ['我 知道 了 ！', 'Now I know!', 'a little monkey at home, once you’ve taught the little ones the sea’s words (and 这是海马吗？ and the like, as they point at a picture and get it wrong now and then: the child’s game’s sentences, for the sea’s words)'],
     ['红色 的 海星 ！', 'The red starfish!', 'the sea turtle, calling out each of your starfish friends by its colour, for you to swim to (and 橙色, 黄色, 粉色 and 蓝色 the same way)']]
     .map(([zh, en, where]) => ({zh, en, where:`New on 12 December 2026 (the practice plan: more practice that feels like play): ${where}. Is it natural?`})),
   ...[['草 里 有 蛇 ！', 'There are snakes in the grass!', 'the rabbit by the long grass on the mountain path, before you’ve met your first snake (after it, 路上有蛇！ teaches 路)'],

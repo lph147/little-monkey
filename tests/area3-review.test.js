@@ -50,7 +50,7 @@ test('everyone has a few things to say, in turn, with the words you’ve learned
 
 test('a question on a new word before the next one, where they came one straight after another', () => {
   const g = game();
-  const steps = get(g, `[...AREA.talk.dragonKing[0].do, ...AREA.talk.baby1[0].do, ...AREA.talk.king1[0].do].filter(s => s.quiz || s.gap).map(s => s.quiz || s.gap.word)`);
+  const steps = get(g, `[...AREA.talk.dragonKing[0].do, ...AREA.talk.baby1.find(p => p.if && p.if.home === 3).do, ...AREA.talk.king1[0].do].filter(s => s.quiz || s.gap).map(s => s.quiz || s.gap.word)`);
   assert.deepEqual(steps, ['重', '轻', '针', '耳朵', '怕']);
   assert.ok(get(g, 'JSON.stringify(AREA.events).includes(\'"quiz":"醒"\')'), 'and on 醒, waking, before 梦');
 });
@@ -70,6 +70,19 @@ test('all four things you could tell your staff at home, those you know, in a ne
   const n = notes(g);
   assert.ok(n.some(x => /still too thin/.test(x)) && n.some(x => /little stub/.test(x)), 'each wrong one, and why');
   assert.equal(p(g, 'spotBoulder'), 1);
+});
+
+test('telling your staff what to do, once you know the words: no English on the buttons, and each command counts as a question on its word (the practice plan)', async () => {
+  const g = game({}, {pos: {place: 'ffmMeadow', x: 14, y: 5, dir: 'up'}});
+  assert.equal(get(g, 'tellWord("变大")'), '大');
+  g.run("S.w['长'] = {lv: 0, ok: 0}");
+  assert.equal(get(g, 'tellWord("变长")'), null, 'not one whose word you don’t know');
+  g.run("S.w['长'] = {lv: 2, ok: 2}; S.replyEn = true");
+  const was = get(g, 'rec("大").ok || 0'), turn = get(g, 'S.turn || 0');
+  tell(g, '变长', '变大');
+  await press(g, 14, 5, 'up');
+  assert.equal(get(g, 'S.turn'), turn + 2, 'the wrong one and the right one, each a question');
+  assert.equal(get(g, 'rec("大").ok'), 1, 'missed, then right');
 });
 
 test('the little monkeys try to lift your staff: it lies on the ground, they come up to it and strain at it; you pick it up with one paw', async () => {

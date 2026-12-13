@@ -255,7 +255,9 @@ test('the Eastern Sea can be played from the dive to the end of Area 3', async (
   goTo('ffmHomeGround', 3, 12, 'left');
   await talkTo('traineeStick', 'the little monkey in training tries your staff');
   assert.equal(get('counter("staffSpots")'), 5, 'all five spots');
-  await stepOn(4, 11, 'back at the home ground: the feast for your staff');
+  await stepOn(4, 11, 'back at the home ground: the little ones want to hear all about the sea');
+  assert.equal(area().teach, 1);
+  await talkTo('baby1', 'teaching the little ones the sea’s words, then the feast for your staff', 0);
   assert.equal(area().feast, 1);
 
   // The dream: the officers and their rope (绳子), the lamps (灯), the ten kings (怕, 找, 毛笔), the book of names; waking (醒, 梦)

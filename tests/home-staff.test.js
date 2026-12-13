@@ -38,6 +38,20 @@ const notes = g => { const s = get(g, '__notes'); g.run('__notes.length = 0'); r
 const cards = g => notes(g).filter(n => /^card:/.test(n)).map(n => n.slice(6));
 const p = (g, k) => get(g, `here().${k}`);
 const at = (g, id) => get(g, `(() => { const n = ALL_NPCS.find(n => n.id === "${id}"); return [n.place, n.x, n.y]; })()`);
+// Teaching the little ones (the exam step, Area 3's): Teach them, the words matched (missed, how many wrong first time),
+// then their mix-ups answered.
+const SEA = ['泡泡', '沙子', '贝壳', '水草', '海星', '鲨鱼', '水母', '章鱼', '脚', '珊瑚', '海马', '海豚', '鲸鱼', '龙', '龙虾', '柱子', '鼓', '钟'];   // (the sea's words, with pictures)
+async function teach(g, missed){
+  g.run(`confirmBox = async () => true; globalThis.__isIt = 0; isItQ = async () => { __isIt++; return true; };
+    matchWords = async (words, title) => { globalThis.__taught = words; return new Set(words.slice(0, ${missed})); }`);
+  const [x, y] = get(g, '(n => [n.x, n.y])(NPCS.find(n => n.id === "baby1"))');
+  const free = [[x - 1, y, 'right'], [x + 1, y, 'left'], [x, y + 1, 'up'], [x, y - 1, 'down']].find(([a, b]) => get(g, `walkable(${a}, ${b}) && !npcAt(${a}, ${b})`));
+  g.run(`S.pos = {place: PLACE, x: ${free[0]}, y: ${free[1]}, dir: '${free[2]}'}; placePlayer(); lastTalk = null`);
+  let done = false; const pr = Promise.resolve(g.run('interact(...facing()).then(runEvents)')).then(() => { done = true; });
+  for (let i = 0; i < 4000 && !done; i++){ await new Promise(r => setImmediate(r)); g.flush(); const ok = g.el('#sheet') && g.el('#sheet').querySelector('[data-a=ok]'); if (ok) ok.click(); }   // (the result card: OK)
+  await pr;
+}
+const bubble = (g, id) => get(g, `((AREA.bubbles["${id}"] || []).find(b => matches(b.if)) || {}).show || null`);
 const tasks = g => get(g, 'getTasks().map(t => t.id)');
 const tell = (g, ...choices) => g.run(`__tell.push(...${JSON.stringify(choices)})`);
 const SPOTS_DONE = {home: 3, ear: 1, spotTree: 1, spotBoulder: 1, bridge: 1, spotIslet: 1, spotCrack: 1, spotTrainee: 1};
@@ -148,15 +162,32 @@ test('Not now at a spot puts your staff back in your ear, to come back to', asyn
 });
 
 test('all five spots: the troop’s feast for your staff, at the home ground (Part 3, the dream)', async () => {
-  const g = game(SPOTS_DONE, {pos: {place: 'ffmMeadow', x: 13, y: 10, dir: 'left'}});
+  const g = game(SPOTS_DONE, {pos: {place: 'ffmMeadow', x: 13, y: 10, dir: 'left'}, known: [...KNOWN, ...SEA]});
   assert.equal(get(g, 'counter("staffSpots")'), 5);
   assert.deepEqual(tasks(g), ['feast']);
   goTo(g, 'ffmHomeGround', 2, 9, 'right');
   await play(g, 'runEvents()');
+  assert.deepEqual(said(g), ['baby1: 海里有什么？'], 'the little ones want to hear all about the sea');
+  assert.deepEqual(get(g, '__scenes'), [], 'no feast yet');
+  assert.deepEqual(tasks(g), ['teach']);
+  assert.equal(bubble(g, 'baby1'), '!');
+  await teach(g, 0);
   assert.deepEqual(get(g, '__scenes'), ['staffFeast']);
+  assert.ok(get(g, '__taught.length >= 10 && __taught.every(w => WORD_BANK[w].area === 3)'), 'only the sea’s words');
+  assert.equal(get(g, '__isIt'), 2, 'and two of their mix-ups to put right, 是 or 不是');
   assert.equal(p(g, 'feast'), 1);
   assert.deepEqual(tasks(g), ['bed']);
   assert.equal(get(g, 'partNow().id'), 'dream');
+});
+
+test('teaching the little ones: too many missed, and no feast yet; come back and teach them again', async () => {
+  const g = game({...SPOTS_DONE, teach: 1}, {pos: {place: 'ffmHomeGround', x: 2, y: 9, dir: 'right'}, known: [...KNOWN, ...SEA]});
+  await teach(g, 10);
+  assert.deepEqual(get(g, '__scenes'), []);
+  assert.equal(p(g, 'feast'), 0);
+  assert.deepEqual(tasks(g), ['teach']);
+  await teach(g, 0);
+  assert.equal(p(g, 'feast'), 1);
 });
 
 test('dive again from the iron bridge, and the sea turtle swims you home again', async () => {

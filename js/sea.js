@@ -521,11 +521,15 @@ const tellChoices = t => {
   const known = t.choices.filter(c => c === t.right || [...c].slice(1).every(ch => lvl(ch) >= 1));
   return known.length > 2 ? shuffle(known) : known;
 };
+// A command you know the words of, such as 变短 once you know 变 and 短: its word to practise (短), its button without
+// its English, and choosing counts as a question on it (decided 12 December 2026, the practice plan: telling your staff what
+// to do wasn't practice, as the English gave it away).
+const tellWord = c => { const w = [...c].slice(1).join(''); return WORDS['变'] && lvl('变') >= 1 && WORDS[w] && lvl(w) >= 1 ? w : null; };
 function tellCard(id){
   const t = AREA.telling[id], choices = tellChoices(t);
   return new Promise(res => {
     openCard(`<div class="tell"><canvas class="tellpic" width="48" height="40"></canvas><p class="label">${esc(fill(t.ask))}</p></div>
-      <div class="opts tells${choices.length > 2 ? ' four' : ''}" data-nav>${choices.map((c, i) => `<button class="opt" data-i="${i}" aria-label="${esc(TELL_EN[c] || c)}"><span class="hz">${c}</span>${S.pinyin ? `<span class="cap">${[...c].map(pyOfWord).join(' ')}</span>` : ''}${S.replyEn ? `<span class="ren">${esc(TELL_EN[c] || '')}</span>` : ''}</button>`).join('')}</div>
+      <div class="opts tells${choices.length > 2 ? ' four' : ''}" data-nav>${choices.map((c, i) => `<button class="opt" data-i="${i}" aria-label="${esc(TELL_EN[c] || c)}"><span class="hz">${c}</span>${S.pinyin ? `<span class="cap">${[...c].map(pyOfWord).join(' ')}</span>` : ''}${S.replyEn && !tellWord(c) ? `<span class="ren">${esc(TELL_EN[c] || '')}</span>` : ''}</button>`).join('')}</div>
       <div class="actions"><button class="btn" data-a="no" data-b>Not now</button></div>`);
     drawTellPic($('#sheet .tellpic'));
     sheet.querySelectorAll('.tells .opt').forEach(b => b.onclick = () => { closeCard(); res(choices[+b.dataset.i]); });
@@ -538,6 +542,7 @@ STEPS.tell = async (s, who) => {
   for (;;){
     const c = await tellCard(s.tell);
     if (!c){ if (atHome) await staffAway(); return STOP; }
+    const w = tellWord(t.right); if (w) answer(w, c === t.right, 'read');   // (a question on its word, once you know it)
     await STEPS.say({say:t.says[c], by:'player', ...(c === t.right && t.teach ? {teach:t.teach} : {})}, who);
     if (atHome) await staffTo(t.staff[c]); else await pillarTo(t.morph[c]);
     if (c === t.right) return;

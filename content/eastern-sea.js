@@ -294,7 +294,7 @@ const EASTERN_SEA = {
   // The day goes round down here too: no rain under the sea, and no bed, so the night passes by itself, as in the human world.
   dayNight: {if:{}, morning:'Good morning! You wake up with your health full.', sleep:[]},
   progress: {chapter:0, landed:0, turtle:0, starFriends:0, starCall:0, forest:0, octopus:0, dolphin:0, trench:0, palace:0, hall:0, staff:0, gifts:0, south:0, west:0, north:0, home:0,
-    ear:0, spotTree:0, spotBoulder:0, bridge:0, planks:0, spotIslet:0, spotCrack:0, spotTrainee:0, feast:0, dream:0, kings:0, hallSpy:0, invite:0},
+    ear:0, spotTree:0, spotBoulder:0, bridge:0, planks:0, spotIslet:0, spotCrack:0, spotTrainee:0, teach:0, feast:0, dream:0, kings:0, hallSpy:0, invite:0},
   //   turtle   0 not met yet, 1 said hello (泡泡), 2 led you to the seaweed (游), 3 found all five starfish: off to the forest
   //   forest   0 not in the seaweed forest yet, 1 met your first shark there (小心, 鲨鱼)
   //   octopus  0 hasn't counted its feet with you yet, 1 has (脚, 几): off to the coral reef
@@ -390,7 +390,8 @@ const EASTERN_SEA = {
     {id:'islet', main:true, if:{ear:1, spotIslet:0}, text:'Something glints on the little island in the meadow’s pond: get across the {水|water} with your staff', arrow:[13, 10, 'ffmMeadow']},
     {id:'crack', main:true, if:{ear:1, spotCrack:0}, text:'A little {猴子|monkey} in the Water Curtain Cave has lost something', arrow:'baby2'},
     {id:'trainee', main:true, if:{ear:1, spotTrainee:0}, text:'The little {猴子|monkey} in training at the home ground would like to try your staff', arrow:'traineeStick'},
-    {id:'feast', main:true, if:{staffSpots:5, feast:0}, text:'Go back to the home ground: the {猴子|monkeys} have a surprise for you', arrow:{place:'ffmHomeGround'}},
+    {id:'feast', main:true, if:{staffSpots:5, teach:0, feast:0}, text:'Go back to the home ground: the {猴子|monkeys} have a surprise for you', arrow:{place:'ffmHomeGround'}},
+    {id:'teach', main:true, if:{teach:1, feast:0}, text:'Teach the little {猴子|monkeys} the sea’s words', arrow:'baby1'},
     {id:'bed', main:true, if:{feast:1, dream:0}, text:'Go to {床|bed} in the Water Curtain Cave', arrow:[1, 1, 'ffmCave']},
     {id:'hall', main:true, if:{dream:3}, text:'Go up the {路|road}, into the dim hall', arrow:[7, 4, 'underworld']},
     {id:'planet', main:true, if:{invite:1}, text:'Someone is coming down from the {天|sky}, to the home ground: go and see', arrow:{place:'ffmHomeGround'}},
@@ -420,7 +421,8 @@ const EASTERN_SEA = {
     {if:{gifts:4, home:{below:2}}, text:'Walk back the way you came, through the trench, the reef and the seaweed forest, to the seabed: the {海龟|sea turtle} is waiting for you there.'},
     {if:{home:3, ear:0}, text:'The troop is at the home ground, outside the {瀑布|waterfall}: walk out of the Water Curtain Cave, through the waterfall, and go up to the little monkeys.'},
     {if:{ear:1, staffSpots:{below:5}}, text:'Monkeys with a ! need your staff: in the meadow, the Water Curtain Cave and at the home ground. Face the thing they need help with, press A, and tell your staff how to {变|change}: 变长, 变短, 变大 or 变小 ({staffSpots} of 5 so far).'},
-    {if:{staffSpots:5, feast:0}, text:'You’ve helped at every spot! Go back to the home ground: the {猴子|monkeys} have a surprise for you.'},
+    {if:{staffSpots:5, teach:0, feast:0}, text:'You’ve helped at every spot! Go back to the home ground: the {猴子|monkeys} have a surprise for you.'},
+    {if:{teach:1, feast:0}, text:'Teach the little {猴子|monkeys} the sea’s words, at the home ground: match each to its picture, most right first time.'},
     {if:{feast:1, dream:0}, text:'Go into the Water Curtain Cave, face a stone {床|bed} and press A, to sleep.'},
     {if:{dream:{atLeast:1, below:3}}, text:'You’re dreaming! Two officers have come for you. Let them lead you up the {路|road}.'},
     {if:{dream:3}, text:'Walk up the {路|road}, into the dim hall at the top: the ten kings are waiting behind their long table.'},
@@ -465,6 +467,7 @@ const EASTERN_SEA = {
     {part:'staffSpots', chapter:1, text:'Get across the {水|water} to the little island', done:{spotIslet:1}},
     {part:'staffSpots', chapter:1, text:'Find what the little {猴子|monkey} lost in the cave', done:{spotCrack:1}},
     {part:'staffSpots', chapter:1, text:'Let the little {猴子|monkey} in training try your staff', done:{spotTrainee:1}},
+    {part:'staffSpots', chapter:1, text:'Teach the little {猴子|monkeys} the sea’s words', show:{teach:{atLeast:1}}, done:{teach:2}},
     {part:'dream', chapter:1, text:'Go to {床|bed} after the feast', done:{dream:{atLeast:1}}},
     {part:'dream', chapter:1, text:'Find your {名字|name} in the book of names', show:{dream:{atLeast:1}}, done:{dream:{atLeast:4}}},
     {part:'dream', chapter:1, text:'Wake up from your {梦|dream}', show:{dream:{atLeast:4}}, done:{dream:{atLeast:5}}},
@@ -480,7 +483,7 @@ const EASTERN_SEA = {
     dragonQueen: [{if:{hall:2}, show:'!'}],
     southKing: [{if:{gifts:3, south:0}, show:'!'}], westKing: [{if:{gifts:3, west:0}, show:'!'}], northKing: [{if:{gifts:3, north:0}, show:'!'}],
     // Chapter 6
-    baby1: [{if:{home:3, ear:0}, show:'!'}],
+    baby1: [{if:{home:3, ear:0}, show:'!'}, {if:{teach:1, feast:0}, show:'!'}],
     baby5: [{if:{ear:1, spotTree:0}, show:'!'}], big: [{if:{ear:1, spotBoulder:0}, show:'!'}], baby2: [{if:{ear:1, spotCrack:0}, show:'!'}],
     traineeStick: [{if:{ear:1, spotTrainee:0}, show:'!'}],
     elder: [{if:{dream:4}, show:'!'}], troopA: [{if:{dream:4}, show:'!'}],
@@ -490,6 +493,12 @@ const EASTERN_SEA = {
   // Hide and seek with the octopus in the seaweed forest (the hideSeek step, js/hide.js, as with the little monkey at home;
   // decided 12 December 2026, the practice plan): it changes colour and hides behind the rocks, in the seaweed, under a big
   // shell, or, once you know 珊瑚, behind the coral; after two wrong looks, an arm pokes out.
+  // Teaching the little ones the sea's words (the exam step, in Chapter 6, before the feast for your staff: words from this
+  // area only, from); and a little one's mix-ups, 这是海马吗？, put right with 是 or 不是 (the isIt step)
+  exam: {words:30, pass:24, from:'area', title:'Teach the little ones', start:'Teach them', passed:'The little ones know the sea’s words now!', notYet:'Not quite yet',
+    ask:'The little monkeys want to know all about the sea! Match 30 of its words to their pictures for them, the ones you know least well first. Get 24 right first time.',
+    tryAgain:'Practise the sea’s words, then come back and teach them again. The little ones are ready whenever you are.'},
+  isIt: ['海星', '海马', '章鱼', '海龟', '鲸鱼', '海豚', '鲨鱼', '水母', '珊瑚', '贝壳', '龙虾', '水草', '泡泡', '沙子', '鱼', '虾'],
   hideSeek: {
     by:'octopus', place:'forest', shells:3, tailColours:['#6A2A4A', '#D2708E'],
     ask:'Hide and seek! The octopus is the best hider in the sea: it can change its colour. Cover your eyes and count to ten, then find where it’s hiding. Listen to where it says it is.',
@@ -554,8 +563,10 @@ const EASTERN_SEA = {
       {say:'getSmaller', by:'player'}, {staffBack:true}, {set:{planks:2}},
       {message:'The big monkey has laid planks across, a little bridge of the troop’s own, and your staff is back in your ear.'}]},
     // all five spots: the troop's feast for your staff, back at the home ground
-    {if:{place:'ffmHomeGround', staffSpots:5, feast:0}, do:[{scene:'staffFeast'}, {set:{feast:1}},
-      {message:'The feast goes on late into the night. You’re tired out: go to bed, in the Water Curtain Cave.'}]},
+    // all five spots: the little ones crowd round, wanting to hear all about the sea, and once you've taught them its words,
+    // the troop's feast for your staff (the practice plan, 12 December 2026: Area 3's word test, as Area 1's exam is)
+    {if:{place:'ffmHomeGround', staffSpots:5, teach:0, feast:0}, do:[{say:'whatInSea', by:'baby1'}, {set:{teach:1}},
+      {message:'The little monkeys crowd round you: they want to hear all about the sea! Talk to them, and teach them its words.'}]},
     // the dream: two officers come for you with a rope; the ten kings, as you come up to their table
     {if:{place:'underworld', dream:1}, do:[{say:'lampsHere', by:'player', teach:'灯'}, {newWord:'灯', note:'灯 means lamp. Stone lamps line the misty road, glowing in the dark.'},   // (the lamps first, so the kings can ask for one in their I spy)
       {walk:'official1', to:'you'}, {talkTo:'official1'}]},
@@ -1179,6 +1190,7 @@ const EASTERN_SEA = {
     goodbye: {zh:'再见 ！', en:'Goodbye!'},
     wantPeach: {zh:'我 要 吃 桃子 ！', en:'I want to eat peaches!'},
     whatInSea: {zh:'海 里 有 什么 ？', en:'What’s in the sea?'},
+    nowIKnow: {zh:'我 知道 了 ！', en:'Now I know!'},   // (a little one, once you've taught them the sea's words: teach)
     scaredShark: {zh:'我 怕 鲨鱼 ！', en:'I’m scared of sharks!'},
     bigPalace: {zh:'龙宫 很 大 吗 ？', en:'Is the Dragon Palace big?'},
     staffInYourEar: {zh:'金箍棒 在 你 的 耳朵 里 ！', en:'The staff is in your ear!'},
@@ -1354,7 +1366,9 @@ const EASTERN_SEA = {
       {do:[{chat:['drillShout', 'hundredSoldiers', 'kingInside', 'whaleBig', 'seahorseSmall', 'coralLovely']}]}]])),
     // Chapter 6: the little monkeys can't lift your staff, so you show them: up to the sky (变长), then down to a needle
     // (针), tucked into your ear (耳朵); and where is it now? (在)
-    baby1: [{if:{home:3, ear:0}, do:[
+    baby1: [{if:{teach:1, feast:0}, do:[{exam:true}, {say:'nowIKnow'}, {isIt:2}, {say:'great'}, {set:{teach:2}}, {scene:'staffFeast'}, {set:{feast:1}},
+      {message:'The feast goes on late into the night. You’re tired out: go to bed, in the Water Curtain Cave.'}]},
+      {if:{home:3, ear:0}, do:[
       {say:'letMeSee'}, {tryLift:['baby1', 'baby3']}, {say:'tooHeavy'}, {liftStaff:true},
       {tell:'sky'}, {stow:'left'}, {scene:'staffSky'}, {set:{ear:1}},
       {newWord:'针', note:'针 means needle. Your staff has shrunk as small as a needle!'}, {quiz:'针', label:'What is your staff now?'},

@@ -1146,7 +1146,8 @@ const STEPS = {   // what each step in the content's do-lists does; who is the c
   async exam(s, who){
     const e = AREA.exam, face = speaker(who);
     if (!await confirmBox(face, esc(fill(e.ask)), e.start, 'Not now')) return STOP;
-    const words = shuffle(nextWords(trainable(), e.words)), need = Math.min(e.pass, words.length);
+    const pool = e.from === 'area' ? trainable().filter(w => WORD_BANK[w].area === AREA.number) : trainable();   // (from: 'area', only this area's words, such as the sea's)
+    const words = shuffle(nextWords(pool, e.words)), need = Math.min(e.pass, words.length);
     const missed = await matchWords(words, e.title, 'Stop');
     if (!missed) return STOP;
     const right = words.length - missed.size, pass = right >= need;

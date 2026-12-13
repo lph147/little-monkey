@@ -1452,7 +1452,7 @@ Once you know 大 and 小, a wild creature can be a big one or a little one: its
 | 我有八只脚！ | wǒ yǒu bā zhī jiǎo! | I’ve got eight feet! | 章鱼 (octopus) |  |
 | 我有几只脚？ | wǒ yǒu jǐ zhī jiǎo? | How many feet have I got? | 章鱼 (octopus) |  |
 | 这里有几只脚？ | zhèlǐ yǒu jǐ zhī jiǎo? | How many feet are here? | 章鱼 (octopus) |  |
-| 太好了！ | tài hǎo le! | Great! | 猴子 (Monkey), 章鱼 (octopus) |  |
+| 太好了！ | tài hǎo le! | Great! | 小猴子 (Little monkey), 猴子 (Monkey), 章鱼 (octopus) |  |
 | 我们游吧！ | wǒmen yóu ba! | Let’s swim! | 海豚 (dolphin) |  |
 | 一，二，三，游！ | yī, èr, sān, yóu! | One, two, three, swim! |  |  |
 | 海豚很快！ | hǎitún hěn kuài! | The dolphin is fast! | 海龟 (sea turtle) |  |
@@ -1571,6 +1571,7 @@ Once you know 大 and 小, a wild creature can be a big one or a little one: its
 | 再见！ | zàijiàn! | Goodbye! |  |  |
 | 我要吃桃子！ | wǒ yào chī táozi! | I want to eat peaches! |  |  |
 | 海里有什么？ | hǎi lǐ yǒu shénme? | What’s in the sea? |  |  |
+| 我知道了！ | wǒ zhīdào le! | Now I know! | 小猴子 (Little monkey) |  |
 | 我怕鲨鱼！ | wǒ pà shāyú! | I’m scared of sharks! |  |  |
 | 龙宫很大吗？ | Lónggōng hěn dà ma? | Is the Dragon Palace big? |  |  |
 | 金箍棒在你的耳朵里！ | Jīngū Bàng zài nǐ de ěrduo lǐ! | The staff is in your ear! |  |  |
@@ -1927,6 +1928,29 @@ simply put. A part's pinyin is as it's said in the word.
 | 毛笔 | máobǐ | 毛 máo (hair) + 笔 bǐ (pen) = 毛笔 (writing brush) |  |
 | 金色 | jīnsè | 金 jīn (gold) + 色 sè (colour) = 金色 (golden) |  |
 
+### The child's game: is it?
+
+Asked about a picture of something you know (the word asked about is one of these, which you know), and answered 是 (yes) or 不是 (no).
+
+| Chinese | Pinyin | English | Notes |
+| --- | --- | --- | --- |
+| 这是海星吗？ | zhè shì hǎixīng ma? | Is this a starfish? |  |
+| 这是海马吗？ | zhè shì hǎimǎ ma? | Is this a seahorse? |  |
+| 这是章鱼吗？ | zhè shì zhāngyú ma? | Is this an octopus? |  |
+| 这是海龟吗？ | zhè shì hǎiguī ma? | Is this a sea turtle? |  |
+| 这是鲸鱼吗？ | zhè shì jīngyú ma? | Is this a whale? |  |
+| 这是海豚吗？ | zhè shì hǎitún ma? | Is this a dolphin? |  |
+| 这是鲨鱼吗？ | zhè shì shāyú ma? | Is this a shark? |  |
+| 这是水母吗？ | zhè shì shuǐmǔ ma? | Is this a jellyfish? |  |
+| 这是珊瑚吗？ | zhè shì shānhú ma? | Is this a coral? |  |
+| 这是贝壳吗？ | zhè shì bèiké ma? | Is this a shell? |  |
+| 这是龙虾吗？ | zhè shì lóngxiā ma? | Is this a lobster? |  |
+| 这是水草吗？ | zhè shì shuǐcǎo ma? | Is this a seaweed? |  |
+| 这是泡泡吗？ | zhè shì pàopao ma? | Is this a bubble? |  |
+| 这是沙子吗？ | zhè shì shāzi ma? | Is this a sand? |  |
+| 这是鱼吗？ | zhè shì yú ma? | Is this a fish? |  |
+| 这是虾吗？ | zhè shì xiā ma? | Is this a shrimp? |  |
+
 ### Two words side by side
 
 Two words easily mixed up, side by side on a card of their own: what each is for, an example or two, and a line to remember (new on 9 November 2026, not checked yet).
@@ -2104,6 +2128,7 @@ Sentences that haven't been checked yet: new ones waiting to go into the game, a
 | 看北边！ | kàn běibian! | Eyes north! | New on 12 December 2026 (the practice plan: more practice that feels like play): the crab general, barking orders at his shrimp soldiers and you as you fall in at the end of the line (and 南边, 东边, 西边 the same way): the master’s line, as a drill order. Would a drill sergeant say something else, such as 向北看！. Is it natural? |  |
 | 三！ | sān! | Three! | New on 12 December 2026 (the practice plan: more practice that feels like play): the Dragon King, saying how many times to beat his drum (and 四！ and 五！). Is it natural? |  |
 | 我在石头后面！ | wǒ zài shítou hòumiàn! | I’m behind the rocks! | New on 12 December 2026 (the practice plan: more practice that feels like play): the octopus, playing hide and seek in the seaweed forest (and 我在水草里！, 我在贝壳下面！ under a big shell, and 我在珊瑚后面！). Is it natural? |  |
+| 我知道了！ | wǒ zhīdào le! | Now I know! | New on 12 December 2026 (the practice plan: more practice that feels like play): a little monkey at home, once you’ve taught the little ones the sea’s words (and 这是海马吗？ and the like, as they point at a picture and get it wrong now and then: the child’s game’s sentences, for the sea’s words). Is it natural? |  |
 | 红色的海星！ | hóngsè de hǎixīng! | The red starfish! | New on 12 December 2026 (the practice plan: more practice that feels like play): the sea turtle, calling out each of your starfish friends by its colour, for you to swim to (and 橙色, 黄色, 粉色 and 蓝色 the same way). Is it natural? |  |
 | 草里有蛇！ | cǎo lǐ yǒu shé! | There are snakes in the grass! | New on 16 November 2026 (the start of the game, after playing it): the rabbit by the long grass on the mountain path, before you’ve met your first snake (after it, 路上有蛇！ teaches 路). Is it natural? |  |
 | 我不去！ | wǒ bù qù! | I’m not going! | New on 16 November 2026 (the start of the game, after playing it): the big monkey, as the troop wonders where the river comes from and the old monkey says there are snakes up the mountain. Is it natural? |  |
