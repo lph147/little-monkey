@@ -2022,11 +2022,12 @@ async function hopAcross(row){
   pl.px = tx * T; pl.py = ty * T;
   if (ok){ pl.x = tx; pl.y = ty; S.pos = {...S.pos, x:tx, y:ty}; save(); SFX.clack(); return; }
   if (hp.swing){ SFX.swish(); await hop(tx * T, ty * T - 4, 260); }   // a loose plank, hung by chains (swing): it swings away, and you grab the chain
+  else if (hp.snap){ clamSnaps.push({x:tx, y:ty, t0:performance.now()}); SFX.bump(); await sleep(600); }   // a giant clam (snap): it snaps shut, and the current carries you back (js/sea.js)
   else { splashes.push({x:tx * T + 8, y:ty * T + 10, t0:performance.now()}); SFX.splash(); dunkT = performance.now(); await sleep(DUNK_MS); }   // it tips: in you go
   const bank = hopBank && hopBank.place === PLACE ? hopBank : from;
   await hop(bank.x * T, bank.y * T, HOP_MS);   // and you climb out, back where you started
   pl.px = bank.x * T; pl.py = bank.y * T; pl.x = bank.x; pl.y = bank.y; S.pos = {...S.pos, x:bank.x, y:bank.y}; save();
-  if (!hp.swing) dripUntil = performance.now() + 1500;
+  if (!hp.swing && !hp.snap) dripUntil = performance.now() + 1500;
   if (FOLLOWERS.some(n => tileAt(n.x, n.y).hop)) lineUp();   // (anyone following you, if on a stone, back with you)
   toast(fill(hp.splash || 'Splash! Try again.'));
 }

@@ -85,8 +85,9 @@ function drawHideTail(cx, cy, now){
   const [x, y, side] = hideSpot(hideState().spot).tail, way = side === 'right' ? 1 : -1;
   const X = x*T + (way > 0 ? T - 4 : 3) - cx, Y = y*T + 11 - cy, wag = Math.floor(now / 350) % 4 === 0 ? -1 : 0;
   const curl = [[0,0],[1,0],[2,1],[3,1],[4,0],[5,-1],[5,-2 + wag],[4,-3 + wag]];
-  curl.forEach(([dx, dy]) => R(b, X + dx*way, Y + dy - 1, 1, 3, '#43260F'));
-  curl.slice(0, -1).forEach(([dx, dy]) => R(b, X + dx*way, Y + dy, 1, 1, '#C98B4F'));
+  const [dark, light] = HIDE.tailColours || ['#43260F', '#C98B4F'];   // (a monkey's tail; or another's, such as the octopus's arm)
+  curl.forEach(([dx, dy]) => R(b, X + dx*way, Y + dy - 1, 1, 3, dark));
+  curl.slice(0, -1).forEach(([dx, dy]) => R(b, X + dx*way, Y + dy, 1, 1, light));
 }
 // The screen going dark while you count with your eyes covered, and light again after.
 function drawDim(now){

@@ -78,6 +78,22 @@ function trenchGlow(g, X, Y, x, y){
   R(g, X, Y + T - 5, T, 5, '#E8B848'); R(g, X + 3, Y + T - 3, T - 6, 3, '#FFF2B0');
 }
 Object.assign(LOOKS, {currentSand, trenchGlow});
+// A giant clam lying open on the trench's sand, one to a square, crossed as stepping stones are (a legend's hop with snap:
+// decided 12 December 2026, the practice plan): you hear a word, and swim onto the clam with its picture; a wrong one snaps
+// shut (clamSnaps, drawn shut a moment over the water: drawClamSnaps), and the current carries you back to the bank.
+LOOKS.giantClam = (g, X, Y, x, y) => { currentSand(g, X, Y, x, y); groundShadow(g, X + 8, Y + 14, 7, 2); g.drawImage(mapArtPic('clam'), X - 1, Y - 3); };
+const clamSnaps = [];
+function drawClamSnaps(cx, cy, now){
+  for (let i = clamSnaps.length - 1; i >= 0; i--){
+    const c = clamSnaps[i], k = (now - c.t0) / 1100;
+    if (k >= 1){ clamSnaps.splice(i, 1); continue; }
+    const X = c.x * T - cx - 1, Y = c.y * T - cy - 3;
+    R(b, X + 2, Y + 7, 14, 8, '#5E7A90'); R(b, X + 1, Y + 9, 16, 5, '#5E7A90');   // the clam shut: its two halves, pressed together
+    R(b, X + 3, Y + 8, 12, 3, '#9FB8CC'); R(b, X + 2, Y + 11, 14, 2, '#8FA8BC'); R(b, X + 3, Y + 13, 12, 1, '#7A92A6');
+    R(b, X + 2, Y + 11, 14, 1, '#3E5468');   // (the seam)
+    if (k < .25) for (const [dx, dy] of [[-2, 6], [18, 6], [8, 3]]) R(b, X + dx, Y + dy - Math.round(k * 12), 1, 1, '#E9FBFF');   // (a puff of bubbles as it snaps)
+  }
+}
 // The Dragon King's palace (step 6): jade flagstones, pale green-white with fine joints and a fleck of gold here and there;
 // its red wall, under green tiles with a gold edge; its gate, the plaque over the door saying 龙宫 in pixel characters;
 // and red pillars with gold dragons coiled round them.
@@ -155,6 +171,7 @@ function drawSea(cx, cy, sh, now){
   const plumes = plumesAt; plumesAt = null;   // (where the golden hat's feathers were drawn over you: drawn again, clear, over the water)
   drawHomeThings(cx, cy, sh, now);   // (Chapter 6: the dream's dusk and lamps; your staff out of your ear, peaches falling, the rope, a glint)
   if (!underwater()) return;
+  drawClamSnaps(cx, cy, now);
   const W = VW * T, H = VH * T, PX = Math.round(pl.px - cx), PY = Math.round(pl.py - cy);
   if (!bubbleKeep){ bubbleKeep = document.createElement('canvas'); bubbleKeep.width = 32; bubbleKeep.height = 32; }
   const kg = bubbleKeep.getContext('2d'); kg.clearRect(0, 0, 32, 32); kg.drawImage(buf, PX - 8, PY - 9, 32, 32, 0, 0, 32, 32);

@@ -178,7 +178,9 @@ test('the Eastern Sea can be played from the dive to the end of Area 3', async (
   // The trench: across the currents (as they drop), the edge of the deep (深), the whale, the light (光)
   goTo('reef', 24, 7, 'right');
   await through(25, 7, 'trench', 'east to the trench');
-  goTo('trench', 4, 8, 'down');   // (across the currents while they're calm)
+  goTo('trench', 3, 4, 'down');   // across the currents on the giant clams, a row at a time (the practice plan)
+  for (const y of [4, 5, 6]){ await pressAt(get('pl.x'), y, 'down', `hopping onto a giant clam in row ${y + 1}`); assert.equal(get('pl.y'), y + 1, 'onto the clam'); }
+  goTo('trench', 4, 8, 'down');
   await stepOn(4, 9, 'at the edge of the deep');
   assert.ok(knows('深') && area().trench === 1);
   await meet('whale', 'the whale, from the edge');

@@ -45,14 +45,14 @@ test('the way east from the reef opens once you’ve beaten the dolphin, and the
 });
 
 test('currents: every row at once; you can’t step into one while it flows, and one that catches you pushes you back', () => {
-  const g = game({}, {pos: {place: 'trench', x: 4, y: 4, dir: 'down'}});
-  const v = get(g, 'tileAt(4, 5).vent');
+  const g = game({}, {pos: {place: 'trench', x: 8, y: 4, dir: 'down'}});
+  const v = get(g, 'tileAt(8, 5).vent');
   assert.equal(v.current, true);
-  const rows = get(g, '[5, 6, 7].map(y => puffing(4, y, 1000))');
+  const rows = get(g, '[5, 6, 7].map(y => puffing(8, y, 1000))');
   assert.deepEqual(rows, [true, true, true], 'flowing: every row at once (the test clock is at 1000 ms)');
   assert.deepEqual(get(g, '[5, 6, 7].map(y => puffing(12, y, 2500))'), [false, false, false], 'and calm a moment later, so you can cross');
-  g.run('S.pos = {place: PLACE, x: 4, y: 5, dir: "down"}; placePlayer(); pl.from = {x: 4, y: 4}; lastBump = -1e9; steamedOff(1000)');
-  assert.deepEqual(get(g, '[pl.mv.tx, pl.mv.ty]'), [4, 4], 'swept back the way you came');
+  g.run('S.pos = {place: PLACE, x: 8, y: 5, dir: "down"}; placePlayer(); pl.from = {x: 8, y: 4}; lastBump = -1e9; steamedOff(1000)');
+  assert.deepEqual(get(g, '[pl.mv.tx, pl.mv.ty]'), [8, 4], 'swept back the way you came');
   assert.ok(notes(g).some(n => /current sweeps you back/.test(n)));
   g.run('drawWorld(1000); drawWorld(2500)');   // (flowing, and calm)
 });

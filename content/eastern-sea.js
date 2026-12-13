@@ -81,6 +81,10 @@ const REEF_LEGEND = {
 const TRENCH_LEGEND = {
   '~': {look:'currentSand', walk:true, word:'沙子', vent:{current:true, every:3600, puff:1700, at:0,
     hot:'The current is too strong! Wait for it to drop, then cross quickly.', pushed:'Whoosh! The current sweeps you back.'}},
+  // (the practice plan, 12 December 2026) giant clams lying open across the currents just inside the trench, a way over
+  // them on clams instead: hop onto the one with the picture of the word you hear; a wrong one snaps shut
+  'Q': {look:'giantClam', word:'贝壳', hop:{label:'Giant clams', ask:'Listen. Which clam has its picture?', snap:true,
+    splash:'Snap! The clam shuts, and the current carries you back. Try again.'}},
   'v': {look:'trenchGlow', landmark:true},
   'V': {look:'trenchGlow', walk:true}   // (the way down into the light, to the palace)
 };
@@ -349,6 +353,7 @@ const EASTERN_SEA = {
     {id:'turtle3', main:true, if:{turtle:2, starFriends:5, calling:false}, text:'Tell the {海龟|sea turtle} you’ve found all five', arrow:'turtle'},
     {id:'starCall', main:true, if:{calling:'starCall'}, text:'Swim to the {海星|starfish} the {海龟|sea turtle} calls out, and press A at it', where:'seabed'},
     {id:'toForest', main:true, if:{turtle:3, forest:0}, text:'Follow the {海龟|sea turtle} east, into the seaweed forest', arrow:{place:'forest'}},
+    {id:'hideSeek', if:{hiding:true}, text:'Find where the {章鱼|octopus} is hiding', clue:true, where:'forest'},   // (its clue under it, to hear again; no arrow: that's the game)
     {id:'octopus', main:true, if:{forest:1, friends:{octopus:false}}, text:'Something is hiding among the {石头|rocks} in the north of the seaweed forest: go and see', arrow:[13, 2, 'forest']},
     {id:'octopus2', main:true, if:{friends:{octopus:true}, octopus:0}, text:'The {章鱼|octopus} wants to show you something', arrow:'octopus'},
     {id:'toReef', main:true, if:{octopus:1, dolphin:0, away:'reef'}, text:'Follow the {海龟|sea turtle} east, to the coral reef', arrow:{place:'reef'}},
@@ -467,7 +472,7 @@ const EASTERN_SEA = {
   ],
   bubbles: {
     turtle: [{if:{landed:1, turtle:0}, show:'!'}, {if:{turtle:1, seabedWords:3}, show:'!'}, {if:{turtle:2, starFriends:5}, show:'!'}, {if:{dolphin:2, trench:0}, show:'!'}, {if:{gifts:4, home:{below:2}}, show:'!'}],
-    octopus: [{if:{friends:{octopus:true}, octopus:0}, show:'!'}],
+    octopus: [{if:{friends:{octopus:true}, octopus:0}, show:'!'}, {if:{octopus:{atLeast:1}, hidesFound:0, hiding:false}, show:'?'}],
     dolphin: [{if:{octopus:1, dolphin:0}, show:'!'}, {if:{dolphin:1}, show:'!'}],
     yaksha: [{if:{palace:0}, show:'!'}],
     crab: [{if:{palace:1}, show:'!'}],
@@ -482,6 +487,25 @@ const EASTERN_SEA = {
     official1: [{if:{dream:1}, show:'!'}], king1: [{if:{dream:3}, show:'!'}], planet: [{if:{invite:2}, show:'!'}]
   },
   requests: {},
+  // Hide and seek with the octopus in the seaweed forest (the hideSeek step, js/hide.js, as with the little monkey at home;
+  // decided 12 December 2026, the practice plan): it changes colour and hides behind the rocks, in the seaweed, under a big
+  // shell, or, once you know 珊瑚, behind the coral; after two wrong looks, an arm pokes out.
+  hideSeek: {
+    by:'octopus', place:'forest', shells:3, tailColours:['#6A2A4A', '#D2708E'],
+    ask:'Hide and seek! The octopus is the best hider in the sea: it can change its colour. Cover your eyes and count to ten, then find where it’s hiding. Listen to where it says it is.',
+    notYet:'The octopus wants to play hide and seek, but you don’t know the words for enough places yet.',
+    count:'hideCount', coming:'hideComing', found:'hideFound',
+    notHere:'🐾 Not here! Listen again: where did it say it is?',
+    tail:'🐾 Not here! Listen again, and look out for an arm…',
+    result:'You found the octopus! It was {where}.',
+    again:'Talk to it again to play another game: it hides somewhere new each time.',
+    spots: [
+      {id:'rocks', word:'石头', say:'hideRock', where:'behind the {石头|rocks}', at:[[10, 2], [11, 1], [11, 3], [14, 1], [15, 1], [15, 2], [15, 3]], out:[13, 2], tail:[11, 3, 'right']},
+      {id:'weed', word:'水草', say:'hideWeed', where:'in the {水草}', at:[[9, 5], [10, 5], [11, 5], [12, 5], [13, 5], [14, 5], [8, 6], [15, 6], [8, 7], [16, 7], [8, 8], [16, 8], [9, 9], [15, 9]], out:[12, 4], tail:[12, 5, 'left']},
+      {id:'shell', word:'贝壳', say:'hideShell', where:'under a big {贝壳|shell}', at:[[19, 5]], out:[18, 5], tail:[19, 5, 'left']},
+      {id:'coral', word:'珊瑚', say:'hideCoral', where:'behind the {珊瑚}', at:[[11, 11], [15, 12], [11, 13]], out:[13, 12], tail:[11, 11, 'right']}
+    ]
+  },
   events: [
     // into the seaweed forest: the sea turtle's warning (小心), and your first shark shoots out of the seaweed
     {if:{place:'forest', forest:0, around:[3, 7, 'forest', 1]}, do:[
@@ -664,9 +688,9 @@ const EASTERN_SEA = {
         "w..s......p.......n...dddw",
         "...............s.....ddddw",
         "wR....M..............ddddw",
-        "w~~~~~~~~~~~~~~~~~~~~ddddw",
-        "w~~~~~~~~~~~~~~~~~~~~ddddw",
-        "w~~~~~~~~~~~~~~~~~~~~ddddw",
+        "w~QQQ~~~~~~~~~~~~~~~~ddddw",
+        "w~QQQ~~~~~~~~~~~~~~~~ddddw",
+        "w~QQQ~~~~~~~~~~~~~~~~ddddw",
         "wR..p..........s.....ddddw",
         "wC.......n...........ddddw",
         "wwwddddddddddd.......ddddw",
@@ -1143,6 +1167,12 @@ const EASTERN_SEA = {
     staffHeavy: {zh:'金箍棒 很 重 ！', en:'The staff is so heavy!'},
     fallNorth: {zh:'看 北边 ！', en:'Eyes north!'}, fallSouth: {zh:'看 南边 ！', en:'Eyes south!'}, fallEast: {zh:'看 东边 ！', en:'Eyes east!'}, fallWest: {zh:'看 西边 ！', en:'Eyes west!'},   // (the crab general: FALL_IN)
     beatThree: {zh:'三 ！', en:'Three!'}, beatFour: {zh:'四 ！', en:'Four!'}, beatFive: {zh:'五 ！', en:'Five!'},   // (the Dragon King: BEAT_IT)
+    // hide and seek with the octopus (the area's hideSeek): its clues' English leaves the place's word in Chinese ({石头})
+    hideAsk: {zh:'我们 来 捉迷藏 吧 ！', en:'Let’s play hide and seek!'},
+    hideCount: {zh:'一 ， 二 ， 三 ， 四 ， 五 ， 六 ， 七 ， 八 ， 九 ， 十 ！', en:'One, two, three, four, five, six, seven, eight, nine, ten!'},
+    hideComing: {zh:'我 来 了 ！', en:'Here I come!'}, hideFound: {zh:'找到 你 了 ！', en:'Found you!'},
+    hideRock: {zh:'我 在 石头 后面 ！', en:'I’m behind the {石头|rocks}!'}, hideWeed: {zh:'我 在 水草 里 ！', en:'I’m in the {水草}!'},
+    hideShell: {zh:'我 在 贝壳 下面 ！', en:'I’m under the {贝壳|shell}!'}, hideCoral: {zh:'我 在 珊瑚 后面 ！', en:'I’m behind the {珊瑚}!'},
     takeHat: {zh:'帽子 ！', en:'The hat!'}, takeClothes: {zh:'衣服 ！', en:'The clothes!'}, takeShoes: {zh:'鞋 ！', en:'The shoes!'},   // (GIFT_CALL)
     iAmSouth: {zh:'我 是 南海龙王 。', en:'I’m the Dragon King of the South Sea.'}, iAmWest: {zh:'我 是 西海龙王 。', en:'I’m the Dragon King of the West Sea.'},
     iAmNorth: {zh:'我 是 北海龙王 。', en:'I’m the Dragon King of the North Sea.'},
@@ -1247,8 +1277,9 @@ const EASTERN_SEA = {
         {say:'eightFeet', teach:'脚'}, {newWord:'脚', note:'脚 means foot. The octopus calls its eight arms its feet!'},
         {say:'howManyFeet', teach:'几'}, {newWord:'几', note:'几 means how many, when it’s a few: 几只脚？ How many feet? You answer with a number: 八只脚, eight feet.'},
         {countGame:'feet'}, {set:{octopus:1}},
-        {message:'The sea turtle swims on east, to the coral reef. Follow it!'}]},
-      {do:[{chat:['eightFeet', 'howManyFeet', 'iAmOctopus']}, {countGame:'feet'}]}
+        {message:'The sea turtle swims on east, to the coral reef. Follow it! (And the octopus would love a game of hide and seek, any time.)'}]},
+      {if:{hidesFound:0}, do:[{say:'hideAsk'}, {hideSeek:true}]},   // (the practice plan, 12 December 2026: the sea's best hider)
+      {do:[{chat:['eightFeet', 'howManyFeet', 'iAmOctopus', 'hideAsk']}, {hideSeek:true}]}
     ],
     // the dolphin: its name as you meet it (海豚), then a race, as PE's, which it wins by miles the first time; the turtle,
     // puffing along last, says why (快, 慢); then race it again, and win (the first win: shells)
