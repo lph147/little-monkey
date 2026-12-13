@@ -24,6 +24,8 @@ function game(pos, area = {}){
   g.run("globalThis.__said = []; showDialog = async (who, line, o = {}) => { __said.push((who.match(/data-id=\"([^\"]*)\"/) || [])[1] + ': ' + line.t.join('') + (o.noEn ? ' (no English)' : ''));"
     + " if (o.turn){ const d = {'看北边！': 'up', '看南边！': 'down', '看东边！': 'right', '看西边！': 'left'}[line.t.join('')]; if (d) pl.dir = d; } }");   // (asked to face a way, you turn to it: js/year.js)
   g.run("replyWith = async best => { __said.push('player: ' + best); return true; }; storyScene = async id => { __scenes.push(id); }; practiseFirst = async () => true");
+  g.run("globalThis.__exams = 0; confirmBox = async () => true; matchWords = async () => { __exams++; return new Set(); }; openCard = (html => { const was = openCard; return h => { was(h); const ok = sheet.querySelector('[data-a=ok]'); if (ok && /examination/.test(h)) setTimeout(() => ok.click(), 0); }; })()");   // (the master's examination: passed, its card closed)
+  g.run("globalThis.__guessed = []; isItQ = async o => { __guessed.push(o.said); return true; }; takeCard = async words => words[0]");   // (guess what I am: tests/poles.test.js)
   g.run("STEPS.chapter = async s => { here().chapter = s.chapter; __notes.push('chapter: ' + s.chapter); }");   // (its card: tests/parts.test.js)
   g.run("countOn = async () => { __notes.push('counting on'); for (const w of TEENS) setSeen(w); }; classEnd = async s => { __notes.push('class over: ' + s.class); }");   // (the master's classes: tests/year.test.js)
   g.run('placePlayer()');
@@ -305,6 +307,7 @@ test('inside the cave, from the master to the end of the chapter', async () => {
   assert.equal(get(g, 'PLACES.cave.lanterns.filter(l => matches(l.if)).length'), 2, 'red lanterns on the hall');
   const c4 = get(g, 'S.coins');
   await press(g, 14, 6, 'up');
+  assert.equal(get(g, '__exams'), 1, 'first, the master’s examination (the practice plan)');
   assert.deepEqual(said(g), ['master: 新年快乐！', 'player: 新年快乐']);
   assert.ok(notes(g).includes('card: 新年快乐'));
   assert.deepEqual([p(g, 'newYear'), get(g, 'S.coins'), get(g, 'tileAt(16, 7).look')], [1, c4 + 5, 'nyTable']);
@@ -351,9 +354,15 @@ test('inside the cave, from the master to the end of the chapter', async () => {
   assert.ok(get(g, '__scenes').includes('somersault'));
   assert.equal(g.run('canFly()'), true, 'now you can fly by cloud');
   assert.deepEqual(get(g, 'landingIn("shore")'), [17, 1], 'landing where the way into it leaves you');
-  // showing off: a pine tree (松树); the master is angry, and sends you home (回家)
+  // guess what I am: you change into anything, and a pupil guesses, four times
+  await press(g, ...get(g, '(n => [n.x + 1, n.y, "left"])(NPCS.find(n => n.id === "spyPupil"))'));
+  assert.equal(get(g, '__guessed').length, 4, 'four guesses');
+  assert.equal(p(g, 'guessGame'), 1);
+  // showing off: three dares, then a pine tree (松树); the master is angry, and sends you home (回家)
   said(g);
+  const dares = get(g, '__asked');
   await press(g, 12, 12, 'down');
+  assert.equal(get(g, '__asked') - dares, 3, 'three dares first');
   assert.deepEqual(said(g), ['darePupil: 你变松树吧！', 'player: 变！', 'darePupil: 好！好！']);
   assert.ok(notes(g).includes('card: 松树'));
   said(g);

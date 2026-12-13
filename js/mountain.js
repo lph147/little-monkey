@@ -97,13 +97,21 @@ function loosePlank(g, X, Y, x, y){
   R(g, X + 2, Y + 1, 1, 3, '#555555'); R(g, X + 13, Y + 1, 1, 3, '#555555');
   R(g, X + 3, Y + 4, 10, 8, '#4E3420'); R(g, X + 4, Y + 5, 8, 6, '#B98A55'); R(g, X + 4, Y + 7, 8, 1, '#8A5E36'); R(g, X + 4, Y + 5, 8, 1, '#D2A46A');
 }
+// A plum-blossom pole (梅花桩, the pupils' kung fu poles in the cave's east yard, the practice plan, 12 December 2026): a
+// round wooden post standing up out of the mossy stone, its top worn pale where feet land, a hop to a square.
+function plumPole(g, X, Y, x, y){
+  mossStone(g, X, Y, x, y);
+  groundShadow(g, X + 10, Y + 14, 5, 2);
+  R(g, X + 5, Y + 6, 6, 9, '#4A2E1A'); R(g, X + 6, Y + 6, 4, 8, '#7A5030'); R(g, X + 6, Y + 6, 1, 8, '#9A6A40');   // (its trunk)
+  oval(g, X + 8, Y + 5, 4, 2, '#4A2E1A'); oval(g, X + 8, Y + 5, 3, 1, '#C79A62'); R(g, X + 7, Y + 4, 2, 1, '#E2BE88');   // (its top)
+}
 // The ground under a pine growing out of the rock: the rock's, if that's what's round it, or else the mossy stone.
 const pineGround = (g, X, Y, x, y) => ([[0, 1], [-1, 0], [1, 0], [0, -1]].filter(([dx, dy]) => tileAt(x + dx, y + dy).look === 'karstTop').length >= 2 ? karstTop : mossStone)(g, X, Y, x, y);
 Object.assign(LOOKS, {
   cloudSea, karstTop, karstFace, chainFace, mossStone,
   plankV: (g, X, Y, x, y) => planks(g, X, Y, x, y, true), plankH: (g, X, Y, x, y) => planks(g, X, Y, x, y, false),
   windPlank: (g, X, Y, x, y) => planks(g, X, Y, x, y, true),   // (its gusts are drawn as they blow: drawSteam, js/draw.js)
-  loosePlank, twistedPine: pineGround, stoneDoor: karstFace
+  loosePlank, plumPole, twistedPine: pineGround, stoneDoor: karstFace
 });
 Object.assign(GROUNDS, {mossStone, karstTop});   // (so a boulder or a chopping block here stands on the stone: onGround, js/art.js)
 

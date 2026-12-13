@@ -325,7 +325,7 @@ test('the child’s game: a picture and 这是…吗？, answered 是 or 不是,
   sheet.querySelector('[data-a=next]').click();
   for (let i = 0; i < 20 && !done; i++){ await tick(); g.flush(); }
   assert.equal(await p.then(() => g.run('rec("鸟").ok')), 1, 'it counts as practice of 鸟');
-  assert.equal(g.run('IS_IT_SENTENCES().length'), g.run('AREA.isIt.length'), 'every word it can ask about has its sentence, for the voices');
+  assert.equal(g.run('IS_IT_SENTENCES().length'), g.run('new Set([...AREA.isIt, ...AREA.changes]).size'), 'every word it can ask about has its sentence, for the voices');
 });
 
 test('the hat and a headband go on your head one at a time; the coat and shoes on your body and feet', () => {

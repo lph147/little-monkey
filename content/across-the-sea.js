@@ -67,9 +67,9 @@ const CAVE_MAP = [
   "RRkkkkk##############sssssskRR",
   "RRkQkkk#########E####ssmssskRR",
   "RRkkkkk##############kkkkkkkRR",
-  "RRkkkqk############l#kkkkkkkRR",
-  "RRkQkkk##############pkkkkTkRR",
-  "RRkkkUk#######B######kkkkkkkRR",
+  "RRkkkqk############l#kZZZkkkRR",
+  "RRkQkkk##############pZZZkTkRR",
+  "RRkkkUk#######B######kZZZkkkRR",
   "RRkkkkk##############kkLkLkkRR",
   "RRqkkqk##############kkkkkkoRR",
   "RRkkkkk###l######l###kNkkkkkRR",
@@ -105,6 +105,11 @@ const SWEEP_LEAVES = [{say:'sweepLeaves', teach:'扫'}, {newWord:'扫', note:'�
 // A bucket of water from the pool for your little tree (spring): one, filled and carried in your hands.
 const FILL_FOR_TREE = {if:{myTree:2, carrying:false}, label:'Fill', do:[{dip:'水'}, {carry:'水', inHand:true, took:'You fill the bucket with {水|water}. Now water your little tree: face it, and press A.'}]};
 const CAVE_LEGEND = {
+  // the pupils' kung fu poles, plum-blossom poles (梅花桩) in the east yard: hopped as stepping stones are, by their numbers,
+  // eleven to twenty, once you know three (the practice plan, 12 December 2026)
+  'Z': {look:'plumPole', hop:{label:'Plum-blossom poles', ask:'Listen to the number, and hop onto the pole with it.', words:['十一', '十二', '十三', '十四', '十五', '十六', '十七', '十八', '十九', '二十'],
+    wobble:true, splash:'The pole wobbles, and you hop back down. Listen again!', count:'poles', goal:5,
+    done:[{message:'Five hops on the poles! The pupils cheer.'}, {shells:2}]}},
   'R': {look:'karstTop', word:'山'},
   'K': {look:'karstFace', word:'山'},
   'k': {look:'mossStone', walk:true},
@@ -488,7 +493,7 @@ const ACROSS_THE_SEA = {
     {if:{chapter:1, grown:0, season:2}, say:'manyLeaves'},
     {if:{chapter:1, grown:0, season:3}, say:'coldToday'}
   ],
-  progress: {childMap:0, stall:0, tale:0, season:0, evening:0, askChild:0, askFisher:0, askVillager:0, askFarmer:0, askGranny:0, askTea:0, askTeller:0, askDocker:0, toldSea:0, home2:0, foundBig:0, foundHungry:0, news:0, d1:0, d2:0, d3:0, north:0, lairSeen:0, key:0, freed1:0, freed2:0, freed3:0, freed4:0, freed5:0, cartWon:0, loot:0, king:0, homeAgain:0, unload:0, party:0, stickGiven:0, ch2:0,
+  progress: {childMap:0, stall:0, tale:0, poles:0, guessGame:0, season:0, evening:0, askChild:0, askFisher:0, askVillager:0, askFarmer:0, askGranny:0, askTea:0, askTeller:0, askDocker:0, toldSea:0, home2:0, foundBig:0, foundHungry:0, news:0, d1:0, d2:0, d3:0, north:0, lairSeen:0, key:0, freed1:0, freed2:0, freed3:0, freed4:0, freed5:0, cartWon:0, loot:0, king:0, homeAgain:0, unload:0, party:0, stickGiven:0, ch2:0,
     chapter:0, woodFetch:0, sky:0, door:0, caveSeen:0, teacher:0, named:0, spyGame:0, class1:0, drill:0, myTree:0, trainGame:0, class2:0, spar1:0, herbs:0, wrote:0, class3:0, fire:0, wrapped:0, class4:0, snowman:0, nyTable:0, trip:0, bigMatch:0, snowCave:0, snowTown:0, snowFields:0, snowVillage:0, sweep:0, waterFetch:0, axeFetch:0, newYear:0, grown:0, lecture:0, riddle:0, tests:0, fly:0, pine:0, sentHome:0, landed:0, dressed:0, back:0, oldFisher:0, child:0, knock:0, farmer:0, dogStop:0, exchanged:0, years:0, boat:0, song:0, stepsTop:0, cargo:0, hen1:0, hen2:0, hen3:0, hen4:0, hensDone:0, planter:0},
 
   // Numbers that text can show as {name}, and that an if can check (as Flower Fruit Mountain's).
@@ -509,6 +514,7 @@ const ACROSS_THE_SEA = {
     askedTown: {count:'flags', keys:['askGranny', 'askTea', 'askTeller']},
     coins: {count:'coins'},
     leavesSwept: {count:'picked', request:'sweep'},
+    poleHops: {count:'progress', key:'poles', max:5},   // your hops on the plum-blossom poles (the practice plan)
     herbsFound: {count:'picked', request:'herbs'},   // the lingzhi you've picked among the stone pillars, for the master's medicine (three)   // the heaps of leaves you've swept up in the cave (five)
     demonsChased: {count:'flags', keys:['d1', 'd2', 'd3']},   // chapter 2: the little demons chased off the home ground
     freed: {count:'flags', keys:['freed1', 'freed2', 'freed3', 'freed4', 'freed5']}   // the little monkeys let out of their cages
@@ -546,6 +552,11 @@ const ACROSS_THE_SEA = {
       orders:[{say:'stallBuns1', word:'包子', n:1}, {say:'stallBuns2', word:'包子', n:2}, {say:'stallBuns3', word:'包子', n:3}, {say:'stallBuns4', word:'包子', n:4}, {say:'stallRice', word:'米饭', n:1}, {say:'stallRice2', word:'米饭', n:2}],
       ask:'What does the customer want?', howMany:'How many do they want?', thanks:'thanks', wrong:'notRight', pay:1}
   },
+  // The master's examination, on the last night of the year (the exam step; from:'area', only the human world's words; the
+  // practice plan, 12 December 2026): passing it lets the New Year's dinner begin.
+  exam: {words:30, pass:24, from:'area', title:'The master’s examination', start:'Begin', passed:'You passed the master’s examination!', notYet:'Not quite yet',
+    ask:'The master examines his pupils on the last night of the year: match 30 of the words you’ve learnt since you crossed the sea to their pictures, the ones you know least well first. Get 24 right first time.',
+    tryAgain:'Practise your words, then come back to the master. The New Year’s dinner waits till you pass!'},
   isIt: ['猴子', '鱼', '鸟', '树', '花', '山', '石头', '桃子', '苹果', '水', '河', '草', '人', '鹅', '鸡', '狗', '猫', '牛', '羊', '兔子',
     '房子', '井', '门', '船', '网', '衣服', '帽子', '书', '茶', '包子', '鞋', '海', '米饭'],
 
@@ -634,6 +645,8 @@ const ACROSS_THE_SEA = {
     {id:'c1class3', main:true, if:{season:2, wrote:1, class3:0}, text:'The {师父|master}’s autumn class is about to begin', arrow:'master'},
     {id:'c1snow', main:true, if:{season:2, evening:1, new:'雪'}, text:'The first {雪|snow} is settling by your room: face it, and press A', arrow:[5, 4, 'cave']},
     {id:'c1leaves', main:true, if:{season:2, sweep:0, evening:0}, text:'It’s {秋天|autumn}. The senior pupil has jobs for you', arrow:'senior'},
+    {id:'c1poles', if:{chapter:1, season:0, class1:1, poles:{below:5}, knows:'十三'}, text:'Train on the plum-blossom poles: hop by their numbers ({poleHops}/5)', arrow:[22, 12, 'cave']},
+    {id:'c1guess', if:{tests:1, guessGame:0, pine:0}, text:'A pupil wants to play a guessing game with you', arrow:'spyPupil'},
     {id:'c1sweepCall', main:true, if:{calling:'leafCall'}, text:'{扫|Sweep} up a heap of {叶子|leaves} on the side of the courtyard the senior pupil calls ({leavesSwept}/5)', where:'cave'},
     {id:'c1sweep', main:true, if:{sweep:1, leavesSwept:{below:5}, calling:false}, text:'{扫|Sweep} up the five heaps of fallen {叶子|leaves}: face one, and press A ({leavesSwept}/5)', arrow:{sparkle:true}},
     {id:'c1swept', main:true, if:{sweep:1, leavesSwept:5}, text:'Tell the senior pupil the {叶子|leaves} are swept up', arrow:'senior'},
@@ -654,7 +667,7 @@ const ACROSS_THE_SEA = {
     {id:'c1tripBasketHere', main:true, if:{trip:3, place:'mountainFoot'}, text:'Climb into the pupils’ {篮子|basket}: face it, and press A', arrow:[18, 2, 'mountainFoot']},
     {id:'c1tripBack', main:true, if:{trip:4}, text:'Take the rice and {鱼|fish} to the senior pupil', arrow:'senior'},
     {id:'c1bigMatch', main:true, if:{season:3, trip:5, bigMatch:0, grown:0}, text:'The senior pupil wants a match with you: the {年|year}’s big match', arrow:'senior'},
-    {id:'c1newYear', main:true, if:{season:3, bigMatch:1, newYear:0, grown:0}, text:'It’s the last night of the {年|year}: the {师父|master} is waiting for you', arrow:'master'},
+    {id:'c1newYear', main:true, if:{season:3, bigMatch:1, newYear:0, grown:0}, text:'It’s the last night of the {年|year}: the {师父|master} is waiting for you, for his examination', arrow:'master'},
     {id:'c1snowCave', if:{season:3, fire:2, snowCave:0, grown:0, place:'cave'}, text:'A pupil wants a snowball fight with you', arrow:'pupil4'},
     {id:'c1snowTown', if:{trip:{atLeast:1, below:3}, snowTown:0, place:'town'}, text:'A {孩子|child} in the town wants a snowball fight with you', arrow:'snowKid1'},
     {id:'c1snowFields', if:{trip:{atLeast:1, below:3}, snowFields:0, place:'fields'}, text:'A {孩子|child} in the fields wants a snowball fight with you', arrow:'snowKid2'},
@@ -798,7 +811,7 @@ const ACROSS_THE_SEA = {
     master: [{if:{door:2, teacher:0}, show:'!'}, {if:{teacher:1, named:0}, show:'!'}, {if:{named:1, class1:0}, show:'!'}, {if:{season:1, waterFetch:2, class2:0}, show:'!'},
       {if:{season:1, spar1:1, herbs:0}, show:'!'}, {if:{season:2, wrote:1, class3:0}, show:'!'}, {if:{herbs:1, herbsFound:{atLeast:3}}, show:'?'}, {if:{season:3, wrapped:1, class4:0, grown:0}, show:'!'}, {if:{season:3, bigMatch:1, newYear:0, grown:0}, show:'!'}, {if:{grown:1, lecture:0}, show:'!'}, {if:{lecture:1, riddle:0}, show:'!'},
       {if:{riddle:2}, show:'!'}, {if:{riddle:3, tests:0}, show:'!'}, {if:{tests:1, fly:0}, show:'!'}, {if:{pine:1, sentHome:0}, show:'!'}],
-    spyPupil: [{if:{named:1, spyGame:0}, show:'!'}, {if:{season:3, class4:1, snowman:0, grown:0}, show:'!'}],
+    spyPupil: [{if:{named:1, spyGame:0}, show:'!'}, {if:{tests:1, guessGame:0, pine:0}, show:'!'}, {if:{season:3, class4:1, snowman:0, grown:0}, show:'!'}],
     pupil4: [{if:{named:1, grown:0, trainGame:{below:2}, season:{below:3}}, show:'!'}, {if:{season:3, fire:2, snowCave:0, grown:0}, show:'!'}],
     snowKid1: [{if:{snowTown:0}, show:'!'}], snowKid2: [{if:{snowFields:0}, show:'!'}],
     granny: [{if:{child:3, new:'米饭'}, show:'!'}, {if:{lunch:'asked', holding:{lunch:false}}, show:'!'}, {if:{season:3, trip:1, holding:{tripRice:false}}, show:'!'}],
@@ -2650,7 +2663,9 @@ const ACROSS_THE_SEA = {
           {recap:2, from:['春天', '夏天', '秋天', '冬天'], label:'Listen. Which season is it?'}]},
         {set:{class4:1}}]},
       // the last night of the year: lanterns, the New Year's dinner, red envelopes
-      {if:{season:3, bigMatch:1, newYear:0, grown:0}, do:[{message:'It’s the last night of the year. Red lanterns glow along the hall, and the pupils set out the New Year’s dinner…'},
+      // (the practice plan, 12 December 2026) first, the year's examination: the pupils sit it together in front of the hall
+      {if:{season:3, bigMatch:1, newYear:0, grown:0}, do:[{message:'It’s the last night of the year. Before the New Year’s dinner, the master examines his pupils, all together in front of the hall.'}, {exam:true},
+        {message:'Red lanterns glow along the hall, and the pupils set out the New Year’s dinner…'},
         {setUp:{nyTable:1}}, {say:'happyNewYear', teach:'新年快乐'}, {newWord:'新年快乐', note:'新年快乐 means Happy New Year! 新 new + 年 year + 快乐 happy.'}, {reply:'新年快乐'},
         {coins:5, note:'The master gives each pupil a red envelope, with coins inside: 5 🪙 for you!'},
         {eat:'米饭', note:'You eat {米饭|rice} and fish with everyone, round the fire. Your health is full!'}, {set:{newYear:1}}]},
@@ -2678,6 +2693,9 @@ const ACROSS_THE_SEA = {
       {if:{season:3, class4:1, snowman:0, grown:0}, do:[{say:'makeSnowman', teach:'雪人'}, {setUp:{snowman:1}}, {newWord:'雪人', note:'雪人 means snowman: 雪 snow + 人 person.'},
         {message:'You roll the snow into balls, and the pupils help you stack them up. A snowman, in a red scarf!'}]},
       {if:{spyGame:0}, do:[{say:'play'}, PUPIL_SPY]},
+      // (the practice plan, 12 December 2026) once the master has tested your changing: guess what I am
+      {if:{tests:1, guessGame:0}, do:[{say:'play'}, {message:'The pupil covers their eyes. Change into something, and they’ll guess what you are!'}, {guessMe:4}, {set:{guessGame:1}}, {shells:2}]},
+      {if:{tests:1}, do:[{say:'play'}, {guessMe:4}]},
       {do:[{say:'play'}, {...PUPIL_SPY, ask:'Play I spy with the pupil?'}]}
     ],
     // the senior pupil's chores: the leaves (叶子), sweeping them (扫), the bucket (桶) and three buckets of water, the axe
@@ -2726,7 +2744,9 @@ const ACROSS_THE_SEA = {
     darePupil: [
       // summer: a friendly match, on the battle screen (your stick against his staff); lose, and you can try again at once
       {if:{season:1, class2:1, spar1:0}, do:[{say:'spar'}, {battle:'spar', retry:true, win:[{set:{spar1:1}}, {rest:true}, {coins:3, note:'The pupil bows, and gives you 3 🪙. You’re good at kung fu!'}]}]},
-      {if:{fly:1, pine:0}, do:[{say:'changePine', teach:'松树'}, {newWord:'松树', note:'松树 means pine tree: 松 pine + 树 tree.'},
+      {if:{fly:1, pine:0}, do:[{message:'The pupils crowd round, and dare you to show them how you change. They call out what to be, one at a time!'},
+        {turnInto:3, label:'变！ The pupils dare you: listen, what should you change into?'}, {message:'More and more pupils gather round. Then one shouts out one last dare…'},
+        {say:'changePine', teach:'松树'}, {newWord:'松树', note:'松树 means pine tree: 松 pine + 树 tree.'},
         {say:'change', by:'player'}, {turnInto:'松树', ms:2800}, {say:'cheer'}, {set:{pine:1}},
         {message:'The pupils clap and cheer. But the noise brings the master out of the hall, and he’s angry…'}]},
       {do:[{say:'hi'}, {reply:'你好'}]}

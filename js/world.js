@@ -363,7 +363,7 @@ const CALL_MS = 900;   // how long a character's ! shows before they talk to you
 const LEAP_MS = 450;   // how long a leap takes, when someone stops following you and goes to their place (the follow step)
 const FLY_MS = 1500;   // how long those flying off together take, one a little after another (the fly step)
 let flyers = null;     // those flying off now: {a, from: their squares, to, t0} (drawFlyers, js/draw.js)
-const STEP_OPTIONS = {quiz:['label'], tour:['ask','label'], carry:['howMany','inHand','each','ask','took'], hit:['with','times'], eat:['note'], sail:['ask','go'], practise:['label','pic'], climb:['pulls','label','pic'], fetch:['asks','right','wrong','wrongNote','listen','done'], spy:['things','rounds','listen','found','wrong','done','ask','going','stopped'], call:['by','things','listen','hop','right','done'], isItHere:['things'], stall:['customers'], turnInto:['label','ms','word','keep'], coins:['note'], pay:['note'], goTo:['at','facing'], say:['teach','hint','showTasks','ok','by'], newWord:['note','met'], leap:['from','to'], fly:['to'], card:['note'], give:['note'], battle:['win','out','meet','boss','back','lost','retry'], bag:['note'], shells:['note'], match:['stop','notYet','words'], reply:['about','pic'],
+const STEP_OPTIONS = {quiz:['label'], tour:['ask','label'], carry:['howMany','inHand','each','ask','took'], hit:['with','times'], eat:['note'], sail:['ask','go'], practise:['label','pic'], climb:['pulls','label','pic'], fetch:['asks','right','wrong','wrongNote','listen','done'], spy:['things','rounds','listen','found','wrong','done','ask','going','stopped'], call:['by','things','listen','hop','right','done'], isItHere:['things'], stall:['customers'], guessMe:['label'], turnInto:['label','ms','word','keep'], coins:['note'], pay:['note'], goTo:['at','facing'], say:['teach','hint','showTasks','ok','by'], newWord:['note','met'], leap:['from','to'], fly:['to'], card:['note'], give:['note'], battle:['win','out','meet','boss','back','lost','retry'], bag:['note'], shells:['note'], match:['stop','notYet','words'], reply:['about','pic'],
   change:['at'], collect:['for','count','note','each','full','quiet'], leadTo:['you'], hold:['for'], lesson:['by'], grab:['label','missed'], follow:['park'], walk:['from','to','ms','stomp'], sleep:['room'], sell:['first'], decorate:['by', 'line']};   // extra settings a step can have
 const COUNTING = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];   // counting aloud as you collect things (the collect step), and in number lessons
 const COUNT_GAME = 3;   // counting questions in a counting game (the countGame step)
@@ -1118,6 +1118,19 @@ const STEPS = {   // what each step in the content's do-lists does; who is the c
       if (s.keep && !ok){ await STEPS.form({form:null}); return STOP; }
     }
   },
+  // Guess what I am (guessMe: how many guesses; label): you change into anything you like that you know, a free choice on a
+  // card; then the one you're talking to opens their eyes and guesses, 这是石头吗？, and you answer 是 or 不是, the last
+  // guess always right; then you change back (decided 12 December 2026, the practice plan).
+  async guessMe(s, who){
+    const pool = (AREA.changes || []).filter(w => WORDS[w] && WORDS[w].pic && lvl(w) >= 1);
+    if (pool.length < 3) return;
+    const mine = await takeCard(shuffle(pool).slice(0, 6), s.label || 'What will you change into? Anything you like!');
+    if (!mine) return STOP;
+    puffAt = performance.now(); SFX.shimmer(); pl.form = mine; toast(`变！ You turned into ${wz(mine)}. Keep still!`); await sleep(TOLD_MS.right);
+    const guesses = shuffle(pool.filter(w => w !== mine && !alike(w, mine))).slice(0, s.guessMe - 1);
+    for (const g of [...guesses, mine]) await isItQ({who:speaker(who), pic:mine, said:g});
+    await STEPS.form({form:null});
+  },
   // Back to yourself (form: null), in a puff of smoke, after a turnInto that kept you changed; or into something (form: a
   // word) with no question.
   async form(s){ puffAt = performance.now(); SFX[s.form ? 'shimmer' : 'swish'](); pl.form = s.form || null; await sleep(350); },
@@ -1604,7 +1617,7 @@ function asSaid(i){
 const COLOUR_SENTENCES = () => [...SHOP_ITEMS(), ...(AREA.wardrobe || [])].filter(i => i.colours && i.colourSentence)
   .flatMap(i => i.colours.map(c => ({zh:i.colourSentence.replace('{colour}', c), en:i.colourSentenceEn.replace(/\{colour\}/g, WORDS[c].en)})));
 // Every sentence of the child's game, 是不是 (AREA.isIt: 这是…吗？ about each of its words), for the voices and CHINESE.md.
-const IS_IT_SENTENCES = () => (AREA.isIt || []).map(w => ({zh:`这 是 ${w} 吗 ？`, en:`Is this ${aWord(w)}?`}));
+const IS_IT_SENTENCES = () => [...new Set([...(AREA.isIt || []), ...(AREA.changes || []).filter(w => WORD_BANK[w] && WORD_BANK[w].pic)])].map(w => ({zh:`这 是 ${w} 吗 ？`, en:`Is this ${aWord(w)}?`}));   // (and guess what I am, about what you can change into: the guessMe step)
 // Is there something in the shop you could buy now, that you don't have (not food or for your bag)? (The 老板's ?.) In any shop,
 // or in one (the human world's 老板 at home asks only about his own, not the town's stalls).
 const canBuy = one => (one ? [one] : Object.values(SHOPS)).some(sh => forSale(sh).some(i => !toBag(i) && money() >= i.price));
@@ -2075,6 +2088,13 @@ function hopAhead(){   // the row of stones you're facing, up or down ([x, y] ea
 function hopQuestion(row){   // its question: a listening one with an answer for each stone (none if you don't know enough words)
   const key = PLACE + ',' + row[0][1];
   if (hopQs[key] !== undefined) return hopQs[key];
+  const hp = typeof tileAt(...row[0]).hop === 'object' ? tileAt(...row[0]).hop : {};
+  if (hp.words){   // (only these words, such as the poles' numbers, eleven to twenty, those you know)
+    const known = hp.words.filter(x => WORDS[x] && lvl(x) >= 1);
+    if (known.length < row.length) return hopQs[key] = null;
+    const w = nextWords(known, 1)[0], opts = shuffle([w, ...shuffle(known.filter(x => x !== w)).slice(0, row.length - 1)]);
+    return hopQs[key] = {w, opts, answerIdx:opts.indexOf(w), options:opts.map(o => `<span class="ico">${picHTML(o)}</span><span class="cap">${o}</span>${laterPy(o)}`)};
+  }
   const w = toAsk(null, 1)[0], q = w && wordQuestion(w, null, 'listen', row.length);
   return hopQs[key] = q && q.opts.length === row.length ? {...q, w} : null;
 }
@@ -2093,14 +2113,22 @@ async function hopAcross(row){
   if (ok) followersStep(performance.now(), true);   // (anyone following you hops too, onto where you were)
   await hop(tx * T, ty * T, HOP_MS);
   pl.px = tx * T; pl.py = ty * T;
-  if (ok){ pl.x = tx; pl.y = ty; S.pos = {...S.pos, x:tx, y:ty}; save(); SFX.clack(); return; }
-  if (hp.swing){ SFX.swish(); await hop(tx * T, ty * T - 4, 260); }   // a loose plank, hung by chains (swing): it swings away, and you grab the chain
+  if (ok){
+    pl.x = tx; pl.y = ty; S.pos = {...S.pos, x:tx, y:ty}; save(); SFX.clack();
+    if (q && hp.count){   // (counted, such as your hops on the poles: and its steps once there are enough, goal and done)
+      here()[hp.count] = (here()[hp.count] || 0) + 1; save();
+      if (here()[hp.count] === hp.goal && hp.done) await runSteps(hp.done);
+    }
+    return;
+  }
+  if (hp.wobble){ shakeT = performance.now(); SFX.bump(); await hop(tx * T, ty * T - 3, 300); }   // a pole that isn't the one (wobble): it wobbles, and you hop back down
+  else if (hp.swing){ SFX.swish(); await hop(tx * T, ty * T - 4, 260); }   // a loose plank, hung by chains (swing): it swings away, and you grab the chain
   else if (hp.snap){ clamSnaps.push({x:tx, y:ty, t0:performance.now()}); SFX.bump(); await sleep(600); }   // a giant clam (snap): it snaps shut, and the current carries you back (js/sea.js)
   else { splashes.push({x:tx * T + 8, y:ty * T + 10, t0:performance.now()}); SFX.splash(); dunkT = performance.now(); await sleep(DUNK_MS); }   // it tips: in you go
   const bank = hopBank && hopBank.place === PLACE ? hopBank : from;
   await hop(bank.x * T, bank.y * T, HOP_MS);   // and you climb out, back where you started
   pl.px = bank.x * T; pl.py = bank.y * T; pl.x = bank.x; pl.y = bank.y; S.pos = {...S.pos, x:bank.x, y:bank.y}; save();
-  if (!hp.swing && !hp.snap) dripUntil = performance.now() + 1500;
+  if (!hp.swing && !hp.snap && !hp.wobble) dripUntil = performance.now() + 1500;
   if (FOLLOWERS.some(n => tileAt(n.x, n.y).hop)) lineUp();   // (anyone following you, if on a stone, back with you)
   toast(fill(hp.splash || 'Splash! Try again.'));
 }

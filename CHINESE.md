@@ -1428,6 +1428,9 @@ Asked about a picture of something you know (the word asked about is one of thes
 | 这是鞋吗？ | zhè shì xié ma? | Is this shoes? |  |
 | 这是海吗？ | zhè shì hǎi ma? | Is this the sea? |  |
 | 这是米饭吗？ | zhè shì mǐfàn ma? | Is this rice (cooked)? |  |
+| 这是鹤吗？ | zhè shì hè ma? | Is this a crane? |  |
+| 这是松树吗？ | zhè shì sōngshù ma? | Is this a pine tree? |  |
+| 这是妖怪吗？ | zhè shì yāoguài ma? | Is this a demon? |  |
 
 ### Big and little wild creatures
 
@@ -1957,6 +1960,24 @@ Asked about a picture of something you know (the word asked about is one of thes
 | 这是沙子吗？ | zhè shì shāzi ma? | Is this a sand? |  |
 | 这是鱼吗？ | zhè shì yú ma? | Is this a fish? |  |
 | 这是虾吗？ | zhè shì xiā ma? | Is this a shrimp? |  |
+| 这是鸟吗？ | zhè shì niǎo ma? | Is this a bird? |  |
+| 这是树吗？ | zhè shì shù ma? | Is this a tree? |  |
+| 这是石头吗？ | zhè shì shítou ma? | Is this a stone? |  |
+| 这是猫吗？ | zhè shì māo ma? | Is this a cat? |  |
+| 这是狗吗？ | zhè shì gǒu ma? | Is this a dog? |  |
+| 这是鸡吗？ | zhè shì jī ma? | Is this a chicken? |  |
+| 这是鹅吗？ | zhè shì é ma? | Is this a goose? |  |
+| 这是鹤吗？ | zhè shì hè ma? | Is this a crane? |  |
+| 这是兔子吗？ | zhè shì tùzi ma? | Is this a rabbit? |  |
+| 这是羊吗？ | zhè shì yáng ma? | Is this a sheep? |  |
+| 这是牛吗？ | zhè shì niú ma? | Is this a cow? |  |
+| 这是花吗？ | zhè shì huā ma? | Is this a flower? |  |
+| 这是桃子吗？ | zhè shì táozi ma? | Is this a peach? |  |
+| 这是苹果吗？ | zhè shì píngguǒ ma? | Is this an apple? |  |
+| 这是船吗？ | zhè shì chuán ma? | Is this a boat? |  |
+| 这是房子吗？ | zhè shì fángzi ma? | Is this a house? |  |
+| 这是松树吗？ | zhè shì sōngshù ma? | Is this a pine tree? |  |
+| 这是妖怪吗？ | zhè shì yāoguài ma? | Is this a demon? |  |
 
 ### Two words side by side
 
@@ -2135,6 +2156,7 @@ Sentences that haven't been checked yet: new ones waiting to go into the game, a
 | 看北边！ | kàn běibian! | Eyes north! | New on 12 December 2026 (the practice plan: more practice that feels like play): the crab general, barking orders at his shrimp soldiers and you as you fall in at the end of the line (and 南边, 东边, 西边 the same way): the master’s line, as a drill order. Would a drill sergeant say something else, such as 向北看！. Is it natural? |  |
 | 三！ | sān! | Three! | New on 12 December 2026 (the practice plan: more practice that feels like play): the Dragon King, saying how many times to beat his drum (and 四！ and 五！). Is it natural? |  |
 | 我在石头后面！ | wǒ zài shítou hòumiàn! | I’m behind the rocks! | New on 12 December 2026 (the practice plan: more practice that feels like play): the octopus, playing hide and seek in the seaweed forest (and 我在水草里！, 我在贝壳下面！ under a big shell, and 我在珊瑚后面！). Is it natural? |  |
+| 这是鹤吗？ | zhè shì hè ma? | Is this a crane? | New on 12 December 2026 (the practice plan: more practice that feels like play): guess what I am: a pupil guessing what you’ve changed into (and the same for everything you can change into, in the child’s game’s table). Is it natural? |  |
 | 你来卖包子！ | nǐ lái mài bāozi! | You sell the steamed buns! | New on 12 December 2026 (the practice plan: more practice that feels like play): the bun seller, leaving you minding his stall. Is it natural? |  |
 | 我要两个包子。 | wǒ yào liǎng gè bāozi. | I want two steamed buns. | New on 12 December 2026 (the practice plan: more practice that feels like play): a customer at the bun stall (and 一个, 三个, 四个 the same). Is it natural? |  |
 | 我要一碗米饭。 | wǒ yào yī wǎn mǐfàn. | I want a bowl of rice. | New on 12 December 2026 (the practice plan: more practice that feels like play): a customer at the bun stall (and 两碗). Is it natural? |  |
