@@ -223,6 +223,19 @@ const HALL_SPY = {spy:'hallSpy', rounds:4, things:[{word:'灯', say:'spyLamp'}, 
 const TEN_KINGS = [7, 3, 4, 5, 6, 8, 9, 10, 11, 12].map((x, i) =>
   ({id:'king' + (i + 1), place:'underworld', look:'十王', x, y:2, facing:'down', name:{zh:'十王', py:'Shí Wáng', en:'The ten kings'}}));
 
+// Words in the air: the troop at home with the everyday lines of Flower Fruit Mountain and the human world too, so their
+// words come round again (content/chatter.js), with what they say about the sea.
+const ES_CHATTER = [
+  {who:['troopA'], say:[...AIR.food, ...AIR.nature, 'airSweepLeaves', 'airWindy']},
+  {who:['troopA'], if:{night:true}, say:['airMoths', 'airMothsNight']},
+  {who:['troopB'], say:[...AIR.play, ...AIR.water, 'airRaftBoat', 'airPeopleHouses', 'airPeoplePets']},
+  {who:['hungry'], say:[...AIR.food, 'airSummerFruit', 'airRice', 'airBuns', 'airNoMoney']},
+  {who:['mother'], say:[...AIR.sky, ...AIR.seasons, 'airSnowWinter', 'airMyChild', 'airWindy']},
+  {who:['big'], say:[...AIR.wild, ...AIR.night]},
+  {who:['elder'], say:[...AIR.cave, ...AIR.treasure, 'airManyYears', 'airOldSong', 'airMasterSays', 'airMasterMedicine', 'airPeopleHouses']},
+  {who:['baby1', 'baby2', 'baby3', 'baby4', 'baby5', 'traineeStick'], say:[...AIR.back.filter(k => !['airYourSword', 'airSwordToo'].includes(k)), 'airYourHat', 'airYourShoes', ...AIR.play, 'airKungFu', 'airWriteName', 'airCanWrite', 'airSong', 'airWhatSay', 'airFireCold', 'airLeafHead', 'airPeoplePets']},
+  {who:['traineeStick'], say:['airCount1', 'airCount2', 'airCount3', 'airCountDown1', 'airCountDown2', 'airCountDown3']}
+];
 const EASTERN_SEA = {
   number: 3,
   name: {zh:'东海', py:'Dōng Hǎi', en:'The Eastern Sea'},
@@ -346,6 +359,8 @@ const EASTERN_SEA = {
   running: {knows:'跑'},
   // While it rains at home, the troop talks about the rain (as on Flower Fruit Mountain), instead of what they usually say.
   smallTalk: [{if:{raining:'heavy'}, monkeys:true, say:'rainTooHeavy'}, {if:{raining:true}, monkeys:true, say:'raining'}],
+  // Words in the air: everyday lines, said in turn by someone with nothing new for you (js/world.js, content/chatter.js).
+  chatter: ES_CHATTER,
   areaMap: {has:{knows:'地图'}, notYet:'You don’t have a map yet.', word:'地图', note:'Every place you go is drawn on your map.'},
   practiseAt: [{text:'with quick practice (练习), in the menu'}],
   // No money of its own: under the sea, what you're given is shells (贝壳), as on Flower Fruit Mountain; your coins stay
@@ -1078,6 +1093,7 @@ const EASTERN_SEA = {
   // What's said here (drafts for the native speaker: CHINESE.md), and your monkey's line as you eat a durian you've
   // brought (its food, as in Area 2).
   lines: {
+    ...chatterLines(ES_CHATTER),   // (words in the air: content/chatter.js)
     jobBowls2: {zh:'我 要 两 个 碗 ！', en:'I want two bowls!'},
     jobBowls3: {zh:'我 要 三 个 碗 ！', en:'I want three bowls!'},
     jobBowls4: {zh:'我 要 四 个 碗 ！', en:'I want four bowls!'},

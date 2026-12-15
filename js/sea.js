@@ -927,7 +927,9 @@ STEPS.plank = async s => { for (const [x, y] of s.plank){ burst(x, y, 'wood'); S
 const chatTurn = {};
 STEPS.chat = async (s, who, last) => {
   const id = typeof who === 'string' ? who : who && who.id, i = chatTurn[id] = ((chatTurn[id] ?? (id ? id.length : 0) % s.chat.length - 1) + 1) % s.chat.length;
-  await STEPS.say({say:s.chat[i]}, who, last);
+  const one = s.chat[i];
+  if (Array.isArray(one)) await runSteps(one, who, last);   // (a list of steps: what they'd say anyway, with the area's chatter, js/world.js)
+  else await STEPS.say({say:one}, who, last);
 };
 CHAT_STEPS.push('chat');
 Object.assign(STEP_OPTIONS, {drop:['n'], lend:['ms'], strain:['ms']});

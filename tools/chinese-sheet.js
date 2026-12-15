@@ -51,9 +51,7 @@ const DRAFTS = [
     ['我 要 卖 松子', 'I want to sell some pine nuts.', 'what you say to sell a treasure, the treasure missing (and 我要卖羽毛, 珍珠, 玉, 人参, 金子)'],
     ['好看 ！', 'Lovely!', 'you, as something you bought for the Water Curtain Cave is set up there (a vase, a wind chime, a drum, a painting, a fish jar)'],
     ['红色 的 羽毛', 'a red feather', 'a feather you find on the grass, once you know its colour (and 黄色的羽毛, 蓝色的羽毛)'],
-    ['鸟 有 羽毛 。', 'Birds have feathers.', 'the example sentence for 羽毛 (feather)'], ['海 里 有 珍珠 。', 'There are pearls in the sea.', 'the example sentence for 珍珠 (pearl)'],
-    ['玉 是 绿色 的 。', 'Jade is green.', 'the example sentence for 玉 (jade)'], ['人参 在 松树 下面 。', 'The ginseng is under the pine trees.', 'the example sentence for 人参 (ginseng)'],
-    ['金子 是 黄色 的 。', 'Gold is yellow.', 'the example sentence for 金子 (gold)'],
+    
     ['两 文 钱 。', 'Two coins.', 'the town’s fruit seller, when you ask how much her apples are with 多少钱？ (How much?), which she teaches now (文 just for listening; 两, two of something, taught here to a game that doesn’t know it yet, as by the 老板 at home in chapter 2: his peaches are two coins too)'],
     ['宝贝 ！ 你 要 卖 吗 ？', 'A treasure! Do you want to sell it?', 'the money changer in the town, and the 老板 at home in the human world, seeing a treasure from the mountain, teaching 卖 to a game that doesn’t know it']]
     .map(([zh, en, where]) => ({zh, en, where:`New on 9 November 2026 (treasures and trading): ${where}. Is it natural?`})),
@@ -74,7 +72,7 @@ const DRAFTS = [
   ...[['这 是 我们 的 ！', 'This is ours!', 'the little demon guarding the cart of the troop’s things, as it stops you'],
     ['我 要 碗 。', 'I want the bowls.', 'the hungry monkey, wanting the troop’s bowls taken off the cart, to go back on the feast’s table (and 我要桃子。 我要苹果。, already in the game)'],
     ['我 要 蜂蜜 。', 'I want the honey.', 'the hungry monkey, the same, the honey'], ['我 要 牛奶 。', 'I want the milk.', 'the hungry monkey, the same, the jug of milk'],
-    ['车 上 有 桃子 。', 'There are peaches on the cart.', 'the example sentence for the new word 车 (cart)']]
+    ]
     .map(([zh, en, where]) => ({zh, en, where:`New on 7 November 2026: ${where}. Is it natural?`})),
   {zh:'我 没有 真正 的 名字 。 大家 都 叫 我 美猴王 。', en:'I don’t have a real name. Everyone calls me Handsome Monkey King.', where:'New on 6 November 2026: your answer when the master asks your name (你叫什么名字？), before he names you 孙悟空; it was 我没有名字。 (I don’t have a name.), which sounded wrong, as everyone calls you 美猴王. Is 真正的名字 natural here, or would 我没有名字，大家都叫我美猴王。 be better?'},
   ...[['我 饿 了 ！ 我 要 牛 ！', 'I’m hungry! I want the cow!'], ['我 不 怕 你 ！', 'I’m not scared of you!'], ['我 怕 你 ！', 'I’m scared of you!']]
@@ -124,7 +122,7 @@ const DRAFTS = [
     ['山 上 有 路 。', 'There is a path up the mountain.', 'The example on 路 (path)’s page in the Word Scroll'],
     ['这 是 棍子 。', 'This is a stick.', 'The big monkey, giving you a stick before you set off'],
     ['花 上 有 蜜蜂 。', 'There is a bee on the flower.', 'The example on 蜜蜂 (bee)’s page'],
-    ['山 上 有 野猪 。', 'There is a wild boar on the mountain.', 'The example on 野猪 (wild boar)’s page']]
+    ]
     .map(([zh, en, where]) => ({zh, en, where:'The prologue, up the stream, 18 October 2026 (in the game): ' + where})),
   ...[['水帘洞 是 我们 的 家 。', 'The Water Curtain Cave is our home.'], ['你 很 勇敢 ！', 'You are very brave! (很 hěn, very; 勇敢 yǒnggǎn, brave)'],
     ['美猴王 ！', 'Handsome Monkey King!'], ['从此 ， 花果山 的 猴子 很 快乐 。', 'From then on, the monkeys of Flower Fruit Mountain were very happy. (从此 cóngcǐ, from then on; 快乐 kuàilè, happy)']]
@@ -158,10 +156,9 @@ const DRAFTS = [
     .map(([zh, en, where]) => ({zh, en, where:'New on 21 October 2026 (in the game), the number lessons at school: ' + where})),
   ...[['这 是 黑色 。', 'This is black.', 'The teacher opening a pot of paint, teaching 黑色 hēisè, black (and the same for 蓝色 lánsè blue, 绿色 lǜsè green, 棕色 zōngsè brown, 橙色 chéngsè orange and 粉色 fěnsè pink)']]
     .map(([zh, en, where]) => ({zh, en, where:'New on 21 October 2026 (in the game), the colour lessons at school: ' + where})),
-  ...[['鹿 在 吃 草 。', 'The deer is eating grass.', 'The example on 鹿 (lù, deer)’s page: a deer you make friends with, in a sunny clearing in the pine wood'],
+  ...[
     ['草 里 有 狼 。', 'There is a wolf in the grass.', 'The example on 狼 (láng, wolf)’s page: wolves jump out of the long grass in the pine wood, to fight']]
     .map(([zh, en, where]) => ({zh, en, where:'New on 21 October 2026 (in the game), the bigger pine wood: ' + where})),
-  {zh:'树 上 有 蜘蛛 。', en:'There is a spider in the tree.', where:'New on 21 October 2026 (in the game): the example on 蜘蛛 (zhīzhū, spider)’s page; the spider takes the bee’s place in the long grass on the way up the mountain path'},
   {zh:'对不起 ！', en:'Sorry!', where:'New on 20 October 2026 (in the game): the hungry monkey, once he’s eaten, saying sorry for being so fussy; you reply 没关系 (méi guānxi, that’s OK)'},
   ...[['这 是 红色 。', 'This is red.', 'The teacher opening a pot of paint, teaching 红色 hóngsè, red (and the same for 黄色 huángsè, yellow, and 白色 báisè, white): the first three colours now, taught by the big monkey’s flowers in the prologue until now'],
     ['我们 去 刷 灯笼 吧 ！', 'Let’s go and paint the lanterns!', 'The class, going out to paint the school’s lanterns red (灯笼 dēnglong, lanterns, and 刷 shuā, to paint with a brush, just for listening): see the question below. (Since 24 October 2026 the other colours paint nothing: the sign, the step, the door, the roof, the windows, the walls and the pillars stay as they were built.)'],
@@ -177,7 +174,6 @@ const DRAFTS = [
   {zh:'南天门', py:'Nán Tiān Mén', en:'the Southern Gate of Heaven', where:'New on 23 October 2026 (in the game): written on the plaque of the gate of heaven in the opening, when the light from the little monkey’s eyes reaches heaven and two gods step out of it to look (in the book, 千里眼 Qiānlǐ Yǎn, Thousand-Mile Eye, and 顺风耳 Shùnfēng Ěr, Wind-Following Ear; the game doesn’t name them). Written left to right, in simplified characters (门): please check that reads naturally on a gate of heaven'},
   {zh:'这里 有 几 个 石头 ？', en:'How many stones are there?', where:'New on 23 October 2026 (in the game): two little monkeys on the hillside, building a tower of stones, as the troop does in the book (砌宝塔), ask you to count its stones with them. 块 (kuài) is the usual measure word for stones (几块石头): is 几个石头 natural for small stones, said by a child, or should it be 几块?'},
   {zh:'我们 在 玩 水 ！', en:'We’re playing in the water!', where:'New on 23 October 2026 (in the game): two little monkeys splashing each other in the hillside’s brook, as the troop washes by the stream in the book (绿水涧边随洗濯), when you say hello'},
-  {zh:'羊 吃 草 。', en:'Sheep eat grass.', where:'New on 23 October 2026 (in the game): the example on 羊 (yáng, sheep)’s page. A sheep you make friends with in the meadow takes the fox’s place in the prologue, so you meet 羊, then 山羊 (shānyáng, goat): a mountain sheep. The fox comes in chapter 1, on the hillside'},
   {zh:'来 看看 ！', en:'Come and take a look!', where:'New on 24 October 2026 (in the game): the goat on the hillside’s lookout, the first time you come up beside it, before it walks you to its railing to show you the view (it said 去看看！, go and take a look, and a player walked on without looking)'},
   ...[['我们 有 家 ， 也 有 学校 ！', 'We have a home, and a school too!', 'The old monkey at school, after your first two lessons, teaching 有 yǒu, to have (a word without a picture, as 要 is): then it’s time for a great feast, for the whole troop'],
     ['我 有 桃子 。', 'I have peaches.', 'A sentence you finish in a lesson, to practise 有 (filling in 有)'],
@@ -202,7 +198,6 @@ const DRAFTS = [
     ['找到 你 了 ！', 'Found you!', 'You, finding it (找到 zhǎodào, to find, just for listening)']]
     .map(([zh, en, where]) => ({zh, en, where:'New on 25 October 2026 (in the game), hide and seek: ' + where})),
   ...[['河边', 'The riverside', 'The name of the new path east from the home ground, along the stream, to the bees’ valley (shown and said as you arrive: is 河边 a good name for a place, or would 小河边 or another be better?)', 'hé biān'],
-    ['蝴蝶 在 花 上 。', 'The butterfly is on the flower.', 'The example on 蝴蝶 (húdié, butterfly)’s page in the Word Scroll: a butterfly flutters over the wildflowers on the riverside'],
     ['百花谷', 'Valley of a Hundred Flowers', 'The name of the bees’ valley, at the end of the riverside (in the game since v266: please check the name)', 'Bǎi huā gǔ'],
     ['去 找 蜂王 吧 ！', 'Go and find the queen bee!', 'The sixth bee you make friends with in their valley (蜂王 fēngwáng, the queen bee, just for listening till you meet her: is 蜂王 right for a queen bee?). As each bee becomes your friend, you count them aloud: 一！, 一，二！ … up to 一，二，三，四，五，六！ (the counting lines the old monkey and the teacher say too)']]
     .map(([zh, en, where, py]) => ({zh, en, py, where:'New on 25 October 2026 (in the game), the way to the bees: ' + where})),
@@ -229,8 +224,7 @@ const DRAFTS = [
     ['牛奶 ！ 太 好 了 ！', 'Milk! Wonderful!', 'The thirsty monkey, when you bring him the milk (as 水！太好了！ for water)'],
     ['我们 有 牛奶 了 ！', 'We have milk now!', 'The hungry monkey, as the troop sets up a second table for the feast, with the milk on it'],
     ['我们 有 牛奶 。', 'We have milk.', 'The feast’s list, at its tables'],
-    ['酸奶 是 白色 的 。', 'Yoghurt is white.', 'The example on 酸奶 (suānnǎi, yoghurt)’s page in the Word Scroll'],
-    ['奶酪 是 黄色 的 。', 'Cheese is yellow.', 'The example on 奶酪 (nǎilào, cheese)’s page']]
+    ]
     .map(([zh, en, where]) => ({zh, en, where:'New on 26 October 2026 (in the game), the cow’s new home: ' + where})),
   ...[['我 要 做 吃 的 ！', 'I’m going to make something to eat!', 'The thirsty monkey, taking some of the cow’s milk to his little dairy by its pen (做 zuò, to make, just for listening). Is it natural? Would 我要做好吃的！ (I’m going to make something tasty!) be better?'],
     ['好 了 ！', 'It’s ready!', 'The thirsty monkey, when what he’s made is ready: yoghurt (酸奶), then cheese (奶酪)'],
@@ -298,7 +292,6 @@ const DRAFTS = [
     ['美猴王 坐 木筏 走 了 。', 'The Monkey King sailed away on his raft.', 'The scene of you sailing away, the troop waving from the shore, after 再见！ and 我们等你！']]
     .map(([zh, en, where]) => ({zh, en, where:'New on 29 October 2026 (in the game), the end of chapter 1: ' + where})),
   {zh:'你好 ！ 我 是 大 猴子 。', en:'Hello! I’m the big monkey.', where:'New on 24 October 2026 (in the game): the big monkey in the meadow (大猴子 dà hóuzi, his name in the game), saying who he is, teaching 我 (wǒ, I). The hungry monkey now teaches 水果 (fruit) as he asks for some (我饿了。我要吃水果！), and 吃 (eat) when you give him the fruit, just before you finish 我要吃苹果。; each fruit tree teaches its own fruit, 桃子 or 苹果'},
-  {zh:'这 是 我 的 地图 。', en:'This is my map.', where:'New on 31 October 2026 (in the game): the example on 地图 (dìtú, map)’s page. The big monkey gives you a map in chapter 1, as he sends you up to the pine wood, and you catch 地图 the first time you open it. Its How it’s made card says 地 (dì, ground) + 图 (tú, picture) = 地图, a picture of the ground: is that a fair way to explain it?'},
   ...[["金箍棒 在 哪里 ？","Jīngūbàng zài nǎlǐ?","Where’s the staff?","a little monkey, once the staff has gone into your ear"],
     ["在 我 的 耳朵 里 ！","Zài wǒ de ěrduo li!","In my ear!","you, answering, teaching 在"],
     ["树 太 高 了 ！","Shù tài gāo le!","The tree’s too tall!","the troop, at the tallest peach tree, teaching 高"],
@@ -316,6 +309,15 @@ const DRAFTS = [
     ["十 个 王","shí ge wáng","ten kings","what to call the ten kings of the underworld on screen, gently (a name without 死 or 阎王, if that’s better for children)"]]
     .map(([zh, py, en, where]) => ({zh, py, en, planned:true, where:`Planned for Area 3, the Eastern Sea (15 November 2026), not in the game yet: ${where}. Is it natural?`}))
 ];
+// Words in the air (15 December 2026, in the game): every everyday line (content/chatter.js), with who says it.
+{
+  const game = loadGame(), get = expr => JSON.parse(game.run(`JSON.stringify(${expr})`));
+  const who = {};
+  for (const a of get('AREAS.map(A => (A.chatter || []).map(c => ({say: c.say, who: c.who.map(id => (ch => ch && ch.name ? ch.name.en : ch && WORD_BANK[ch.look] ? WORD_BANK[ch.look].en : id)(A.characters.find(ch => ch.id === id)))})))'))
+    for (const c of a) for (const k of c.say) for (const n of c.who) (who[k] = who[k] || new Set()).add(n);
+  for (const [k, l] of Object.entries(get('CHATTER')))
+    DRAFTS.push({zh: l.zh, en: l.en, where: `New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by ${[...who[k]].map(n => n.toLowerCase()).join(', ')}`});
+}
 
 // Chapter 1, written but not built yet (the script was agreed on 17 October 2026). Its words aren't in the
 // word bank yet, so each line gives its own pinyin. When it's built, these move into the area file.

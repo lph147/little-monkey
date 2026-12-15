@@ -51,6 +51,25 @@ const CRAB_TALK = [
 // honey; milk, yoghurt and cheese; the garden's watermelon, grapes and bananas; the big fish, the shrimp and the crab.
 const FEAST_READY = {bees:{atLeast:11}, milkTable:{atLeast:3}, melonPlanted:{atLeast:4}, grapePlanted:{atLeast:4}, bananaPlanted:{atLeast:4},
   fishTable:{atLeast:1}, shrimpTable:{atLeast:1}, crabTable:{atLeast:1}};
+// Words in the air: who says which everyday lines, in turn, once they've nothing new for you (content/chatter.js).
+const FFM_CHATTER = [
+  {who:['elder'], say:[...AIR.cave, 'airOwlNight']},
+  {who:['doorway'], say:['airOurCave', 'airCaveBeds', 'airBats', 'airBatsBlack', 'airDrum']},
+  {who:['big'], say:AIR.wild},
+  {who:['troop1', 'groomA'], say:AIR.food},
+  {who:['troop2', 'groomB', 'chaser'], say:AIR.play},
+  {who:['troop3'], say:[...AIR.nature, ...AIR.treasure]},
+  {who:['splash1', 'splash2'], say:AIR.water},
+  {who:['fisher'], say:['airRodBait', 'airBait', 'airFishJar', 'airDuck', 'airTortoise']},
+  {who:['bather1', 'bather2'], say:AIR.night},
+  {who:['pastureRabbit'], say:['airImRabbit', 'airOwlTree', 'airOwlNight', 'airWeasel', 'airWeaselNight']},
+  {who:['rabbit'], say:['airImRabbit', 'airGreenGrass']},
+  {who:['sheep'], say:['airImSheep', 'airGoatFriend', 'airDeerSheep']},
+  {who:['ledgeGoat', 'lookoutGoat', 'slopeGoat', 'cliffGoat'], say:['airImGoat', 'airManyGoats', 'airPath']},
+  {who:['woodSquirrel'], say:['airImSquirrel', 'airSquirrelTree']},
+  {who:['queen'], say:['airImQueen', 'airBeesQueen']},
+  {who:['guide'], say:['airBeesQueen', 'airPinkPretty', 'airPinkOrange', 'airButterflyPretty']}
+];
 const FLOWER_FRUIT_MOUNTAIN = {
   number: 1,
   name: {zh:'花果山', py:'Huāguǒ Shān', en:'Flower Fruit Mountain'},
@@ -307,6 +326,8 @@ const FLOWER_FRUIT_MOUNTAIN = {
       [1, 4, 'right'], [14, 4, 'left'], [2, 8, 'right'], [13, 8, 'left'], [1, 11, 'right'], [14, 11, 'left'], [3, 10, 'right'], [12, 10, 'left'], [10, 12, 'left'], [4, 12, 'right']]}]},
   // What a monkey with nothing new to say says instead, while it's raining (as people's small talk in the human world).
   smallTalk: [{if:{raining:'heavy'}, monkeys:true, say:'rainTooHeavy'}, {if:{raining:true}, monkeys:true, say:'raining'}],
+  // Words in the air: everyday lines, said in turn by someone with nothing new for you (js/world.js, content/chatter.js).
+  chatter: FFM_CHATTER,
   // The map (地图, js/map.js; decided 31 October 2026, from mockups): MAP opens it once you have it (has): in chapter 1, when
   // the big monkey sends you up to the pine wood for wood and stones, he gives it to you (moved out of the prologue, decided
   // 31 October 2026, so there's less to take in at the start; a save that has opened it already keeps it); till then it says notYet. It shows the places you've been, each
@@ -2837,40 +2858,11 @@ const FLOWER_FRUIT_MOUNTAIN = {
   // the Word Scroll. (A word that only appears in a sentence you complete, such as 头带, shows that.)
   // Checked by a native speaker on 16 October 2026.
   examples: {
-    '快乐': {zh:'小 猴子 很 快乐 。', en:'The little monkey is very happy.'},   // (a draft, not checked yet)
-    '狐狸': {zh:'狐狸 在 草 里 玩 。', en:'The fox is playing in the grass.'},
-    '黄鼠狼': {zh:'晚上 草 里 有 黄鼠狼 。', en:'At night there are weasels in the grass.'},   // (a draft, not checked yet)
-    '蝙蝠': {zh:'晚上 有 蝙蝠 。', en:'There are bats at night.'},   // (a draft, not checked yet)
-    '萤火虫': {zh:'草 里 有 萤火虫 。', en:'There are fireflies in the grass.'},   // (a draft, not checked yet)
-    '刺猬': {zh:'刺猬 在 草 里 。', en:'The hedgehog is in the grass.'},   // (a draft, not checked yet)
-    '蟋蟀': {zh:'蟋蟀 在 草 里 。', en:'The cricket is in the grass.'},   // (a draft, not checked yet)
-    '羊': {zh:'羊 吃 草 。', en:'Sheep eat grass.'},   // (a draft, not checked yet)
-    '地图': {zh:'这 是 我 的 地图 。', en:'This is my map.'},   // (a draft, not checked yet)
-    '松鼠': {zh:'松鼠 在 树 上 。', en:'The squirrel is in the tree.'},
-    '山羊': {zh:'山羊 在 山 上 吃 草 。', en:'The goat is eating grass on the mountain.'},
-    '蜘蛛': {zh:'树 上 有 蜘蛛 。', en:'There is a spider in the tree.'},   // (a draft, not checked yet)
-    '酸奶': {zh:'酸奶 是 白色 的 。', en:'Yoghurt is white.'},   // (drafts, not checked yet)
-    '奶酪': {zh:'奶酪 是 黄色 的 。', en:'Cheese is yellow.'},
-    '野猪': {zh:'山 上 有 野猪 。', en:'There is a wild boar on the mountain.'},
     // Chapter 1 (drafts, not checked yet: see CHINESE.md)
-    '鹿': {zh:'鹿 在 吃 草 。', en:'The deer is eating grass.'},
-    '猫头鹰': {zh:'猫头鹰 在 树 上 。', en:'The owl is in the tree.'},
-    '鸭子': {zh:'鸭子 在 水 里 。', en:'The duck is in the water.'},
-    '马': {zh:'马 在 吃 草 。', en:'The horse is eating grass.'},
-    '青蛙': {zh:'青蛙 很 小 。', en:'The frog is very small.'},
-    '老鼠': {zh:'老鼠 在 草 里 。', en:'The mouse is in the grass.'},
-    '乌龟': {zh:'乌龟 在 石头 上 。', en:'The turtle is on the stone.'},
-    '海龟': {zh:'海龟 很 大 。', en:'The sea turtle is very big.'},
-    '蝴蝶': {zh:'蝴蝶 在 花 上 。', en:'The butterfly is on the flower.'},
-    '熊': {zh:'山 上 有 熊 。', en:'There are bears on the mountain.'},
-    '羽毛': {zh:'鸟 有 羽毛 。', en:'Birds have feathers.'},   // (the treasures: drafts, not checked yet)
-    '珍珠': {zh:'海 里 有 珍珠 。', en:'There are pearls in the sea.'},
-    '玉': {zh:'玉 是 绿色 的 。', en:'Jade is green.'},
-    '人参': {zh:'人参 在 松树 下面 。', en:'The ginseng is under the pine trees.'},
-    '金子': {zh:'金子 是 黄色 的 。', en:'Gold is yellow.'}
     // (兔子, 碗, 桌子 and 二 had examples until 21 October 2026: the number lessons' lines use them now; 蜜蜂, 花上有蜜蜂。,
     // until 25 October 2026: the hungry monkey's 我们有蜜蜂了！ uses it now; 黄蜂, 花里有黄蜂！, until 26 October 2026: the
-    // butterfly's 花里有蜜蜂，也有黄蜂！ uses it now; and 狼, 草里有狼。, until 26 October 2026: the cow's 我怕狼！ uses it now)
+    // butterfly's 花里有蜜蜂，也有黄蜂！ uses it now; and 狼, 草里有狼。, until 26 October 2026: the cow's 我怕狼！ uses it now;
+    // and the rest, from 快乐 to 金子, until 15 December 2026: words in the air's everyday lines use them now, content/chatter.js)
   },
 
   // Wild creatures you can fight, in battles (js/battle.js). Each: its word (taught on a card the first time you
@@ -3102,6 +3094,7 @@ const FLOWER_FRUIT_MOUNTAIN = {
 
   // What the characters say. The English shows under a sentence the first time you see it.
   lines: {
+    ...chatterLines(FFM_CHATTER),   // (words in the air: content/chatter.js)
     jobBowls2: {zh:'我 要 两 个 碗 ！', en:'I want two bowls!'},
     jobBowls3: {zh:'我 要 三 个 碗 ！', en:'I want three bowls!'},
     jobBowls4: {zh:'我 要 四 个 碗 ！', en:'I want four bowls!'},

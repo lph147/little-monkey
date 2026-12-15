@@ -67,8 +67,10 @@ function wantedIn(n){
     if (Array.isArray(o)) return o.forEach(steps);
     if (!o || typeof o !== 'object') return;
     if (typeof o.say === 'string') add(o.say, o.by || id);
+    if (Array.isArray(o.chat)) for (const k of o.chat) if (typeof k === 'string') add(k, o.by || id);   // (lines that come round in turn: the chat step)
     for (const k in o) steps(o[k]);
   })(parts);
+  for (const c of AREA.chatter || []) for (const id of c.who) for (const k of c.say) add(k, id);   // (words in the air: everyday lines, content/chatter.js)
   for (const r of Object.values(AREA.requests)) for (const k of [r.ask, r.offer, r.thanks, r.wrong, r.wrongAnswer]) if (k) add(k, r.from);
   for (const l of AREA.lessons || []) for (const k of [...Object.values(l.teach || {}), ...(l.things || []).map(t => t.ask), ...[l.race, l.jog].filter(Boolean).flatMap(x => [x.start, x.end])]) add(k, l.by);   // the teacher's, in a lesson
   const words = Object.keys(BANK);   // said on their own, in the words voice; everything else is a line

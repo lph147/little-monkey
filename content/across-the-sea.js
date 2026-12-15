@@ -324,6 +324,32 @@ const VILLAGE_NEXT = [
   {if:{askedVillage:{below:3}}, message:'They don’t know, but they’re your friend now. Help the others in the village, and ask them too.'},
   {if:{askedVillage:3}, message:'Nobody in the village knows where the immortals are. Maybe someone further east does: the road east is open now, through the fields.'}];
 const TOWN_NEXT = [{if:{askedTown:{below:3}}, message:'They don’t know, but they’re your friend now. Help the others in the town, and ask them too.'}];   // (the last: the years go by)
+// Words in the air: who says which everyday lines, in turn, once they've nothing new for you (content/chatter.js); the
+// troop at home once they've celebrated, with Flower Fruit Mountain's words too.
+const HOME_TROOP = {troopA:[...AIR.food, ...AIR.nature], troopB:[...AIR.play, ...AIR.water], hungry:AIR.food, mother:[...AIR.sky, 'airMyChild'], big:AIR.wild, elder:[...AIR.cave, ...AIR.treasure]};
+const ATS_CHATTER = [
+  {who:['fisher1', 'fisher2', 'oldFisher', 'fisherman'], say:['airBoatNet', 'airNetFish', 'airBoatBig', 'airCatFish']},
+  {who:['angler'], say:['airNetFish', 'airCatFish', 'airRodBait', 'airBait']},
+  {who:['villager', 'auntie'], say:['airWhereHen', 'airHenRice', 'airGoose']},
+  {who:['kid3'], say:['airWhereCat', 'airDogFriend', 'airHaveDog', 'airNoMoney']},
+  {who:['farmer', 'planter'], say:['airHatHot', 'airHotHead', 'airLeafHead', 'airGoose', 'airGooseWhite']},
+  {who:['granny2'], say:['airBuyRice', 'airDrinkTea', 'airTeaHot', 'airBuyShoes', 'airRice']},
+  {who:['walker1', 'walker2', 'porter', 'traveller1', 'traveller2', 'traveller3'], say:['airManyPeople', 'airPeopleHere', 'airYourShoes', 'airYourHat', 'airWhereHome', 'airDrinkTea', 'airBuns']},
+  {who:['walker1', 'walker2', 'porter'], if:{night:true}, say:['airStinkyTofu', 'airWantTofu', 'airMoths', 'airMothsNight']},
+  {who:['docker', 'boatman'], say:['airGooseWhite', 'airBoatBig', 'airSeeSea']},
+  {who:['pupil1', 'pupil2', 'newPupil1', 'newPupil2', 'teacher', 'teacherOld', 'grown1', 'grown2'], say:['airReadBook', 'airInBook', 'airCanWrite', 'airWriteName', 'airWhatSay', 'airSong']},
+  {who:['teller'], say:['airOldSong', 'airManyYears', 'airWhatSay']},
+  {who:['woodcutter'], say:['airOldAxe', 'airOldSong', 'airPines', 'airHaveAxe']},
+  {who:['senior', 'doorBoy'], say:['airHaveAxe', 'airMedicineWant', 'airMasterMedicine', 'airMasterSays', 'airManyYears']},
+  {who:['darePupil', 'pupil4'], say:['airCount1', 'airCount2', 'airCount3', 'airCountDown1', 'airCountDown2', 'airCountDown3', ...AIR.sky]},
+  {who:['little1', 'little2', 'bather1', 'bather2'], say:[...AIR.seasons, 'airSnowWinter', 'airSnowWhite', 'airFireHot', 'airWindy']},
+  {who:['little1', 'little2'], say:['airKungFu', 'airSweepLeaves']},
+  {who:['darePupil', 'pupil4', 'little1', 'little2'], if:{season:3}, say:['airSnowman', 'airSnowmanBig', 'airFireCold']},
+  {who:['guard'], say:['airHaveKey', 'airCageMonkeys']},
+  {who:['guard2', 'd1', 'd2', 'd3'], say:['airWhereKey', 'airCageMonkeys']},
+  ...Object.entries(HOME_TROOP).map(([id, say]) => ({who:[id], if:{party:1}, say:[...say, 'airYouBack', 'airDontGo']})),
+  {who:['baby1', 'baby2', 'baby3', 'baby4', 'baby5', 'trainee', 'traineeStick'], if:{party:1}, say:[...AIR.back, ...AIR.play, 'airKungFu']}
+];
 const ACROSS_THE_SEA = {
   number: 2,
   name: {zh:'海的那边', py:'hǎi de nàbiān', en:'Across the sea'},
@@ -491,6 +517,8 @@ const ACROSS_THE_SEA = {
     done:[{setUp:{party:1}}, {sound:'fanfare'}, {message:'Everything’s back on the feast’s tables! The troop brings out the rest, and everyone celebrates: your friends come too.'}, {scene:'party'}, {say:'veryHappy', by:'elder'}]},
   // What people with nothing much to say talk about (their last few words, js/world.js): the weather, as the seasons go
   // round in the master's year (decided 7 November 2026, the owner's idea).
+  // Words in the air: everyday lines, said in turn by someone with nothing new for you (js/world.js, content/chatter.js).
+  chatter: ATS_CHATTER,
   smallTalk: [
     {if:{raining:'heavy'}, monkeys:true, say:'rainTooHeavy'},   // (rain, now and then, light or heavy, and night, as the day goes round:
     {if:{raining:true}, monkeys:true, say:'raining'},           // js/daynight.js; the troop too, at home)
@@ -2089,33 +2117,7 @@ const ACROSS_THE_SEA = {
   ],
   // Example sentences for words, on their Word Scroll pages.
   examples: {
-    '鹅': {zh:'鹅 在 水 里 。', en:'The goose is in the water.'},
-    '飞蛾': {zh:'晚上 有 飞蛾 。', en:'There are moths at night.'},   // (a draft, not checked yet)
-    '鸡': {zh:'鸡 吃 草 。', en:'Chickens eat grass.'},
-    '狗': {zh:'狗 是 我 的 朋友 。', en:'The dog is my friend.'},
-    '猫': {zh:'猫 很 小 。', en:'The cat is very small.'},
-    '鹤': {zh:'鹤 在 水 里 。', en:'The crane is in the water.'},
-    '云': {zh:'山 上 有 云 。', en:'There are clouds on the mountain.'},
-    '天': {zh:'天 上 有 鸟 。', en:'There are birds in the sky.'},
-    '头': {zh:'这 是 猴子 的 头 。', en:'This is the monkey’s head.'},
-    '十一': {zh:'我 有 十一 块 石头 。', en:'I have eleven stones.'},
-    '十二': {zh:'树 上 有 十二 个 桃子 。', en:'There are twelve peaches on the tree.'},
-    '十三': {zh:'这里 有 十三 个 孩子 。', en:'There are thirteen children here.'},
-    '十四': {zh:'我 要 十四 块 木头 。', en:'I need fourteen pieces of wood.'},
-    '十五': {zh:'我们 有 十五 个 碗 。', en:'We have fifteen bowls.'},
-    '十六': {zh:'天 上 有 十六 只 鸟 。', en:'There are sixteen birds in the sky.'},
-    '十七': {zh:'山 上 有 十七 只 羊 。', en:'There are seventeen sheep on the mountain.'},
-    '十八': {zh:'我 要 十八 桶 水 。', en:'I need eighteen buckets of water.'},
-    '十九': {zh:'这里 有 十九 只 猴子 。', en:'There are nineteen monkeys here.'},
-    '二十': {zh:'我们 有 二十 个 桃子 。', en:'We have twenty peaches.'},
-    '月亮': {zh:'天 上 有 月亮 。', en:'There’s a moon in the sky.'},
-    '星星': {zh:'天 上 有 很多 星星 。', en:'There are lots of stars in the sky.'},
-    '妖怪': {zh:'妖怪 来 了 ！', en:'The demons are coming!'},
-    '火': {zh:'火 很 大 。', en:'The fire is very big.'},
-    '笼子': {zh:'小 猴子 在 笼子 里 。', en:'The little monkey is in the cage.'},
-    '毛': {zh:'猴子 有 很多 毛 。', en:'Monkeys have lots of fur.'},
-    '刀': {zh:'这 是 我 的 刀 。', en:'This is my broadsword.'},
-    '车': {zh:'车 上 有 桃子 。', en:'There are peaches on the cart.'}
+    // (鹅 to 车 had examples until 15 December 2026: words in the air's everyday lines use them now, content/chatter.js)
   },
   // Chapter 2's battles (as Flower Fruit Mountain's: js/battle.js): the Demon of Havoc's little demons, in home's long grass
   // and the demon's mountain's dry grass; and the Demon of Havoc himself, at his cave's door (a name, not a word to catch:
@@ -2223,6 +2225,7 @@ const ACROSS_THE_SEA = {
   ],
 
   lines: {
+    ...chatterLines(ATS_CHATTER),   // (words in the air: content/chatter.js)
     jobBowls2: {zh:'我 要 两 个 碗 ！', en:'I want two bowls!'},
     jobBowls3: {zh:'我 要 三 个 碗 ！', en:'I want three bowls!'},
     jobBowls4: {zh:'我 要 四 个 碗 ！', en:'I want four bowls!'},

@@ -1499,9 +1499,21 @@ const caughtCount = () => Object.keys(WORDS).filter(w => lvl(w) >= 1).length;
 // something for now, such as the cold in winter (decided 7 November 2026, the owner's idea: 今天很冷！).
 const CHAT_STEPS = ['say', 'reply', 'message'];
 const smallTalkFor = n => (AREA.smallTalk || []).find(t => (PEOPLE.has(n.id) || (t.monkeys && isMonkey(CHARACTER.get(n.id) || {}))) && matches(t.if) && (!t.who || t.who.includes(n.id)) && !(t.not || []).includes(n.id));   // (people's, or the troop's too: monkeys)
+// And words in the air (decided 15 December 2026, the practice plan's last step: words heard once were hardly ever heard
+// again): someone with nothing new for you (what they'd say now just lines, none teaching a word, and no ! or ? over
+// them) also has a few everyday lines, the area's chatter ({who, if, say}), said in turn after what they'd say anyway
+// (the chat step, js/sea.js; that first, whenever it changes, chatFrom), each only once you know every word in it that
+// you can catch here (chatOk), so a line never gives away a word to come.
+const chatOk = k => { const l = AREA.lines[k]; return !!l && l.zh.split(' ').every(w => !WORDS[w] || lvl(w) >= 1); };
+const chatterFor = n => [...new Set((AREA.chatter || []).filter(c => c.who.includes(n.id) && (!c.if || matches(c.if))).flatMap(c => c.say))].filter(chatOk);
+const chatFrom = {};   // character id → the part their chatter goes round after
 const talkPart = n => {
-  const p = (AREA.talk[n.id] || []).find(p => !p.if || matches(p.if)), st = p && !p.if && p.do.every(s => CHAT_STEPS.includes(stepKind(s))) && smallTalkFor(n);
-  return st ? {do:[{say:st.say}, ...(st.reply ? [{reply:st.reply}] : [])]} : p;
+  const p = (AREA.talk[n.id] || []).find(p => !p.if || matches(p.if)), quiet = p && p.do.every(s => CHAT_STEPS.includes(stepKind(s)) && !s.teach), st = quiet && !p.if && smallTalkFor(n);
+  if (st) return {do:[{say:st.say}, ...(st.reply ? [{reply:st.reply}] : [])]};
+  const more = quiet && !(AREA.bubbles[n.id] || []).find(b => matches(b.if)) ? chatterFor(n) : [];
+  if (!more.length) return p;
+  if (chatFrom[n.id] !== p){ chatFrom[n.id] = p; chatTurn[n.id] = -1; }   // (what they say anyway first, whenever it changes)
+  return {do:[{chat:[...(p.do.length === 1 && p.do[0].chat ? p.do[0].chat : [p.do]), ...more]}]};   // (what they'd say anyway, its steps, then the chatter)
 };
 // How many more questions you need to answer before a character gives you another new word (the area's wordGap: so many
 // after the last new word you caught, anywhere; here().wordTurn, when you caught it). A talk part that teaches one says

@@ -135,9 +135,12 @@ test('a word\'s example is the first line with it if you haven\'t seen one, or o
   assert.ok(game.el('#sheet').innerHTML.includes('I am a monkey. You are a monkey too!'));
   assert.ok(game.el('#sheet').innerHTML.includes('Caught'));
   game.run("wordPage('狐狸', () => {})");
+  assert.ok(game.el('#sheet').innerHTML.includes('I saw a fox!'), 'the first line with 狐狸 (an everyday line, words in the air)');
+  // with no line that has it (every word has one now, since words in the air: 15 December 2026), the example written for it
+  game.run("for (const k in L) if (L[k].t.includes('狐狸')) delete L[k]; AREA.examples['狐狸'] = {zh:'狐狸 在 草 里 玩 。', en:'The fox is playing in the grass.'}; wordPage('狐狸', () => {})");
   assert.ok(game.el('#sheet').innerHTML.includes('The fox is playing in the grass.'), 'no line has 狐狸, so its page shows the example written for it');
-  game.run("S.w['头带'] = {lv: 1, due: 0, ok: 0}; wordPage('头带', () => {})");
-  assert.ok(game.el('#sheet').innerHTML.includes('I want to buy the headband.'), '头带 is only in a sentence you complete, so that is its example');
+  game.run("for (const k in L) if (L[k].t.includes('头带')) delete L[k]; S.w['头带'] = {lv: 1, due: 0, ok: 0}; wordPage('头带', () => {})");
+  assert.ok(game.el('#sheet').innerHTML.includes('I want to buy the headband.'), 'with no line or example, a sentence you complete with it');
 });
 
 test('in the Word Scroll, up and down step through the words one by one, A opens the chosen one, and Back returns to it', () => {

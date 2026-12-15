@@ -14,6 +14,127 @@ shown where the word list has them.
 
 | Chinese | Pinyin | English | Said by | Notes |
 | --- | --- | --- | --- | --- |
+| 这是我们的洞。 | zhè shì wǒmen de dòng. | This is our cave. |  |  |
+| 洞里有床。 | dòng lǐ yǒu chuáng. | There are beds in the cave. |  |  |
+| 洞里有蝙蝠！ | dòng lǐ yǒu biānfú! | There are bats in the cave! |  |  |
+| 蝙蝠是黑色的。 | biānfú shì hēisè de. | Bats are black. |  |  |
+| 花瓶里有花。 | huāpíng lǐ yǒu huā. | There are flowers in the vase. |  |  |
+| 这个花瓶很好看！ | zhège huāpíng hěn hǎokàn! | This vase is lovely! |  |  |
+| 风铃很好看。 | fēnglíng hěn hǎokàn. | The wind chime is lovely. |  |  |
+| 洞里有风铃。 | dòng lǐ yǒu fēnglíng. | There’s a wind chime in the cave. |  |  |
+| 画很好看！ | huà hěn hǎokàn! | The painting is lovely! |  |  |
+| 我们看看画吧。 | wǒmen kànkan huà ba. | Let’s look at the painting. |  |  |
+| 鱼缸里有鱼。 | yúgāng lǐ yǒu yú. | There are fish in the fish jar. |  |  |
+| 我们有鱼缸了！ | wǒmen yǒu yúgāng le! | We’ve got a fish jar now! |  |  |
+| 我要打鼓！ | wǒ yào dǎ gǔ! | I want to play the drum! |  |  |
+| 鼓很大！ | gǔ hěn dà! | The drum is big! |  |  |
+| 灯笼晚上很好看。 | dēnglong wǎnshang hěn hǎokàn. | Lanterns look lovely at night. |  |  |
+| 灯笼是红色的。 | dēnglong shì hóngsè de. | The lantern is red. |  |  |
+| 猫头鹰晚上不睡觉。 | māotóuyīng wǎnshang bù shuìjiào. | Owls don’t sleep at night. |  |  |
+| 山里有熊，很大！ | shān lǐ yǒu xióng, hěn dà! | There’s a bear in the mountains, a big one! |  |  |
+| 熊是棕色的。 | xióng shì zōngsè de. | Bears are brown. |  |  |
+| 晚上有狼！ | wǎnshang yǒu láng! | There are wolves about at night! |  |  |
+| 野猪很大，也很臭！ | yězhū hěn dà, yě hěn chòu! | Wild boars are big, and smelly too! |  |  |
+| 我看见一只野猪！ | wǒ kànjiàn yì zhī yězhū! | I saw a wild boar! |  |  |
+| 树上有蜘蛛！ | shù shàng yǒu zhīzhū! | There’s a spider in the tree! |  |  |
+| 我看见一只蜘蛛，很大！ | wǒ kànjiàn yì zhī zhīzhū, hěn dà! | I saw a spider, a big one! |  |  |
+| 我看见黄蜂了！ | wǒ kànjiàn huángfēng le! | I saw a wasp! |  |  |
+| 黄蜂很大，蜜蜂很小。 | huángfēng hěn dà, mìfēng hěn xiǎo. | Wasps are big, and bees are small. |  |  |
+| 我看见一只狐狸！ | wǒ kànjiàn yì zhī húli! | I saw a fox! |  |  |
+| 狐狸是橙色的。 | húli shì chéngsè de. | Foxes are orange. |  |  |
+| 我有棍子！ | wǒ yǒu gùnzi! | I’ve got my stick! |  |  |
+| 你的棍子很好看！ | nǐ de gùnzi hěn hǎokàn! | Your stick looks great! |  |  |
+| 你有地图吗？ | nǐ yǒu dìtú ma? | Have you got a map? |  |  |
+| 看看你的地图！ | kànkan nǐ de dìtú! | Look at your map! |  |  |
+| 山上有路。 | shān shàng yǒu lù. | There’s a path up the mountain. |  |  |
+| 草里有蛇！ | cǎo lǐ yǒu shé! | There’s a snake in the grass! |  |  |
+| 山上有很多山羊。 | shān shàng yǒu hěn duō shānyáng. | There are lots of goats on the mountain. |  |  |
+| 我要吃香蕉！ | wǒ yào chī xiāngjiāo! | I want to eat a banana! |  |  |
+| 我们有葡萄，也有西瓜！ | wǒmen yǒu pútáo, yě yǒu xīguā! | We’ve got grapes, and watermelons too! |  |  |
+| 西瓜很大！ | xīguā hěn dà! | The watermelons are huge! |  |  |
+| 榴莲太臭了！ | liúlián tài chòu le! | Durian is far too smelly! |  |  |
+| 我有酸奶，你要吗？ | wǒ yǒu suānnǎi, nǐ yào ma? | I’ve got yoghurt. Do you want some? |  |  |
+| 酸奶和奶酪，我都要！ | suānnǎi hé nǎilào, wǒ dōu yào! | Yoghurt and cheese: I want both! |  |  |
+| 我有筷子，没有勺子。 | wǒ yǒu kuàizi, méiyǒu sháozi. | I’ve got chopsticks, but no spoon. |  |  |
+| 我的勺子很小。 | wǒ de sháozi hěn xiǎo. | My spoon is tiny. |  |  |
+| 我要吃蘑菇。 | wǒ yào chī mógu. | I want to eat mushrooms. |  |  |
+| 老鼠要吃西瓜！ | lǎoshǔ yào chī xīguā! | The mouse wants to eat the watermelon! |  |  |
+| 老鼠是棕色的，很小。 | lǎoshǔ shì zōngsè de, hěn xiǎo. | Mice are brown, and tiny. |  |  |
+| 篮子里有桃子。 | lánzi lǐ yǒu táozi. | There are peaches in the basket. |  |  |
+| 我有篮子！ | wǒ yǒu lánzi! | I’ve got a basket! |  |  |
+| 奶酪是黄色的。 | nǎilào shì huángsè de. | Cheese is yellow. |  |  |
+| 榴莲很大。 | liúlián hěn dà. | Durians are big. |  |  |
+| 桌子上有桃子。 | zhuōzi shàng yǒu táozi. | There are peaches on the table. |  |  |
+| 这是西瓜的种子。 | zhè shì xīguā de zhǒngzi. | These are watermelon seeds. |  |  |
+| 我们去跑步吧！ | wǒmen qù pǎobù ba! | Let’s go for a run! |  |  |
+| 来，我们跑吧！ | lái, wǒmen pǎo ba! | Come on, let’s run! |  |  |
+| 我会跳！ | wǒ huì tiào! | I can jump! |  |  |
+| 和朋友玩，很快乐！ | hé péngyou wán, hěn kuàilè! | Playing with friends is such fun! |  |  |
+| 你是我的朋友！ | nǐ shì wǒ de péngyou! | You’re my friend! |  |  |
+| 我很快乐！ | wǒ hěn kuàilè! | I’m so happy! |  |  |
+| 你的头带很好看！ | nǐ de tóudài hěn hǎokàn! | Your headband looks great! |  |  |
+| 我也要戴头带！ | wǒ yě yào dài tóudài! | I want to wear a headband too! |  |  |
+| 戴上头带，很好看！ | dài shàng tóudài, hěn hǎokàn! | Put on a headband: it looks great! |  |  |
+| 老师很好！ | lǎoshī hěn hǎo! | The teacher is so nice! |  |  |
+| 我们去学校看看老师吧。 | wǒmen qù xuéxiào kànkan lǎoshī ba. | Let’s go to school and see the teacher. |  |  |
+| 鸟有很多羽毛。 | niǎo yǒu hěn duō yǔmáo. | Birds have lots of feathers. |  |  |
+| 我有一根羽毛。 | wǒ yǒu yī gēn yǔmáo. | I’ve got a feather. |  |  |
+| 你是我们的王！ | nǐ shì wǒmen de wáng! | You’re our king! |  |  |
+| 我们是同学。 | wǒmen shì tóngxué. | We’re classmates. |  |  |
+| 草是绿色的。 | cǎo shì lǜsè de. | The grass is green. |  |  |
+| 这里有粉色的花，也有橙色的花。 | zhèlǐ yǒu fěnsè de huā, yě yǒu chéngsè de huā. | There are pink flowers here, and orange ones too. |  |  |
+| 粉色的花很好看。 | fěnsè de huā hěn hǎokàn. | The pink flowers are lovely. |  |  |
+| 花上有蝴蝶。 | huā shàng yǒu húdié. | There’s a butterfly on the flowers. |  |  |
+| 蝴蝶很好看！ | húdié hěn hǎokàn! | Butterflies are so pretty! |  |  |
+| 树上有松鼠！ | shù shàng yǒu sōngshǔ! | There’s a squirrel up the tree! |  |  |
+| 我看见一只鹿！ | wǒ kànjiàn yì zhī lù! | I saw a deer! |  |  |
+| 鹿吃草，羊也吃草。 | lù chī cǎo, yáng yě chī cǎo. | Deer eat grass, and so do sheep. |  |  |
+| 我们去看看马吧！ | wǒmen qù kànkan mǎ ba! | Let’s go and see the horse! |  |  |
+| 马吃草。 | mǎ chī cǎo. | Horses eat grass. |  |  |
+| 今天会下大雨吗？ | jīntiān huì xià dàyǔ ma? | Will it pour today? |  |  |
+| 我们有很多动物朋友。 | wǒmen yǒu hěn duō dòngwù péngyou. | We’ve got lots of animal friends. |  |  |
+| 松鼠吃松子。 | sōngshǔ chī sōngzǐ. | Squirrels eat pine nuts. |  |  |
+| 我看见一只兔子！ | wǒ kànjiàn yì zhī tùzi! | I saw a rabbit! |  |  |
+| 蜜蜂有蜂王。 | mìfēng yǒu fēngwáng. | The bees have a queen. |  |  |
+| 我找到金子了！ | wǒ zhǎodào jīnzi le! | I found gold! |  |  |
+| 金子是黄色的。 | jīnzi shì huángsè de. | Gold is yellow. |  |  |
+| 珍珠是白色的。 | zhēnzhū shì báisè de. | Pearls are white. |  |  |
+| 老板要买珍珠。 | lǎobǎn yào mǎi zhēnzhū. | The shopkeeper wants to buy pearls. |  |  |
+| 玉是绿色的。 | yù shì lǜsè de. | Jade is green. |  |  |
+| 我有玉！ | wǒ yǒu yù! | I’ve got jade! |  |  |
+| 我找到人参了！ | wǒ zhǎodào rénshēn le! | I found ginseng! |  |  |
+| 老板要买人参。 | lǎobǎn yào mǎi rénshēn. | The shopkeeper wants to buy ginseng. |  |  |
+| 我有铲子！ | wǒ yǒu chǎnzi! | I’ve got a spade! |  |  |
+| 我也要铲子。 | wǒ yě yào chǎnzi. | I want a spade too. |  |  |
+| 青蛙会跳！ | qīngwā huì tiào! | Frogs can jump! |  |  |
+| 青蛙是绿色的。 | qīngwā shì lǜsè de. | Frogs are green. |  |  |
+| 河里有鸭子！ | hé lǐ yǒu yāzi! | There are ducks on the river! |  |  |
+| 我看见一只鸭子。 | wǒ kànjiàn yì zhī yāzi. | I saw a duck. |  |  |
+| 河里有乌龟。 | hé lǐ yǒu wūguī. | There’s a tortoise in the river. |  |  |
+| 乌龟很小，海龟很大。 | wūguī hěn xiǎo, hǎiguī hěn dà. | Tortoises are small, and sea turtles are big. |  |  |
+| 海里有海龟。 | hǎi lǐ yǒu hǎiguī. | There are sea turtles in the sea. |  |  |
+| 我们去看看海吧！ | wǒmen qù kànkan hǎi ba! | Let’s go and look at the sea! |  |  |
+| 我们有木筏了！ | wǒmen yǒu mùfá le! | We’ve got a raft now! |  |  |
+| 河上有桥。 | hé shàng yǒu qiáo. | There’s a bridge over the river. |  |  |
+| 我看见一只螃蟹！ | wǒ kànjiàn yì zhī pángxiè! | I saw a crab! |  |  |
+| 河里有虾。 | hé lǐ yǒu xiā. | There are shrimps in the river. |  |  |
+| 我有鱼竿，也有鱼饵。 | wǒ yǒu yúgān, yě yǒu yú'ěr. | I’ve got a rod, and bait too. |  |  |
+| 鱼要吃鱼饵！ | yú yào chī yú'ěr! | The fish want the bait! |  |  |
+| 晚上有很多萤火虫。 | wǎnshang yǒu hěn duō yínghuǒchóng. | There are lots of fireflies at night. |  |  |
+| 萤火虫很好看！ | yínghuǒchóng hěn hǎokàn! | Fireflies are so pretty! |  |  |
+| 树上有猫头鹰！ | shù shàng yǒu māotóuyīng! | There’s an owl in the tree! |  |  |
+| 我看见一只刺猬！ | wǒ kànjiàn yì zhī cìwei! | I saw a hedgehog! |  |  |
+| 刺猬是棕色的。 | cìwei shì zōngsè de. | Hedgehogs are brown. |  |  |
+| 草里有蟋蟀。 | cǎo lǐ yǒu xīshuài. | There are crickets in the grass. |  |  |
+| 蟋蟀很小。 | xīshuài hěn xiǎo. | Crickets are tiny. |  |  |
+| 黄鼠狼很臭！ | huángshǔláng hěn chòu! | Weasels are smelly! |  |  |
+| 晚上有黄鼠狼！ | wǎnshang yǒu huángshǔláng! | There are weasels about at night! |  |  |
+| 我是兔子，我会跳！ | wǒ shì tùzi, wǒ huì tiào! | I’m a rabbit. I can jump! |  |  |
+| 我是羊，我吃草。 | wǒ shì yáng, wǒ chī cǎo. | I’m a sheep. I eat grass. |  |  |
+| 山羊是我的朋友。 | shānyáng shì wǒ de péngyou. | The goat is my friend. |  |  |
+| 我是山羊，我会跳！ | wǒ shì shānyáng, wǒ huì tiào! | I’m a goat. I can jump! |  |  |
+| 我是松鼠，我吃松子。 | wǒ shì sōngshǔ, wǒ chī sōngzǐ. | I’m a squirrel. I eat pine nuts. |  |  |
+| 我是蜂王。 | wǒ shì fēngwáng. | I’m the queen bee. |  |  |
 | 我要两个碗！ | wǒ yào liǎng gè wǎn! | I want two bowls! |  |  |
 | 我要三个碗！ | wǒ yào sān gè wǎn! | I want three bowls! |  |  |
 | 我要四个碗！ | wǒ yào sì gè wǎn! | I want four bowls! |  |  |
@@ -364,36 +485,6 @@ For words that no line or story sentence uses, shown on the word's page in the W
 
 | Chinese | Pinyin | English | For the word | Notes |
 | --- | --- | --- | --- | --- |
-| 小猴子很快乐。 | xiǎo hóuzi hěn kuàilè. | The little monkey is very happy. | 快乐 |  |
-| 狐狸在草里玩。 | húli zài cǎo lǐ wán. | The fox is playing in the grass. | 狐狸 |  |
-| 晚上草里有黄鼠狼。 | wǎnshang cǎo lǐ yǒu huángshǔláng. | At night there are weasels in the grass. | 黄鼠狼 |  |
-| 晚上有蝙蝠。 | wǎnshang yǒu biānfú. | There are bats at night. | 蝙蝠 |  |
-| 草里有萤火虫。 | cǎo lǐ yǒu yínghuǒchóng. | There are fireflies in the grass. | 萤火虫 |  |
-| 刺猬在草里。 | cìwei zài cǎo lǐ. | The hedgehog is in the grass. | 刺猬 |  |
-| 蟋蟀在草里。 | xīshuài zài cǎo lǐ. | The cricket is in the grass. | 蟋蟀 |  |
-| 羊吃草。 | yáng chī cǎo. | Sheep eat grass. | 羊 |  |
-| 这是我的地图。 | zhè shì wǒ de dìtú. | This is my map. | 地图 |  |
-| 松鼠在树上。 | sōngshǔ zài shù shàng. | The squirrel is in the tree. | 松鼠 |  |
-| 山羊在山上吃草。 | shānyáng zài shān shàng chī cǎo. | The goat is eating grass on the mountain. | 山羊 |  |
-| 树上有蜘蛛。 | shù shàng yǒu zhīzhū. | There is a spider in the tree. | 蜘蛛 |  |
-| 酸奶是白色的。 | suānnǎi shì báisè de. | Yoghurt is white. | 酸奶 |  |
-| 奶酪是黄色的。 | nǎilào shì huángsè de. | Cheese is yellow. | 奶酪 |  |
-| 山上有野猪。 | shān shàng yǒu yězhū. | There is a wild boar on the mountain. | 野猪 |  |
-| 鹿在吃草。 | lù zài chī cǎo. | The deer is eating grass. | 鹿 |  |
-| 猫头鹰在树上。 | māotóuyīng zài shù shàng. | The owl is in the tree. | 猫头鹰 |  |
-| 鸭子在水里。 | yāzi zài shuǐ lǐ. | The duck is in the water. | 鸭子 |  |
-| 马在吃草。 | mǎ zài chī cǎo. | The horse is eating grass. | 马 |  |
-| 青蛙很小。 | qīngwā hěn xiǎo. | The frog is very small. | 青蛙 |  |
-| 老鼠在草里。 | lǎoshǔ zài cǎo lǐ. | The mouse is in the grass. | 老鼠 |  |
-| 乌龟在石头上。 | wūguī zài shítou shàng. | The turtle is on the stone. | 乌龟 |  |
-| 海龟很大。 | hǎiguī hěn dà. | The sea turtle is very big. | 海龟 |  |
-| 蝴蝶在花上。 | húdié zài huā shàng. | The butterfly is on the flower. | 蝴蝶 |  |
-| 山上有熊。 | shān shàng yǒu xióng. | There are bears on the mountain. | 熊 |  |
-| 鸟有羽毛。 | niǎo yǒu yǔmáo. | Birds have feathers. | 羽毛 |  |
-| 海里有珍珠。 | hǎi lǐ yǒu zhēnzhū. | There are pearls in the sea. | 珍珠 |  |
-| 玉是绿色的。 | yù shì lǜsè de. | Jade is green. | 玉 |  |
-| 人参在松树下面。 | rénshēn zài sōngshù xiàmiàn. | The ginseng is under the pine trees. | 人参 |  |
-| 金子是黄色的。 | jīnzi shì huángsè de. | Gold is yellow. | 金子 |  |
 
 ### Questions after the story
 
@@ -765,6 +856,203 @@ Once you know 大 and 小, a wild creature can be a big one or a little one: its
 
 | Chinese | Pinyin | English | Said by | Notes |
 | --- | --- | --- | --- | --- |
+| 我有船，也有网。 | wǒ yǒu chuán, yě yǒu wǎng. | I’ve got a boat, and a net too. |  |  |
+| 网里有很多鱼！ | wǎng lǐ yǒu hěn duō yú! | There are lots of fish in the net! |  |  |
+| 我的船很大。 | wǒ de chuán hěn dà. | My boat is big. |  |  |
+| 猫要吃鱼！ | māo yào chī yú! | The cat wants to eat the fish! |  |  |
+| 我有鱼竿，也有鱼饵。 | wǒ yǒu yúgān, yě yǒu yú'ěr. | I’ve got a rod, and bait too. |  |  |
+| 鱼要吃鱼饵！ | yú yào chī yú'ěr! | The fish want the bait! |  |  |
+| 我的鸡在哪里？ | wǒ de jī zài nǎlǐ? | Where’s my chicken? |  |  |
+| 鸡吃米。 | jī chī mǐ. | Chickens eat rice. |  |  |
+| 我有一只鹅。 | wǒ yǒu yì zhī é. | I’ve got a goose. |  |  |
+| 我的猫在哪里？ | wǒ de māo zài nǎlǐ? | Where’s my cat? |  |  |
+| 狗是我的朋友。 | gǒu shì wǒ de péngyou. | The dog is my friend. |  |  |
+| 我有一只狗。 | wǒ yǒu yì zhī gǒu. | I’ve got a dog. |  |  |
+| 我没有钱！ | wǒ méiyǒu qián! | I haven’t got any money! |  |  |
+| 我戴帽子，不热。 | wǒ dài màozi, bù rè. | I wear a hat, so I’m not hot. |  |  |
+| 我的头很热。 | wǒ de tóu hěn rè. | My head is so hot. |  |  |
+| 你的头上有叶子！ | nǐ de tóu shàng yǒu yèzi! | There’s a leaf on your head! |  |  |
+| 鹅是白色的。 | é shì báisè de. | Geese are white. |  |  |
+| 我要买米。 | wǒ yào mǎi mǐ. | I want to buy rice. |  |  |
+| 我要喝茶。 | wǒ yào hē chá. | I want a cup of tea. |  |  |
+| 茶很热！ | chá hěn rè! | The tea is hot! |  |  |
+| 我要买鞋。 | wǒ yào mǎi xié. | I want to buy some shoes. |  |  |
+| 我要吃米饭！ | wǒ yào chī mǐfàn! | I want to eat rice! |  |  |
+| 今天人很多。 | jīntiān rén hěn duō. | There are lots of people about today. |  |  |
+| 这里有很多人。 | zhèlǐ yǒu hěn duō rén. | There are lots of people here. |  |  |
+| 你的鞋很好看！ | nǐ de xié hěn hǎokàn! | Your shoes look great! |  |  |
+| 你的帽子很好看！ | nǐ de màozi hěn hǎokàn! | Your hat looks great! |  |  |
+| 你的家在哪里？ | nǐ de jiā zài nǎlǐ? | Where’s your home? |  |  |
+| 我要吃包子！ | wǒ yào chī bāozi! | I want to eat a steamed bun! |  |  |
+| 臭豆腐太臭了！ | chòudòufu tài chòu le! | Stinky tofu is far too smelly! |  |  |
+| 我要吃臭豆腐！ | wǒ yào chī chòudòufu! | I want to eat stinky tofu! |  |  |
+| 灯笼上有飞蛾。 | dēnglong shàng yǒu fēi'é. | There are moths on the lantern. |  |  |
+| 晚上有很多飞蛾。 | wǎnshang yǒu hěn duō fēi'é. | There are lots of moths at night. |  |  |
+| 我们去看看海吧！ | wǒmen qù kànkan hǎi ba! | Let’s go and look at the sea! |  |  |
+| 我要看书。 | wǒ yào kàn shū. | I want to read a book. |  |  |
+| 书里有什么？ | shū lǐ yǒu shénme? | What’s in the book? |  |  |
+| 你会写吗？ | nǐ huì xiě ma? | Can you write? |  |  |
+| 我会写我的名字！ | wǒ huì xiě wǒ de míngzi! | I can write my name! |  |  |
+| 你说什么？ | nǐ shuō shénme? | What did you say? |  |  |
+| 我要听歌。 | wǒ yào tīng gē. | I want to hear a song. |  |  |
+| 这是很老的歌。 | zhè shì hěn lǎo de gē. | It’s a very old song. |  |  |
+| 我在这里很多年了。 | wǒ zài zhèlǐ hěn duō nián le. | I’ve been here for many years. |  |  |
+| 我的斧头很老了。 | wǒ de fǔtou hěn lǎo le. | My axe is very old. |  |  |
+| 山上有很多松树。 | shān shàng yǒu hěn duō sōngshù. | There are lots of pine trees on the mountain. |  |  |
+| 你有斧头吗？ | nǐ yǒu fǔtou ma? | Have you got an axe? |  |  |
+| 你要药吗？ | nǐ yào yào ma? | Do you want some medicine? |  |  |
+| 师父有很多药。 | shīfu yǒu hěn duō yào. | The master has lots of medicine. |  |  |
+| 师父说什么？ | shīfu shuō shénme? | What does the master say? |  |  |
+| 十一，十二，十三！ | shíyī, shí'èr, shísān! | Eleven, twelve, thirteen! |  |  |
+| 十四，十五，十六！ | shísì, shíwǔ, shíliù! | Fourteen, fifteen, sixteen! |  |  |
+| 十七，十八，十九，二十！ | shíqī, shíbā, shíjiǔ, èrshí! | Seventeen, eighteen, nineteen, twenty! |  |  |
+| 二十，十九，十八，十七！ | èrshí, shíjiǔ, shíbā, shíqī! | Twenty, nineteen, eighteen, seventeen! |  |  |
+| 十六，十五，十四，十三！ | shíliù, shíwǔ, shísì, shísān! | Sixteen, fifteen, fourteen, thirteen! |  |  |
+| 十二，十一，十！ | shí'èr, shíyī, shí! | Twelve, eleven, ten! |  |  |
+| 天上有很多星星。 | tiān shàng yǒu hěn duō xīngxing. | There are lots of stars in the sky. |  |  |
+| 今天的月亮很大。 | jīntiān de yuèliang hěn dà. | The moon is big tonight. |  |  |
+| 晚上有月亮，也有星星。 | wǎnshang yǒu yuèliang, yě yǒu xīngxing. | At night there’s the moon, and the stars too. |  |  |
+| 天上有云。 | tiān shàng yǒu yún. | There are clouds in the sky. |  |  |
+| 云是白色的。 | yún shì báisè de. | Clouds are white. |  |  |
+| 天上有鹤！ | tiān shàng yǒu hè! | There are cranes in the sky! |  |  |
+| 鹤会飞。 | hè huì fēi. | Cranes can fly. |  |  |
+| 鸟会飞。 | niǎo huì fēi. | Birds can fly. |  |  |
+| 我也要飞！ | wǒ yě yào fēi! | I want to fly too! |  |  |
+| 松树冬天也是绿色的。 | sōngshù dōngtiān yě shì lǜsè de. | Pine trees are green even in winter. |  |  |
+| 夏天很热。 | xiàtiān hěn rè. | Summer is hot. |  |  |
+| 夏天有很多水果。 | xiàtiān yǒu hěn duō shuǐguǒ. | There’s lots of fruit in summer. |  |  |
+| 秋天有很多叶子。 | qiūtiān yǒu hěn duō yèzi. | There are lots of leaves in autumn. |  |  |
+| 秋天的叶子很好看。 | qiūtiān de yèzi hěn hǎokàn. | The autumn leaves are lovely. |  |  |
+| 一年有春天、夏天、秋天和冬天。 | yī nián yǒu chūntiān, xiàtiān, qiūtiān hé dōngtiān. | A year has spring, summer, autumn and winter. |  |  |
+| 冬天有雪。 | dōngtiān yǒu xuě. | There’s snow in winter. |  |  |
+| 雪是白色的。 | xuě shì báisè de. | Snow is white. |  |  |
+| 火很热。 | huǒ hěn rè. | The fire is hot. |  |  |
+| 今天风很大。 | jīntiān fēng hěn dà. | It’s windy today. |  |  |
+| 我要学功夫！ | wǒ yào xué gōngfu! | I want to learn kung fu! |  |  |
+| 我要扫叶子。 | wǒ yào sǎo yèzi. | I’m going to sweep up the leaves. |  |  |
+| 我们去做雪人吧！ | wǒmen qù zuò xuěrén ba! | Let’s go and make a snowman! |  |  |
+| 雪人很大！ | xuěrén hěn dà! | The snowman is big! |  |  |
+| 很冷！我要火！ | hěn lěng! wǒ yào huǒ! | It’s so cold! I want a fire! |  |  |
+| 我有钥匙！ | wǒ yǒu yàoshi! | I’ve got the key! |  |  |
+| 笼子里有猴子。 | lóngzi lǐ yǒu hóuzi. | There are monkeys in the cages. |  |  |
+| 钥匙在哪里？ | yàoshi zài nǎlǐ? | Where’s the key? |  |  |
+| 我要吃香蕉！ | wǒ yào chī xiāngjiāo! | I want to eat a banana! |  |  |
+| 我们有葡萄，也有西瓜！ | wǒmen yǒu pútáo, yě yǒu xīguā! | We’ve got grapes, and watermelons too! |  |  |
+| 西瓜很大！ | xīguā hěn dà! | The watermelons are huge! |  |  |
+| 榴莲太臭了！ | liúlián tài chòu le! | Durian is far too smelly! |  |  |
+| 我有酸奶，你要吗？ | wǒ yǒu suānnǎi, nǐ yào ma? | I’ve got yoghurt. Do you want some? |  |  |
+| 酸奶和奶酪，我都要！ | suānnǎi hé nǎilào, wǒ dōu yào! | Yoghurt and cheese: I want both! |  |  |
+| 我有筷子，没有勺子。 | wǒ yǒu kuàizi, méiyǒu sháozi. | I’ve got chopsticks, but no spoon. |  |  |
+| 我的勺子很小。 | wǒ de sháozi hěn xiǎo. | My spoon is tiny. |  |  |
+| 我要吃蘑菇。 | wǒ yào chī mógu. | I want to eat mushrooms. |  |  |
+| 老鼠要吃西瓜！ | lǎoshǔ yào chī xīguā! | The mouse wants to eat the watermelon! |  |  |
+| 老鼠是棕色的，很小。 | lǎoshǔ shì zōngsè de, hěn xiǎo. | Mice are brown, and tiny. |  |  |
+| 篮子里有桃子。 | lánzi lǐ yǒu táozi. | There are peaches in the basket. |  |  |
+| 我有篮子！ | wǒ yǒu lánzi! | I’ve got a basket! |  |  |
+| 奶酪是黄色的。 | nǎilào shì huángsè de. | Cheese is yellow. |  |  |
+| 榴莲很大。 | liúlián hěn dà. | Durians are big. |  |  |
+| 桌子上有桃子。 | zhuōzi shàng yǒu táozi. | There are peaches on the table. |  |  |
+| 这是西瓜的种子。 | zhè shì xīguā de zhǒngzi. | These are watermelon seeds. |  |  |
+| 草是绿色的。 | cǎo shì lǜsè de. | The grass is green. |  |  |
+| 这里有粉色的花，也有橙色的花。 | zhèlǐ yǒu fěnsè de huā, yě yǒu chéngsè de huā. | There are pink flowers here, and orange ones too. |  |  |
+| 粉色的花很好看。 | fěnsè de huā hěn hǎokàn. | The pink flowers are lovely. |  |  |
+| 花上有蝴蝶。 | huā shàng yǒu húdié. | There’s a butterfly on the flowers. |  |  |
+| 蝴蝶很好看！ | húdié hěn hǎokàn! | Butterflies are so pretty! |  |  |
+| 树上有松鼠！ | shù shàng yǒu sōngshǔ! | There’s a squirrel up the tree! |  |  |
+| 我看见一只鹿！ | wǒ kànjiàn yì zhī lù! | I saw a deer! |  |  |
+| 鹿吃草，羊也吃草。 | lù chī cǎo, yáng yě chī cǎo. | Deer eat grass, and so do sheep. |  |  |
+| 我们去看看马吧！ | wǒmen qù kànkan mǎ ba! | Let’s go and see the horse! |  |  |
+| 马吃草。 | mǎ chī cǎo. | Horses eat grass. |  |  |
+| 今天会下大雨吗？ | jīntiān huì xià dàyǔ ma? | Will it pour today? |  |  |
+| 我们有很多动物朋友。 | wǒmen yǒu hěn duō dòngwù péngyou. | We’ve got lots of animal friends. |  |  |
+| 松鼠吃松子。 | sōngshǔ chī sōngzǐ. | Squirrels eat pine nuts. |  |  |
+| 我看见一只兔子！ | wǒ kànjiàn yì zhī tùzi! | I saw a rabbit! |  |  |
+| 蜜蜂有蜂王。 | mìfēng yǒu fēngwáng. | The bees have a queen. |  |  |
+| 你回来了！我们很快乐！ | nǐ huílai le! wǒmen hěn kuàilè! | You’re back! We’re so happy! |  |  |
+| 你回来了，不要走了！ | nǐ huílai le, bù yào zǒu le! | You’re back: don’t go away again! |  |  |
+| 我们去跑步吧！ | wǒmen qù pǎobù ba! | Let’s go for a run! |  |  |
+| 来，我们跑吧！ | lái, wǒmen pǎo ba! | Come on, let’s run! |  |  |
+| 我会跳！ | wǒ huì tiào! | I can jump! |  |  |
+| 和朋友玩，很快乐！ | hé péngyou wán, hěn kuàilè! | Playing with friends is such fun! |  |  |
+| 你是我的朋友！ | nǐ shì wǒ de péngyou! | You’re my friend! |  |  |
+| 我很快乐！ | wǒ hěn kuàilè! | I’m so happy! |  |  |
+| 你的头带很好看！ | nǐ de tóudài hěn hǎokàn! | Your headband looks great! |  |  |
+| 我也要戴头带！ | wǒ yě yào dài tóudài! | I want to wear a headband too! |  |  |
+| 戴上头带，很好看！ | dài shàng tóudài, hěn hǎokàn! | Put on a headband: it looks great! |  |  |
+| 老师很好！ | lǎoshī hěn hǎo! | The teacher is so nice! |  |  |
+| 我们去学校看看老师吧。 | wǒmen qù xuéxiào kànkan lǎoshī ba. | Let’s go to school and see the teacher. |  |  |
+| 鸟有很多羽毛。 | niǎo yǒu hěn duō yǔmáo. | Birds have lots of feathers. |  |  |
+| 我有一根羽毛。 | wǒ yǒu yī gēn yǔmáo. | I’ve got a feather. |  |  |
+| 你是我们的王！ | nǐ shì wǒmen de wáng! | You’re our king! |  |  |
+| 我们是同学。 | wǒmen shì tóngxué. | We’re classmates. |  |  |
+| 青蛙会跳！ | qīngwā huì tiào! | Frogs can jump! |  |  |
+| 青蛙是绿色的。 | qīngwā shì lǜsè de. | Frogs are green. |  |  |
+| 河里有鸭子！ | hé lǐ yǒu yāzi! | There are ducks on the river! |  |  |
+| 我看见一只鸭子。 | wǒ kànjiàn yì zhī yāzi. | I saw a duck. |  |  |
+| 河里有乌龟。 | hé lǐ yǒu wūguī. | There’s a tortoise in the river. |  |  |
+| 乌龟很小，海龟很大。 | wūguī hěn xiǎo, hǎiguī hěn dà. | Tortoises are small, and sea turtles are big. |  |  |
+| 海里有海龟。 | hǎi lǐ yǒu hǎiguī. | There are sea turtles in the sea. |  |  |
+| 我们有木筏了！ | wǒmen yǒu mùfá le! | We’ve got a raft now! |  |  |
+| 河上有桥。 | hé shàng yǒu qiáo. | There’s a bridge over the river. |  |  |
+| 我看见一只螃蟹！ | wǒ kànjiàn yì zhī pángxiè! | I saw a crab! |  |  |
+| 河里有虾。 | hé lǐ yǒu xiā. | There are shrimps in the river. |  |  |
+| 我的孩子回来了！ | wǒ de háizi huílai le! | My child is back! |  |  |
+| 山里有熊，很大！ | shān lǐ yǒu xióng, hěn dà! | There’s a bear in the mountains, a big one! |  |  |
+| 熊是棕色的。 | xióng shì zōngsè de. | Bears are brown. |  |  |
+| 晚上有狼！ | wǎnshang yǒu láng! | There are wolves about at night! |  |  |
+| 野猪很大，也很臭！ | yězhū hěn dà, yě hěn chòu! | Wild boars are big, and smelly too! |  |  |
+| 我看见一只野猪！ | wǒ kànjiàn yì zhī yězhū! | I saw a wild boar! |  |  |
+| 树上有蜘蛛！ | shù shàng yǒu zhīzhū! | There’s a spider in the tree! |  |  |
+| 我看见一只蜘蛛，很大！ | wǒ kànjiàn yì zhī zhīzhū, hěn dà! | I saw a spider, a big one! |  |  |
+| 我看见黄蜂了！ | wǒ kànjiàn huángfēng le! | I saw a wasp! |  |  |
+| 黄蜂很大，蜜蜂很小。 | huángfēng hěn dà, mìfēng hěn xiǎo. | Wasps are big, and bees are small. |  |  |
+| 我看见一只狐狸！ | wǒ kànjiàn yì zhī húli! | I saw a fox! |  |  |
+| 狐狸是橙色的。 | húli shì chéngsè de. | Foxes are orange. |  |  |
+| 我有棍子！ | wǒ yǒu gùnzi! | I’ve got my stick! |  |  |
+| 你的棍子很好看！ | nǐ de gùnzi hěn hǎokàn! | Your stick looks great! |  |  |
+| 你有地图吗？ | nǐ yǒu dìtú ma? | Have you got a map? |  |  |
+| 看看你的地图！ | kànkan nǐ de dìtú! | Look at your map! |  |  |
+| 山上有路。 | shān shàng yǒu lù. | There’s a path up the mountain. |  |  |
+| 草里有蛇！ | cǎo lǐ yǒu shé! | There’s a snake in the grass! |  |  |
+| 山上有很多山羊。 | shān shàng yǒu hěn duō shānyáng. | There are lots of goats on the mountain. |  |  |
+| 这是我们的洞。 | zhè shì wǒmen de dòng. | This is our cave. |  |  |
+| 洞里有床。 | dòng lǐ yǒu chuáng. | There are beds in the cave. |  |  |
+| 洞里有蝙蝠！ | dòng lǐ yǒu biānfú! | There are bats in the cave! |  |  |
+| 蝙蝠是黑色的。 | biānfú shì hēisè de. | Bats are black. |  |  |
+| 花瓶里有花。 | huāpíng lǐ yǒu huā. | There are flowers in the vase. |  |  |
+| 这个花瓶很好看！ | zhège huāpíng hěn hǎokàn! | This vase is lovely! |  |  |
+| 风铃很好看。 | fēnglíng hěn hǎokàn. | The wind chime is lovely. |  |  |
+| 洞里有风铃。 | dòng lǐ yǒu fēnglíng. | There’s a wind chime in the cave. |  |  |
+| 画很好看！ | huà hěn hǎokàn! | The painting is lovely! |  |  |
+| 我们看看画吧。 | wǒmen kànkan huà ba. | Let’s look at the painting. |  |  |
+| 鱼缸里有鱼。 | yúgāng lǐ yǒu yú. | There are fish in the fish jar. |  |  |
+| 我们有鱼缸了！ | wǒmen yǒu yúgāng le! | We’ve got a fish jar now! |  |  |
+| 我要打鼓！ | wǒ yào dǎ gǔ! | I want to play the drum! |  |  |
+| 鼓很大！ | gǔ hěn dà! | The drum is big! |  |  |
+| 灯笼晚上很好看。 | dēnglong wǎnshang hěn hǎokàn. | Lanterns look lovely at night. |  |  |
+| 灯笼是红色的。 | dēnglong shì hóngsè de. | The lantern is red. |  |  |
+| 我找到金子了！ | wǒ zhǎodào jīnzi le! | I found gold! |  |  |
+| 金子是黄色的。 | jīnzi shì huángsè de. | Gold is yellow. |  |  |
+| 珍珠是白色的。 | zhēnzhū shì báisè de. | Pearls are white. |  |  |
+| 老板要买珍珠。 | lǎobǎn yào mǎi zhēnzhū. | The shopkeeper wants to buy pearls. |  |  |
+| 玉是绿色的。 | yù shì lǜsè de. | Jade is green. |  |  |
+| 我有玉！ | wǒ yǒu yù! | I’ve got jade! |  |  |
+| 我找到人参了！ | wǒ zhǎodào rénshēn le! | I found ginseng! |  |  |
+| 老板要买人参。 | lǎobǎn yào mǎi rénshēn. | The shopkeeper wants to buy ginseng. |  |  |
+| 我有铲子！ | wǒ yǒu chǎnzi! | I’ve got a spade! |  |  |
+| 我也要铲子。 | wǒ yě yào chǎnzi. | I want a spade too. |  |  |
+| 我不哭了！ | wǒ bù kū le! | I’m not crying any more! |  |  |
+| 小猴子不哭。 | xiǎo hóuzi bù kū. | Little monkeys don’t cry. |  |  |
+| 妖怪走了！ | yāoguài zǒu le! | The demons have gone! |  |  |
+| 我不怕妖怪！ | wǒ bù pà yāoguài! | I’m not scared of demons! |  |  |
+| 我不要笼子！ | wǒ bù yào lóngzi! | I don’t want a cage! |  |  |
+| 笼子很小。 | lóngzi hěn xiǎo. | The cages were tiny. |  |  |
+| 猴子有很多毛。 | hóuzi yǒu hěn duō máo. | Monkeys have lots of fur. |  |  |
+| 你的毛很好看。 | nǐ de máo hěn hǎokàn. | Your fur looks lovely. |  |  |
+| 你的刀很大！ | nǐ de dāo hěn dà! | Your broadsword is huge! |  |  |
+| 我也要刀！ | wǒ yě yào dāo! | I want a broadsword too! |  |  |
+| 这是我们的车。 | zhè shì wǒmen de chē. | This is our cart. |  |  |
+| 车很大！ | chē hěn dà! | The cart is big! |  |  |
 | 我要两个碗！ | wǒ yào liǎng gè wǎn! | I want two bowls! |  |  |
 | 我要三个碗！ | wǒ yào sān gè wǎn! | I want three bowls! |  |  |
 | 我要四个碗！ | wǒ yào sì gè wǎn! | I want four bowls! |  |  |
@@ -1036,40 +1324,6 @@ What a card shows when you pick a flower for the big monkey (a red flower, and s
 | Chinese | Pinyin | English | Notes |
 | --- | --- | --- | --- |
 | 海 | hǎi | The sea |  |
-
-### Example sentences on word pages
-
-For words that no line or story sentence uses, shown on the word's page in the Word Scroll.
-
-| Chinese | Pinyin | English | For the word | Notes |
-| --- | --- | --- | --- | --- |
-| 鹅在水里。 | é zài shuǐ lǐ. | The goose is in the water. | 鹅 |  |
-| 晚上有飞蛾。 | wǎnshang yǒu fēi'é. | There are moths at night. | 飞蛾 |  |
-| 鸡吃草。 | jī chī cǎo. | Chickens eat grass. | 鸡 |  |
-| 狗是我的朋友。 | gǒu shì wǒ de péngyou. | The dog is my friend. | 狗 |  |
-| 猫很小。 | māo hěn xiǎo. | The cat is very small. | 猫 |  |
-| 鹤在水里。 | hè zài shuǐ lǐ. | The crane is in the water. | 鹤 |  |
-| 山上有云。 | shān shàng yǒu yún. | There are clouds on the mountain. | 云 |  |
-| 天上有鸟。 | tiān shàng yǒu niǎo. | There are birds in the sky. | 天 |  |
-| 这是猴子的头。 | zhè shì hóuzi de tóu. | This is the monkey’s head. | 头 |  |
-| 我有十一块石头。 | wǒ yǒu shíyī kuài shítou. | I have eleven stones. | 十一 |  |
-| 树上有十二个桃子。 | shù shàng yǒu shí'èr gè táozi. | There are twelve peaches on the tree. | 十二 |  |
-| 这里有十三个孩子。 | zhèlǐ yǒu shísān gè háizi. | There are thirteen children here. | 十三 |  |
-| 我要十四块木头。 | wǒ yào shísì kuài mùtou. | I need fourteen pieces of wood. | 十四 |  |
-| 我们有十五个碗。 | wǒmen yǒu shíwǔ gè wǎn. | We have fifteen bowls. | 十五 |  |
-| 天上有十六只鸟。 | tiān shàng yǒu shíliù zhī niǎo. | There are sixteen birds in the sky. | 十六 |  |
-| 山上有十七只羊。 | shān shàng yǒu shíqī zhī yáng. | There are seventeen sheep on the mountain. | 十七 |  |
-| 我要十八桶水。 | wǒ yào shíbā tǒng shuǐ. | I need eighteen buckets of water. | 十八 |  |
-| 这里有十九只猴子。 | zhèlǐ yǒu shíjiǔ zhī hóuzi. | There are nineteen monkeys here. | 十九 |  |
-| 我们有二十个桃子。 | wǒmen yǒu èrshí gè táozi. | We have twenty peaches. | 二十 |  |
-| 天上有月亮。 | tiān shàng yǒu yuèliang. | There’s a moon in the sky. | 月亮 |  |
-| 天上有很多星星。 | tiān shàng yǒu hěn duō xīngxing. | There are lots of stars in the sky. | 星星 |  |
-| 妖怪来了！ | yāoguài lái le! | The demons are coming! | 妖怪 |  |
-| 火很大。 | huǒ hěn dà. | The fire is very big. | 火 |  |
-| 小猴子在笼子里。 | xiǎo hóuzi zài lóngzi lǐ. | The little monkey is in the cage. | 笼子 |  |
-| 猴子有很多毛。 | hóuzi yǒu hěn duō máo. | Monkeys have lots of fur. | 毛 |  |
-| 这是我的刀。 | zhè shì wǒ de dāo. | This is my broadsword. | 刀 |  |
-| 车上有桃子。 | chē shàng yǒu táozi. | There are peaches on the cart. | 车 |  |
 
 ### Scene: the raft drifting
 
@@ -1463,6 +1717,178 @@ Once you know 大 and 小, a wild creature can be a big one or a little one: its
 
 | Chinese | Pinyin | English | Said by | Notes |
 | --- | --- | --- | --- | --- |
+| 我要吃香蕉！ | wǒ yào chī xiāngjiāo! | I want to eat a banana! |  |  |
+| 我们有葡萄，也有西瓜！ | wǒmen yǒu pútáo, yě yǒu xīguā! | We’ve got grapes, and watermelons too! |  |  |
+| 西瓜很大！ | xīguā hěn dà! | The watermelons are huge! |  |  |
+| 榴莲太臭了！ | liúlián tài chòu le! | Durian is far too smelly! |  |  |
+| 我有酸奶，你要吗？ | wǒ yǒu suānnǎi, nǐ yào ma? | I’ve got yoghurt. Do you want some? |  |  |
+| 酸奶和奶酪，我都要！ | suānnǎi hé nǎilào, wǒ dōu yào! | Yoghurt and cheese: I want both! |  |  |
+| 我有筷子，没有勺子。 | wǒ yǒu kuàizi, méiyǒu sháozi. | I’ve got chopsticks, but no spoon. |  |  |
+| 我的勺子很小。 | wǒ de sháozi hěn xiǎo. | My spoon is tiny. |  |  |
+| 我要吃蘑菇。 | wǒ yào chī mógu. | I want to eat mushrooms. |  |  |
+| 老鼠要吃西瓜！ | lǎoshǔ yào chī xīguā! | The mouse wants to eat the watermelon! |  |  |
+| 老鼠是棕色的，很小。 | lǎoshǔ shì zōngsè de, hěn xiǎo. | Mice are brown, and tiny. |  |  |
+| 篮子里有桃子。 | lánzi lǐ yǒu táozi. | There are peaches in the basket. |  |  |
+| 我有篮子！ | wǒ yǒu lánzi! | I’ve got a basket! |  |  |
+| 奶酪是黄色的。 | nǎilào shì huángsè de. | Cheese is yellow. |  |  |
+| 榴莲很大。 | liúlián hěn dà. | Durians are big. |  |  |
+| 桌子上有桃子。 | zhuōzi shàng yǒu táozi. | There are peaches on the table. |  |  |
+| 这是西瓜的种子。 | zhè shì xīguā de zhǒngzi. | These are watermelon seeds. |  |  |
+| 草是绿色的。 | cǎo shì lǜsè de. | The grass is green. |  |  |
+| 这里有粉色的花，也有橙色的花。 | zhèlǐ yǒu fěnsè de huā, yě yǒu chéngsè de huā. | There are pink flowers here, and orange ones too. |  |  |
+| 粉色的花很好看。 | fěnsè de huā hěn hǎokàn. | The pink flowers are lovely. |  |  |
+| 花上有蝴蝶。 | huā shàng yǒu húdié. | There’s a butterfly on the flowers. |  |  |
+| 蝴蝶很好看！ | húdié hěn hǎokàn! | Butterflies are so pretty! |  |  |
+| 树上有松鼠！ | shù shàng yǒu sōngshǔ! | There’s a squirrel up the tree! |  |  |
+| 我看见一只鹿！ | wǒ kànjiàn yì zhī lù! | I saw a deer! |  |  |
+| 鹿吃草，羊也吃草。 | lù chī cǎo, yáng yě chī cǎo. | Deer eat grass, and so do sheep. |  |  |
+| 我们去看看马吧！ | wǒmen qù kànkan mǎ ba! | Let’s go and see the horse! |  |  |
+| 马吃草。 | mǎ chī cǎo. | Horses eat grass. |  |  |
+| 今天会下大雨吗？ | jīntiān huì xià dàyǔ ma? | Will it pour today? |  |  |
+| 我们有很多动物朋友。 | wǒmen yǒu hěn duō dòngwù péngyou. | We’ve got lots of animal friends. |  |  |
+| 松鼠吃松子。 | sōngshǔ chī sōngzǐ. | Squirrels eat pine nuts. |  |  |
+| 我看见一只兔子！ | wǒ kànjiàn yì zhī tùzi! | I saw a rabbit! |  |  |
+| 蜜蜂有蜂王。 | mìfēng yǒu fēngwáng. | The bees have a queen. |  |  |
+| 我要扫叶子。 | wǒ yào sǎo yèzi. | I’m going to sweep up the leaves. |  |  |
+| 今天风很大。 | jīntiān fēng hěn dà. | It’s windy today. |  |  |
+| 灯笼上有飞蛾。 | dēnglong shàng yǒu fēi'é. | There are moths on the lantern. |  |  |
+| 晚上有很多飞蛾。 | wǎnshang yǒu hěn duō fēi'é. | There are lots of moths at night. |  |  |
+| 我们去跑步吧！ | wǒmen qù pǎobù ba! | Let’s go for a run! |  |  |
+| 来，我们跑吧！ | lái, wǒmen pǎo ba! | Come on, let’s run! |  |  |
+| 我会跳！ | wǒ huì tiào! | I can jump! |  |  |
+| 和朋友玩，很快乐！ | hé péngyou wán, hěn kuàilè! | Playing with friends is such fun! |  |  |
+| 你是我的朋友！ | nǐ shì wǒ de péngyou! | You’re my friend! |  |  |
+| 我很快乐！ | wǒ hěn kuàilè! | I’m so happy! |  |  |
+| 你的头带很好看！ | nǐ de tóudài hěn hǎokàn! | Your headband looks great! |  |  |
+| 我也要戴头带！ | wǒ yě yào dài tóudài! | I want to wear a headband too! |  |  |
+| 戴上头带，很好看！ | dài shàng tóudài, hěn hǎokàn! | Put on a headband: it looks great! |  |  |
+| 老师很好！ | lǎoshī hěn hǎo! | The teacher is so nice! |  |  |
+| 我们去学校看看老师吧。 | wǒmen qù xuéxiào kànkan lǎoshī ba. | Let’s go to school and see the teacher. |  |  |
+| 鸟有很多羽毛。 | niǎo yǒu hěn duō yǔmáo. | Birds have lots of feathers. |  |  |
+| 我有一根羽毛。 | wǒ yǒu yī gēn yǔmáo. | I’ve got a feather. |  |  |
+| 你是我们的王！ | nǐ shì wǒmen de wáng! | You’re our king! |  |  |
+| 我们是同学。 | wǒmen shì tóngxué. | We’re classmates. |  |  |
+| 青蛙会跳！ | qīngwā huì tiào! | Frogs can jump! |  |  |
+| 青蛙是绿色的。 | qīngwā shì lǜsè de. | Frogs are green. |  |  |
+| 河里有鸭子！ | hé lǐ yǒu yāzi! | There are ducks on the river! |  |  |
+| 我看见一只鸭子。 | wǒ kànjiàn yì zhī yāzi. | I saw a duck. |  |  |
+| 河里有乌龟。 | hé lǐ yǒu wūguī. | There’s a tortoise in the river. |  |  |
+| 乌龟很小，海龟很大。 | wūguī hěn xiǎo, hǎiguī hěn dà. | Tortoises are small, and sea turtles are big. |  |  |
+| 海里有海龟。 | hǎi lǐ yǒu hǎiguī. | There are sea turtles in the sea. |  |  |
+| 我们去看看海吧！ | wǒmen qù kànkan hǎi ba! | Let’s go and look at the sea! |  |  |
+| 我们有木筏了！ | wǒmen yǒu mùfá le! | We’ve got a raft now! |  |  |
+| 河上有桥。 | hé shàng yǒu qiáo. | There’s a bridge over the river. |  |  |
+| 我看见一只螃蟹！ | wǒ kànjiàn yì zhī pángxiè! | I saw a crab! |  |  |
+| 河里有虾。 | hé lǐ yǒu xiā. | There are shrimps in the river. |  |  |
+| 我们有木筏，没有船。 | wǒmen yǒu mùfá, méiyǒu chuán. | We’ve got a raft, but no boat. |  |  |
+| 人的房子很大吗？ | rén de fángzi hěn dà ma? | Are people’s houses big? |  |  |
+| 人有猫和狗吗？ | rén yǒu māo hé gǒu ma? | Do people have cats and dogs? |  |  |
+| 夏天有很多水果。 | xiàtiān yǒu hěn duō shuǐguǒ. | There’s lots of fruit in summer. |  |  |
+| 我要吃米饭！ | wǒ yào chī mǐfàn! | I want to eat rice! |  |  |
+| 我要吃包子！ | wǒ yào chī bāozi! | I want to eat a steamed bun! |  |  |
+| 我没有钱！ | wǒ méiyǒu qián! | I haven’t got any money! |  |  |
+| 天上有很多星星。 | tiān shàng yǒu hěn duō xīngxing. | There are lots of stars in the sky. |  |  |
+| 今天的月亮很大。 | jīntiān de yuèliang hěn dà. | The moon is big tonight. |  |  |
+| 晚上有月亮，也有星星。 | wǎnshang yǒu yuèliang, yě yǒu xīngxing. | At night there’s the moon, and the stars too. |  |  |
+| 天上有云。 | tiān shàng yǒu yún. | There are clouds in the sky. |  |  |
+| 云是白色的。 | yún shì báisè de. | Clouds are white. |  |  |
+| 天上有鹤！ | tiān shàng yǒu hè! | There are cranes in the sky! |  |  |
+| 鹤会飞。 | hè huì fēi. | Cranes can fly. |  |  |
+| 鸟会飞。 | niǎo huì fēi. | Birds can fly. |  |  |
+| 我也要飞！ | wǒ yě yào fēi! | I want to fly too! |  |  |
+| 山上有很多松树。 | shān shàng yǒu hěn duō sōngshù. | There are lots of pine trees on the mountain. |  |  |
+| 松树冬天也是绿色的。 | sōngshù dōngtiān yě shì lǜsè de. | Pine trees are green even in winter. |  |  |
+| 夏天很热。 | xiàtiān hěn rè. | Summer is hot. |  |  |
+| 秋天有很多叶子。 | qiūtiān yǒu hěn duō yèzi. | There are lots of leaves in autumn. |  |  |
+| 秋天的叶子很好看。 | qiūtiān de yèzi hěn hǎokàn. | The autumn leaves are lovely. |  |  |
+| 一年有春天、夏天、秋天和冬天。 | yī nián yǒu chūntiān, xiàtiān, qiūtiān hé dōngtiān. | A year has spring, summer, autumn and winter. |  |  |
+| 冬天有雪。 | dōngtiān yǒu xuě. | There’s snow in winter. |  |  |
+| 我的孩子回来了！ | wǒ de háizi huílai le! | My child is back! |  |  |
+| 山里有熊，很大！ | shān lǐ yǒu xióng, hěn dà! | There’s a bear in the mountains, a big one! |  |  |
+| 熊是棕色的。 | xióng shì zōngsè de. | Bears are brown. |  |  |
+| 晚上有狼！ | wǎnshang yǒu láng! | There are wolves about at night! |  |  |
+| 野猪很大，也很臭！ | yězhū hěn dà, yě hěn chòu! | Wild boars are big, and smelly too! |  |  |
+| 我看见一只野猪！ | wǒ kànjiàn yì zhī yězhū! | I saw a wild boar! |  |  |
+| 树上有蜘蛛！ | shù shàng yǒu zhīzhū! | There’s a spider in the tree! |  |  |
+| 我看见一只蜘蛛，很大！ | wǒ kànjiàn yì zhī zhīzhū, hěn dà! | I saw a spider, a big one! |  |  |
+| 我看见黄蜂了！ | wǒ kànjiàn huángfēng le! | I saw a wasp! |  |  |
+| 黄蜂很大，蜜蜂很小。 | huángfēng hěn dà, mìfēng hěn xiǎo. | Wasps are big, and bees are small. |  |  |
+| 我看见一只狐狸！ | wǒ kànjiàn yì zhī húli! | I saw a fox! |  |  |
+| 狐狸是橙色的。 | húli shì chéngsè de. | Foxes are orange. |  |  |
+| 我有棍子！ | wǒ yǒu gùnzi! | I’ve got my stick! |  |  |
+| 你的棍子很好看！ | nǐ de gùnzi hěn hǎokàn! | Your stick looks great! |  |  |
+| 你有地图吗？ | nǐ yǒu dìtú ma? | Have you got a map? |  |  |
+| 看看你的地图！ | kànkan nǐ de dìtú! | Look at your map! |  |  |
+| 山上有路。 | shān shàng yǒu lù. | There’s a path up the mountain. |  |  |
+| 草里有蛇！ | cǎo lǐ yǒu shé! | There’s a snake in the grass! |  |  |
+| 山上有很多山羊。 | shān shàng yǒu hěn duō shānyáng. | There are lots of goats on the mountain. |  |  |
+| 晚上有很多萤火虫。 | wǎnshang yǒu hěn duō yínghuǒchóng. | There are lots of fireflies at night. |  |  |
+| 萤火虫很好看！ | yínghuǒchóng hěn hǎokàn! | Fireflies are so pretty! |  |  |
+| 树上有猫头鹰！ | shù shàng yǒu māotóuyīng! | There’s an owl in the tree! |  |  |
+| 猫头鹰晚上不睡觉。 | māotóuyīng wǎnshang bù shuìjiào. | Owls don’t sleep at night. |  |  |
+| 我看见一只刺猬！ | wǒ kànjiàn yì zhī cìwei! | I saw a hedgehog! |  |  |
+| 刺猬是棕色的。 | cìwei shì zōngsè de. | Hedgehogs are brown. |  |  |
+| 草里有蟋蟀。 | cǎo lǐ yǒu xīshuài. | There are crickets in the grass. |  |  |
+| 蟋蟀很小。 | xīshuài hěn xiǎo. | Crickets are tiny. |  |  |
+| 黄鼠狼很臭！ | huángshǔláng hěn chòu! | Weasels are smelly! |  |  |
+| 晚上有黄鼠狼！ | wǎnshang yǒu huángshǔláng! | There are weasels about at night! |  |  |
+| 这是我们的洞。 | zhè shì wǒmen de dòng. | This is our cave. |  |  |
+| 洞里有床。 | dòng lǐ yǒu chuáng. | There are beds in the cave. |  |  |
+| 洞里有蝙蝠！ | dòng lǐ yǒu biānfú! | There are bats in the cave! |  |  |
+| 蝙蝠是黑色的。 | biānfú shì hēisè de. | Bats are black. |  |  |
+| 花瓶里有花。 | huāpíng lǐ yǒu huā. | There are flowers in the vase. |  |  |
+| 这个花瓶很好看！ | zhège huāpíng hěn hǎokàn! | This vase is lovely! |  |  |
+| 风铃很好看。 | fēnglíng hěn hǎokàn. | The wind chime is lovely. |  |  |
+| 洞里有风铃。 | dòng lǐ yǒu fēnglíng. | There’s a wind chime in the cave. |  |  |
+| 画很好看！ | huà hěn hǎokàn! | The painting is lovely! |  |  |
+| 我们看看画吧。 | wǒmen kànkan huà ba. | Let’s look at the painting. |  |  |
+| 鱼缸里有鱼。 | yúgāng lǐ yǒu yú. | There are fish in the fish jar. |  |  |
+| 我们有鱼缸了！ | wǒmen yǒu yúgāng le! | We’ve got a fish jar now! |  |  |
+| 我要打鼓！ | wǒ yào dǎ gǔ! | I want to play the drum! |  |  |
+| 鼓很大！ | gǔ hěn dà! | The drum is big! |  |  |
+| 灯笼晚上很好看。 | dēnglong wǎnshang hěn hǎokàn. | Lanterns look lovely at night. |  |  |
+| 灯笼是红色的。 | dēnglong shì hóngsè de. | The lantern is red. |  |  |
+| 我找到金子了！ | wǒ zhǎodào jīnzi le! | I found gold! |  |  |
+| 金子是黄色的。 | jīnzi shì huángsè de. | Gold is yellow. |  |  |
+| 珍珠是白色的。 | zhēnzhū shì báisè de. | Pearls are white. |  |  |
+| 老板要买珍珠。 | lǎobǎn yào mǎi zhēnzhū. | The shopkeeper wants to buy pearls. |  |  |
+| 玉是绿色的。 | yù shì lǜsè de. | Jade is green. |  |  |
+| 我有玉！ | wǒ yǒu yù! | I’ve got jade! |  |  |
+| 我找到人参了！ | wǒ zhǎodào rénshēn le! | I found ginseng! |  |  |
+| 老板要买人参。 | lǎobǎn yào mǎi rénshēn. | The shopkeeper wants to buy ginseng. |  |  |
+| 我有铲子！ | wǒ yǒu chǎnzi! | I’ve got a spade! |  |  |
+| 我也要铲子。 | wǒ yě yào chǎnzi. | I want a spade too. |  |  |
+| 我在这里很多年了。 | wǒ zài zhèlǐ hěn duō nián le. | I’ve been here for many years. |  |  |
+| 这是很老的歌。 | zhè shì hěn lǎo de gē. | It’s a very old song. |  |  |
+| 师父说什么？ | shīfu shuō shénme? | What does the master say? |  |  |
+| 师父有很多药。 | shīfu yǒu hěn duō yào. | The master has lots of medicine. |  |  |
+| 你回来了！我们很快乐！ | nǐ huílai le! wǒmen hěn kuàilè! | You’re back! We’re so happy! |  |  |
+| 你回来了，不要走了！ | nǐ huílai le, bù yào zǒu le! | You’re back: don’t go away again! |  |  |
+| 我不哭了！ | wǒ bù kū le! | I’m not crying any more! |  |  |
+| 小猴子不哭。 | xiǎo hóuzi bù kū. | Little monkeys don’t cry. |  |  |
+| 妖怪走了！ | yāoguài zǒu le! | The demons have gone! |  |  |
+| 我不怕妖怪！ | wǒ bù pà yāoguài! | I’m not scared of demons! |  |  |
+| 我不要笼子！ | wǒ bù yào lóngzi! | I don’t want a cage! |  |  |
+| 笼子很小。 | lóngzi hěn xiǎo. | The cages were tiny. |  |  |
+| 猴子有很多毛。 | hóuzi yǒu hěn duō máo. | Monkeys have lots of fur. |  |  |
+| 你的毛很好看。 | nǐ de máo hěn hǎokàn. | Your fur looks lovely. |  |  |
+| 这是我们的车。 | zhè shì wǒmen de chē. | This is our cart. |  |  |
+| 车很大！ | chē hěn dà! | The cart is big! |  |  |
+| 你的帽子很好看！ | nǐ de màozi hěn hǎokàn! | Your hat looks great! |  |  |
+| 你的鞋很好看！ | nǐ de xié hěn hǎokàn! | Your shoes look great! |  |  |
+| 我要学功夫！ | wǒ yào xué gōngfu! | I want to learn kung fu! |  |  |
+| 我会写我的名字！ | wǒ huì xiě wǒ de míngzi! | I can write my name! |  |  |
+| 你会写吗？ | nǐ huì xiě ma? | Can you write? |  |  |
+| 我要听歌。 | wǒ yào tīng gē. | I want to hear a song. |  |  |
+| 你说什么？ | nǐ shuō shénme? | What did you say? |  |  |
+| 很冷！我要火！ | hěn lěng! wǒ yào huǒ! | It’s so cold! I want a fire! |  |  |
+| 你的头上有叶子！ | nǐ de tóu shàng yǒu yèzi! | There’s a leaf on your head! |  |  |
+| 十一，十二，十三！ | shíyī, shí'èr, shísān! | Eleven, twelve, thirteen! |  |  |
+| 十四，十五，十六！ | shísì, shíwǔ, shíliù! | Fourteen, fifteen, sixteen! |  |  |
+| 十七，十八，十九，二十！ | shíqī, shíbā, shíjiǔ, èrshí! | Seventeen, eighteen, nineteen, twenty! |  |  |
+| 二十，十九，十八，十七！ | èrshí, shíjiǔ, shíbā, shíqī! | Twenty, nineteen, eighteen, seventeen! |  |  |
+| 十六，十五，十四，十三！ | shíliù, shíwǔ, shísì, shísān! | Sixteen, fifteen, fourteen, thirteen! |  |  |
+| 十二，十一，十！ | shí'èr, shíyī, shí! | Twelve, eleven, ten! |  |  |
 | 我要两个碗！ | wǒ yào liǎng gè wǎn! | I want two bowls! |  |  |
 | 我要三个碗！ | wǒ yào sān gè wǎn! | I want three bowls! |  |  |
 | 我要四个碗！ | wǒ yào sì gè wǎn! | I want four bowls! |  |  |
@@ -2209,11 +2635,6 @@ Sentences that haven't been checked yet: new ones waiting to go into the game, a
 | 我要卖松子 | wǒ yào mài sōngzǐ | I want to sell some pine nuts. | New on 9 November 2026 (treasures and trading): what you say to sell a treasure, the treasure missing (and 我要卖羽毛, 珍珠, 玉, 人参, 金子). Is it natural? |  |
 | 好看！ | hǎokàn! | Lovely! | New on 9 November 2026 (treasures and trading): you, as something you bought for the Water Curtain Cave is set up there (a vase, a wind chime, a drum, a painting, a fish jar). Is it natural? |  |
 | 红色的羽毛 | hóngsè de yǔmáo | a red feather | New on 9 November 2026 (treasures and trading): a feather you find on the grass, once you know its colour (and 黄色的羽毛, 蓝色的羽毛). Is it natural? |  |
-| 鸟有羽毛。 | niǎo yǒu yǔmáo. | Birds have feathers. | New on 9 November 2026 (treasures and trading): the example sentence for 羽毛 (feather). Is it natural? |  |
-| 海里有珍珠。 | hǎi lǐ yǒu zhēnzhū. | There are pearls in the sea. | New on 9 November 2026 (treasures and trading): the example sentence for 珍珠 (pearl). Is it natural? |  |
-| 玉是绿色的。 | yù shì lǜsè de. | Jade is green. | New on 9 November 2026 (treasures and trading): the example sentence for 玉 (jade). Is it natural? |  |
-| 人参在松树下面。 | rénshēn zài sōngshù xiàmiàn. | The ginseng is under the pine trees. | New on 9 November 2026 (treasures and trading): the example sentence for 人参 (ginseng). Is it natural? |  |
-| 金子是黄色的。 | jīnzi shì huángsè de. | Gold is yellow. | New on 9 November 2026 (treasures and trading): the example sentence for 金子 (gold). Is it natural? |  |
 | 两文钱。 | liǎng wén qián. | Two coins. | New on 9 November 2026 (treasures and trading): the town’s fruit seller, when you ask how much her apples are with 多少钱？ (How much?), which she teaches now (文 just for listening; 两, two of something, taught here to a game that doesn’t know it yet, as by the 老板 at home in chapter 2: his peaches are two coins too). Is it natural? |  |
 | 宝贝！你要卖吗？ | bǎobèi! nǐ yào mài ma? | A treasure! Do you want to sell it? | New on 9 November 2026 (treasures and trading): the money changer in the town, and the 老板 at home in the human world, seeing a treasure from the mountain, teaching 卖 to a game that doesn’t know it. Is it natural? |  |
 | 来！ | lái! | Come on! | New on 8 November 2026 (the gentler prologue): the big monkey, raising his stick to spar with you as he gives it to you (a practice fight you can’t lose, instead of two notes on how to fight). Is it natural? |  |
@@ -2231,7 +2652,6 @@ Sentences that haven't been checked yet: new ones waiting to go into the game, a
 | 我要碗。 | wǒ yào wǎn. | I want the bowls. | New on 7 November 2026: the hungry monkey, wanting the troop’s bowls taken off the cart, to go back on the feast’s table (and 我要桃子。 我要苹果。, already in the game). Is it natural? |  |
 | 我要蜂蜜。 | wǒ yào fēngmì. | I want the honey. | New on 7 November 2026: the hungry monkey, the same, the honey. Is it natural? |  |
 | 我要牛奶。 | wǒ yào niúnǎi. | I want the milk. | New on 7 November 2026: the hungry monkey, the same, the jug of milk. Is it natural? |  |
-| 车上有桃子。 | chē shàng yǒu táozi. | There are peaches on the cart. | New on 7 November 2026: the example sentence for the new word 车 (cart). Is it natural? |  |
 | 我没有真正的名字。大家都叫我美猴王。 | wǒ méiyǒu zhēnzhèng de míngzi. dàjiā dōu jiào wǒ Měi Hóuwáng. | I don’t have a real name. Everyone calls me Handsome Monkey King. | New on 6 November 2026: your answer when the master asks your name (你叫什么名字？), before he names you 孙悟空; it was 我没有名字。 (I don’t have a name.), which sounded wrong, as everyone calls you 美猴王. Is 真正的名字 natural here, or would 我没有名字，大家都叫我美猴王。 be better? |  |
 | 我饿了！我要牛！ | wǒ è le! wǒ yào niú! | I’m hungry! I want the cow! | New on 3 November 2026: the bear at the pasture’s rocks, as it rears up, as it gets angry at half its health, and as it lumbers off beaten |  |
 | 我不怕你！ | wǒ bù pà nǐ! | I’m not scared of you! | New on 3 November 2026: the bear at the pasture’s rocks, as it rears up, as it gets angry at half its health, and as it lumbers off beaten |  |
@@ -2279,7 +2699,6 @@ Sentences that haven't been checked yet: new ones waiting to go into the game, a
 | 山上有路。 | shān shàng yǒu lù. | There is a path up the mountain. | The prologue, up the stream, 18 October 2026 (in the game): The example on 路 (path)’s page in the Word Scroll |  |
 | 这是棍子。 | zhè shì gùnzi. | This is a stick. | The prologue, up the stream, 18 October 2026 (in the game): The big monkey, giving you a stick before you set off |  |
 | 花上有蜜蜂。 | huā shàng yǒu mìfēng. | There is a bee on the flower. | The prologue, up the stream, 18 October 2026 (in the game): The example on 蜜蜂 (bee)’s page |  |
-| 山上有野猪。 | shān shàng yǒu yězhū. | There is a wild boar on the mountain. | The prologue, up the stream, 18 October 2026 (in the game): The example on 野猪 (wild boar)’s page |  |
 | 水帘洞是我们的家。 | Shuǐlián Dòng shì wǒmen de jiā. | The Water Curtain Cave is our home. | New on 21 October 2026 (in the game): the scene of becoming king, which ends the prologue (its third caption, 你是我们的王！, is the big monkey’s line from before) |  |
 | 你很勇敢！ | nǐ hěn yǒnggǎn! | You are very brave! (很 hěn, very; 勇敢 yǒnggǎn, brave) | New on 21 October 2026 (in the game): the scene of becoming king, which ends the prologue (its third caption, 你是我们的王！, is the big monkey’s line from before) |  |
 | 美猴王！ | Měi Hóuwáng! | Handsome Monkey King! | New on 21 October 2026 (in the game): the scene of becoming king, which ends the prologue (its third caption, 你是我们的王！, is the big monkey’s line from before) |  |
@@ -2308,9 +2727,7 @@ Sentences that haven't been checked yet: new ones waiting to go into the game, a
 | 桌子上有几个桃子？ | zhuōzi shàng yǒu jǐ gè táozi? | How many peaches are on the table? | New on 21 October 2026 (in the game), the number lessons at school: The teacher, asking how many (几 jǐ and 个 gè are just for listening); the same with 苹果 (apples) and 碗 (bowls) |  |
 | 这里有几只猴子？ | zhèlǐ yǒu jǐ zhī hóuzi? | How many monkeys are there? | New on 21 October 2026 (in the game), the number lessons at school: The teacher, asking how many of something alive (几只); the same with 兔子 (rabbits) and 鸟 (birds) |  |
 | 这是黑色。 | zhè shì hēisè. | This is black. | New on 21 October 2026 (in the game), the colour lessons at school: The teacher opening a pot of paint, teaching 黑色 hēisè, black (and the same for 蓝色 lánsè blue, 绿色 lǜsè green, 棕色 zōngsè brown, 橙色 chéngsè orange and 粉色 fěnsè pink) |  |
-| 鹿在吃草。 | lù zài chī cǎo. | The deer is eating grass. | New on 21 October 2026 (in the game), the bigger pine wood: The example on 鹿 (lù, deer)’s page: a deer you make friends with, in a sunny clearing in the pine wood |  |
 | 草里有狼。 | cǎo lǐ yǒu láng. | There is a wolf in the grass. | New on 21 October 2026 (in the game), the bigger pine wood: The example on 狼 (láng, wolf)’s page: wolves jump out of the long grass in the pine wood, to fight |  |
-| 树上有蜘蛛。 | shù shàng yǒu zhīzhū. | There is a spider in the tree. | New on 21 October 2026 (in the game): the example on 蜘蛛 (zhīzhū, spider)’s page; the spider takes the bee’s place in the long grass on the way up the mountain path |  |
 | 对不起！ | duìbuqǐ! | Sorry! | New on 20 October 2026 (in the game): the hungry monkey, once he’s eaten, saying sorry for being so fussy; you reply 没关系 (méi guānxi, that’s OK) |  |
 | 这是红色。 | zhè shì hóngsè. | This is red. | New on 22 October 2026 (in the game), red, yellow and white at school: The teacher opening a pot of paint, teaching 红色 hóngsè, red (and the same for 黄色 huángsè, yellow, and 白色 báisè, white): the first three colours now, taught by the big monkey’s flowers in the prologue until now |  |
 | 我们去刷灯笼吧！ | wǒmen qù shuā dēnglong ba! | Let’s go and paint the lanterns! | New on 22 October 2026 (in the game), red, yellow and white at school: The class, going out to paint the school’s lanterns red (灯笼 dēnglong, lanterns, and 刷 shuā, to paint with a brush, just for listening): see the question below. (Since 24 October 2026 the other colours paint nothing: the sign, the step, the door, the roof, the windows, the walls and the pillars stay as they were built.) |  |
@@ -2324,7 +2741,6 @@ Sentences that haven't been checked yet: new ones waiting to go into the game, a
 | 南天门 | Nán Tiān Mén | the Southern Gate of Heaven | New on 23 October 2026 (in the game): written on the plaque of the gate of heaven in the opening, when the light from the little monkey’s eyes reaches heaven and two gods step out of it to look (in the book, 千里眼 Qiānlǐ Yǎn, Thousand-Mile Eye, and 顺风耳 Shùnfēng Ěr, Wind-Following Ear; the game doesn’t name them). Written left to right, in simplified characters (门): please check that reads naturally on a gate of heaven |  |
 | 这里有几个石头？ | zhèlǐ yǒu jǐ gè shítou? | How many stones are there? | New on 23 October 2026 (in the game): two little monkeys on the hillside, building a tower of stones, as the troop does in the book (砌宝塔), ask you to count its stones with them. 块 (kuài) is the usual measure word for stones (几块石头): is 几个石头 natural for small stones, said by a child, or should it be 几块? |  |
 | 我们在玩水！ | wǒmen zài wán shuǐ! | We’re playing in the water! | New on 23 October 2026 (in the game): two little monkeys splashing each other in the hillside’s brook, as the troop washes by the stream in the book (绿水涧边随洗濯), when you say hello |  |
-| 羊吃草。 | yáng chī cǎo. | Sheep eat grass. | New on 23 October 2026 (in the game): the example on 羊 (yáng, sheep)’s page. A sheep you make friends with in the meadow takes the fox’s place in the prologue, so you meet 羊, then 山羊 (shānyáng, goat): a mountain sheep. The fox comes in chapter 1, on the hillside |  |
 | 来看看！ | lái kànkan! | Come and take a look! | New on 24 October 2026 (in the game): the goat on the hillside’s lookout, the first time you come up beside it, before it walks you to its railing to show you the view (it said 去看看！, go and take a look, and a player walked on without looking) |  |
 | 我们有家，也有学校！ | wǒmen yǒu jiā, yě yǒu xuéxiào! | We have a home, and a school too! | New on 24 October 2026 (in the game), the feast announced: The old monkey at school, after your first two lessons, teaching 有 yǒu, to have (a word without a picture, as 要 is): then it’s time for a great feast, for the whole troop |  |
 | 我有桃子。 | wǒ yǒu táozi. | I have peaches. | New on 24 October 2026 (in the game), the feast announced: A sentence you finish in a lesson, to practise 有 (filling in 有) |  |
@@ -2346,7 +2762,6 @@ Sentences that haven't been checked yet: new ones waiting to go into the game, a
 | 我在花里！ | wǒ zài huā lǐ! | I’m in the flowers! | New on 25 October 2026 (in the game), hide and seek: The little monkey, in the patch of flowers (would 花丛里, in the flowerbed, be more natural? 花丛 isn’t a word in the game) |  |
 | 找到你了！ | zhǎodào nǐ le! | Found you! | New on 25 October 2026 (in the game), hide and seek: You, finding it (找到 zhǎodào, to find, just for listening) |  |
 | 河边 | hé biān | The riverside | New on 25 October 2026 (in the game), the way to the bees: The name of the new path east from the home ground, along the stream, to the bees’ valley (shown and said as you arrive: is 河边 a good name for a place, or would 小河边 or another be better?) |  |
-| 蝴蝶在花上。 | húdié zài huā shàng. | The butterfly is on the flower. | New on 25 October 2026 (in the game), the way to the bees: The example on 蝴蝶 (húdié, butterfly)’s page in the Word Scroll: a butterfly flutters over the wildflowers on the riverside |  |
 | 百花谷 | Bǎi huā gǔ | Valley of a Hundred Flowers | New on 25 October 2026 (in the game), the way to the bees: The name of the bees’ valley, at the end of the riverside (in the game since v266: please check the name) |  |
 | 去找蜂王吧！ | qù zhǎo fēngwáng ba! | Go and find the queen bee! | New on 25 October 2026 (in the game), the way to the bees: The sixth bee you make friends with in their valley (蜂王 fēngwáng, the queen bee, just for listening till you meet her: is 蜂王 right for a queen bee?). As each bee becomes your friend, you count them aloud: 一！, 一，二！ … up to 一，二，三，四，五，六！ (the counting lines the old monkey and the teacher say too) |  |
 | 花里有蜜蜂，也有黄蜂！ | huā lǐ yǒu mìfēng, yě yǒu huángfēng! | There are bees in the flowers, and wasps too! | New on 26 October 2026 (in the game), the bees’ valley: the butterfly from the riverside’s wildflowers, fluttering in after you the first time you come into the valley, to tell you who lives in its tall flowers (蜜蜂 mìfēng, bee, and 黄蜂 huángfēng, wasp, just for listening till you meet them). It replaces 花里有黄蜂！, the example on 黄蜂’s page. Would 花丛里 (in the flowers) be more natural than 花里? |  |
@@ -2369,8 +2784,6 @@ Sentences that haven't been checked yet: new ones waiting to go into the game, a
 | 牛奶！太好了！ | niúnǎi! tài hǎo le! | Milk! Wonderful! | New on 26 October 2026 (in the game), the cow’s new home: The thirsty monkey, when you bring him the milk (as 水！太好了！ for water) |  |
 | 我们有牛奶了！ | wǒmen yǒu niúnǎi le! | We have milk now! | New on 26 October 2026 (in the game), the cow’s new home: The hungry monkey, as the troop sets up a second table for the feast, with the milk on it |  |
 | 我们有牛奶。 | wǒmen yǒu niúnǎi. | We have milk. | New on 26 October 2026 (in the game), the cow’s new home: The feast’s list, at its tables |  |
-| 酸奶是白色的。 | suānnǎi shì báisè de. | Yoghurt is white. | New on 26 October 2026 (in the game), the cow’s new home: The example on 酸奶 (suānnǎi, yoghurt)’s page in the Word Scroll |  |
-| 奶酪是黄色的。 | nǎilào shì huángsè de. | Cheese is yellow. | New on 26 October 2026 (in the game), the cow’s new home: The example on 奶酪 (nǎilào, cheese)’s page |  |
 | 我要做吃的！ | wǒ yào zuò chī de! | I’m going to make something to eat! | New on 26 October 2026 (in the game), the little dairy: The thirsty monkey, taking some of the cow’s milk to his little dairy by its pen (做 zuò, to make, just for listening). Is it natural? Would 我要做好吃的！ (I’m going to make something tasty!) be better? |  |
 | 好了！ | hǎo le! | It’s ready! | New on 26 October 2026 (in the game), the little dairy: The thirsty monkey, when what he’s made is ready: yoghurt (酸奶), then cheese (奶酪) |  |
 | 我们有酸奶。 | wǒmen yǒu suānnǎi. | We have yoghurt. | New on 26 October 2026 (in the game), the little dairy: The feast’s list, at its tables |  |
@@ -2428,7 +2841,6 @@ Sentences that haven't been checked yet: new ones waiting to go into the game, a
 | 我们等你！ | wǒmen děng nǐ! | We’ll wait for you! | New on 29 October 2026 (in the game), the end of chapter 1: The old monkey, seeing you off on the shore, after the troop’s 再见！ |  |
 | 美猴王坐木筏走了。 | Měi Hóuwáng zuò mùfá zǒu le. | The Monkey King sailed away on his raft. | New on 29 October 2026 (in the game), the end of chapter 1: The scene of you sailing away, the troop waving from the shore, after 再见！ and 我们等你！ |  |
 | 你好！我是大猴子。 | nǐ hǎo! wǒ shì dà hóuzi. | Hello! I’m the big monkey. | New on 24 October 2026 (in the game): the big monkey in the meadow (大猴子 dà hóuzi, his name in the game), saying who he is, teaching 我 (wǒ, I). The hungry monkey now teaches 水果 (fruit) as he asks for some (我饿了。我要吃水果！), and 吃 (eat) when you give him the fruit, just before you finish 我要吃苹果。; each fruit tree teaches its own fruit, 桃子 or 苹果 |  |
-| 这是我的地图。 | zhè shì wǒ de dìtú. | This is my map. | New on 31 October 2026 (in the game): the example on 地图 (dìtú, map)’s page. The big monkey gives you a map in chapter 1, as he sends you up to the pine wood, and you catch 地图 the first time you open it. Its How it’s made card says 地 (dì, ground) + 图 (tú, picture) = 地图, a picture of the ground: is that a fair way to explain it? |  |
 | 金箍棒在哪里？ | Jīngūbàng zài nǎlǐ? | Where’s the staff? | Planned for Area 3, the Eastern Sea (15 November 2026), not in the game yet: a little monkey, once the staff has gone into your ear. Is it natural? |  |
 | 在我的耳朵里！ | Zài wǒ de ěrduo li! | In my ear! | Planned for Area 3, the Eastern Sea (15 November 2026), not in the game yet: you, answering, teaching 在. Is it natural? |  |
 | 树太高了！ | Shù tài gāo le! | The tree’s too tall! | Planned for Area 3, the Eastern Sea (15 November 2026), not in the game yet: the troop, at the tallest peach tree, teaching 高. Is it natural? |  |
@@ -2444,6 +2856,222 @@ Sentences that haven't been checked yet: new ones waiting to go into the game, a
 | 太白金星 | Tàibái Jīnxīng | the Great White Planet | Planned for Area 3, the Eastern Sea (15 November 2026), not in the game yet: a name. Is it natural? |  |
 | 海底，水草林，珊瑚礁，海沟，龙宫，水晶宫，海藏，地府 | hǎidǐ, shuǐcǎo lín, shānhú jiāo, hǎigōu, Lónggōng, Shuǐjīng Gōng, hǎicáng, dìfǔ | the seabed, the seaweed forest, the coral reef, the trench, the Dragon Palace, the Crystal Palace, the treasury, the underworld | Planned for Area 3, the Eastern Sea (15 November 2026), not in the game yet: the places’ names. Is 水草林 natural for a seaweed forest?. Is it natural? |  |
 | 十个王 | shí ge wáng | ten kings | Planned for Area 3, the Eastern Sea (15 November 2026), not in the game yet: what to call the ten kings of the underworld on screen, gently (a name without 死 or 阎王, if that’s better for children). Is it natural? |  |
+| 我要吃香蕉！ | wǒ yào chī xiāngjiāo! | I want to eat a banana! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, hungry monkey |  |
+| 我们有葡萄，也有西瓜！ | wǒmen yǒu pútáo, yě yǒu xīguā! | We’ve got grapes, and watermelons too! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, hungry monkey |  |
+| 西瓜很大！ | xīguā hěn dà! | The watermelons are huge! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, hungry monkey |  |
+| 榴莲太臭了！ | liúlián tài chòu le! | Durian is far too smelly! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, hungry monkey |  |
+| 我有酸奶，你要吗？ | wǒ yǒu suānnǎi, nǐ yào ma? | I’ve got yoghurt. Do you want some? | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, hungry monkey |  |
+| 酸奶和奶酪，我都要！ | suānnǎi hé nǎilào, wǒ dōu yào! | Yoghurt and cheese: I want both! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, hungry monkey |  |
+| 我有筷子，没有勺子。 | wǒ yǒu kuàizi, méiyǒu sháozi. | I’ve got chopsticks, but no spoon. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, hungry monkey |  |
+| 我的勺子很小。 | wǒ de sháozi hěn xiǎo. | My spoon is tiny. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, hungry monkey |  |
+| 我要吃蘑菇。 | wǒ yào chī mógu. | I want to eat mushrooms. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, hungry monkey |  |
+| 老鼠要吃西瓜！ | lǎoshǔ yào chī xīguā! | The mouse wants to eat the watermelon! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, hungry monkey |  |
+| 老鼠是棕色的，很小。 | lǎoshǔ shì zōngsè de, hěn xiǎo. | Mice are brown, and tiny. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, hungry monkey |  |
+| 篮子里有桃子。 | lánzi lǐ yǒu táozi. | There are peaches in the basket. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, hungry monkey |  |
+| 我有篮子！ | wǒ yǒu lánzi! | I’ve got a basket! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, hungry monkey |  |
+| 奶酪是黄色的。 | nǎilào shì huángsè de. | Cheese is yellow. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, hungry monkey |  |
+| 榴莲很大。 | liúlián hěn dà. | Durians are big. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, hungry monkey |  |
+| 桌子上有桃子。 | zhuōzi shàng yǒu táozi. | There are peaches on the table. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, hungry monkey |  |
+| 这是西瓜的种子。 | zhè shì xīguā de zhǒngzi. | These are watermelon seeds. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, hungry monkey |  |
+| 我们去跑步吧！ | wǒmen qù pǎobù ba! | Let’s go for a run! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, little monkey |  |
+| 来，我们跑吧！ | lái, wǒmen pǎo ba! | Come on, let’s run! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, little monkey |  |
+| 我会跳！ | wǒ huì tiào! | I can jump! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, little monkey |  |
+| 和朋友玩，很快乐！ | hé péngyou wán, hěn kuàilè! | Playing with friends is such fun! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, little monkey |  |
+| 你是我的朋友！ | nǐ shì wǒ de péngyou! | You’re my friend! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, little monkey |  |
+| 我很快乐！ | wǒ hěn kuàilè! | I’m so happy! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, little monkey |  |
+| 你的头带很好看！ | nǐ de tóudài hěn hǎokàn! | Your headband looks great! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, little monkey |  |
+| 我也要戴头带！ | wǒ yě yào dài tóudài! | I want to wear a headband too! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, little monkey |  |
+| 戴上头带，很好看！ | dài shàng tóudài, hěn hǎokàn! | Put on a headband: it looks great! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, little monkey |  |
+| 老师很好！ | lǎoshī hěn hǎo! | The teacher is so nice! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, little monkey |  |
+| 我们去学校看看老师吧。 | wǒmen qù xuéxiào kànkan lǎoshī ba. | Let’s go to school and see the teacher. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, little monkey |  |
+| 鸟有很多羽毛。 | niǎo yǒu hěn duō yǔmáo. | Birds have lots of feathers. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, little monkey |  |
+| 我有一根羽毛。 | wǒ yǒu yī gēn yǔmáo. | I’ve got a feather. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, little monkey |  |
+| 你是我们的王！ | nǐ shì wǒmen de wáng! | You’re our king! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, little monkey |  |
+| 我们是同学。 | wǒmen shì tóngxué. | We’re classmates. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, little monkey |  |
+| 草是绿色的。 | cǎo shì lǜsè de. | The grass is green. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, rabbit |  |
+| 这里有粉色的花，也有橙色的花。 | zhèlǐ yǒu fěnsè de huā, yě yǒu chéngsè de huā. | There are pink flowers here, and orange ones too. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, butterfly |  |
+| 粉色的花很好看。 | fěnsè de huā hěn hǎokàn. | The pink flowers are lovely. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, butterfly |  |
+| 花上有蝴蝶。 | huā shàng yǒu húdié. | There’s a butterfly on the flowers. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey |  |
+| 蝴蝶很好看！ | húdié hěn hǎokàn! | Butterflies are so pretty! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, butterfly |  |
+| 树上有松鼠！ | shù shàng yǒu sōngshǔ! | There’s a squirrel up the tree! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, squirrel |  |
+| 我看见一只鹿！ | wǒ kànjiàn yì zhī lù! | I saw a deer! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey |  |
+| 鹿吃草，羊也吃草。 | lù chī cǎo, yáng yě chī cǎo. | Deer eat grass, and so do sheep. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, sheep |  |
+| 我们去看看马吧！ | wǒmen qù kànkan mǎ ba! | Let’s go and see the horse! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey |  |
+| 马吃草。 | mǎ chī cǎo. | Horses eat grass. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey |  |
+| 今天会下大雨吗？ | jīntiān huì xià dàyǔ ma? | Will it pour today? | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey |  |
+| 我们有很多动物朋友。 | wǒmen yǒu hěn duō dòngwù péngyou. | We’ve got lots of animal friends. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey |  |
+| 松鼠吃松子。 | sōngshǔ chī sōngzǐ. | Squirrels eat pine nuts. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey |  |
+| 我看见一只兔子！ | wǒ kànjiàn yì zhī tùzi! | I saw a rabbit! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey |  |
+| 青蛙会跳！ | qīngwā huì tiào! | Frogs can jump! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey |  |
+| 青蛙是绿色的。 | qīngwā shì lǜsè de. | Frogs are green. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey |  |
+| 河里有鸭子！ | hé lǐ yǒu yāzi! | There are ducks on the river! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, fishing monkey |  |
+| 我看见一只鸭子。 | wǒ kànjiàn yì zhī yāzi. | I saw a duck. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey |  |
+| 河里有乌龟。 | hé lǐ yǒu wūguī. | There’s a tortoise in the river. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, fishing monkey |  |
+| 乌龟很小，海龟很大。 | wūguī hěn xiǎo, hǎiguī hěn dà. | Tortoises are small, and sea turtles are big. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey |  |
+| 海里有海龟。 | hǎi lǐ yǒu hǎiguī. | There are sea turtles in the sea. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey |  |
+| 我们去看看海吧！ | wǒmen qù kànkan hǎi ba! | Let’s go and look at the sea! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, docker, boatman |  |
+| 我们有木筏了！ | wǒmen yǒu mùfá le! | We’ve got a raft now! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey |  |
+| 河上有桥。 | hé shàng yǒu qiáo. | There’s a bridge over the river. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey |  |
+| 我看见一只螃蟹！ | wǒ kànjiàn yì zhī pángxiè! | I saw a crab! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey |  |
+| 河里有虾。 | hé lǐ yǒu xiā. | There are shrimps in the river. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey |  |
+| 我有鱼竿，也有鱼饵。 | wǒ yǒu yúgān, yě yǒu yú'ěr. | I’ve got a rod, and bait too. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by fishing monkey, fisherman |  |
+| 鱼要吃鱼饵！ | yú yào chī yú'ěr! | The fish want the bait! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by fishing monkey, fisherman |  |
+| 山里有熊，很大！ | shān lǐ yǒu xióng, hěn dà! | There’s a bear in the mountains, a big one! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by big monkey |  |
+| 熊是棕色的。 | xióng shì zōngsè de. | Bears are brown. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by big monkey |  |
+| 晚上有狼！ | wǎnshang yǒu láng! | There are wolves about at night! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by big monkey |  |
+| 野猪很大，也很臭！ | yězhū hěn dà, yě hěn chòu! | Wild boars are big, and smelly too! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by big monkey |  |
+| 我看见一只野猪！ | wǒ kànjiàn yì zhī yězhū! | I saw a wild boar! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by big monkey |  |
+| 树上有蜘蛛！ | shù shàng yǒu zhīzhū! | There’s a spider in the tree! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by big monkey |  |
+| 我看见一只蜘蛛，很大！ | wǒ kànjiàn yì zhī zhīzhū, hěn dà! | I saw a spider, a big one! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by big monkey |  |
+| 我看见黄蜂了！ | wǒ kànjiàn huángfēng le! | I saw a wasp! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by big monkey |  |
+| 黄蜂很大，蜜蜂很小。 | huángfēng hěn dà, mìfēng hěn xiǎo. | Wasps are big, and bees are small. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by big monkey |  |
+| 我看见一只狐狸！ | wǒ kànjiàn yì zhī húli! | I saw a fox! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by big monkey |  |
+| 狐狸是橙色的。 | húli shì chéngsè de. | Foxes are orange. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by big monkey |  |
+| 我有棍子！ | wǒ yǒu gùnzi! | I’ve got my stick! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by big monkey |  |
+| 你的棍子很好看！ | nǐ de gùnzi hěn hǎokàn! | Your stick looks great! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by big monkey |  |
+| 你有地图吗？ | nǐ yǒu dìtú ma? | Have you got a map? | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by big monkey |  |
+| 看看你的地图！ | kànkan nǐ de dìtú! | Look at your map! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by big monkey |  |
+| 山上有路。 | shān shàng yǒu lù. | There’s a path up the mountain. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by big monkey, goat |  |
+| 草里有蛇！ | cǎo lǐ yǒu shé! | There’s a snake in the grass! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by big monkey |  |
+| 晚上有很多萤火虫。 | wǎnshang yǒu hěn duō yínghuǒchóng. | There are lots of fireflies at night. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, big monkey |  |
+| 萤火虫很好看！ | yínghuǒchóng hěn hǎokàn! | Fireflies are so pretty! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, big monkey |  |
+| 树上有猫头鹰！ | shù shàng yǒu māotóuyīng! | There’s an owl in the tree! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, rabbit, big monkey |  |
+| 猫头鹰晚上不睡觉。 | māotóuyīng wǎnshang bù shuìjiào. | Owls don’t sleep at night. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by old monkey, monkey, rabbit, big monkey |  |
+| 洞里有蝙蝠！ | dòng lǐ yǒu biānfú! | There are bats in the cave! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by old monkey, monkey |  |
+| 蝙蝠是黑色的。 | biānfú shì hēisè de. | Bats are black. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by old monkey, monkey |  |
+| 我看见一只刺猬！ | wǒ kànjiàn yì zhī cìwei! | I saw a hedgehog! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, big monkey |  |
+| 刺猬是棕色的。 | cìwei shì zōngsè de. | Hedgehogs are brown. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, big monkey |  |
+| 草里有蟋蟀。 | cǎo lǐ yǒu xīshuài. | There are crickets in the grass. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, big monkey |  |
+| 蟋蟀很小。 | xīshuài hěn xiǎo. | Crickets are tiny. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, big monkey |  |
+| 黄鼠狼很臭！ | huángshǔláng hěn chòu! | Weasels are smelly! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, rabbit, big monkey |  |
+| 晚上有黄鼠狼！ | wǎnshang yǒu huángshǔláng! | There are weasels about at night! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, rabbit, big monkey |  |
+| 我是兔子，我会跳！ | wǒ shì tùzi, wǒ huì tiào! | I’m a rabbit. I can jump! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by rabbit |  |
+| 我是羊，我吃草。 | wǒ shì yáng, wǒ chī cǎo. | I’m a sheep. I eat grass. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by sheep |  |
+| 山羊是我的朋友。 | shānyáng shì wǒ de péngyou. | The goat is my friend. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by sheep |  |
+| 我是山羊，我会跳！ | wǒ shì shānyáng, wǒ huì tiào! | I’m a goat. I can jump! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by goat |  |
+| 山上有很多山羊。 | shān shàng yǒu hěn duō shānyáng. | There are lots of goats on the mountain. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by big monkey, goat |  |
+| 我是松鼠，我吃松子。 | wǒ shì sōngshǔ, wǒ chī sōngzǐ. | I’m a squirrel. I eat pine nuts. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by squirrel |  |
+| 我是蜂王。 | wǒ shì fēngwáng. | I’m the queen bee. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by queen bee |  |
+| 蜜蜂有蜂王。 | mìfēng yǒu fēngwáng. | The bees have a queen. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, queen bee, butterfly |  |
+| 这是我们的洞。 | zhè shì wǒmen de dòng. | This is our cave. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by old monkey, monkey |  |
+| 洞里有床。 | dòng lǐ yǒu chuáng. | There are beds in the cave. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by old monkey, monkey |  |
+| 花瓶里有花。 | huāpíng lǐ yǒu huā. | There are flowers in the vase. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by old monkey |  |
+| 这个花瓶很好看！ | zhège huāpíng hěn hǎokàn! | This vase is lovely! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by old monkey |  |
+| 风铃很好看。 | fēnglíng hěn hǎokàn. | The wind chime is lovely. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by old monkey |  |
+| 洞里有风铃。 | dòng lǐ yǒu fēnglíng. | There’s a wind chime in the cave. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by old monkey |  |
+| 画很好看！ | huà hěn hǎokàn! | The painting is lovely! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by old monkey |  |
+| 我们看看画吧。 | wǒmen kànkan huà ba. | Let’s look at the painting. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by old monkey |  |
+| 鱼缸里有鱼。 | yúgāng lǐ yǒu yú. | There are fish in the fish jar. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by old monkey, fishing monkey |  |
+| 我们有鱼缸了！ | wǒmen yǒu yúgāng le! | We’ve got a fish jar now! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by old monkey |  |
+| 我要打鼓！ | wǒ yào dǎ gǔ! | I want to play the drum! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by old monkey, monkey |  |
+| 鼓很大！ | gǔ hěn dà! | The drum is big! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by old monkey |  |
+| 灯笼晚上很好看。 | dēnglong wǎnshang hěn hǎokàn. | Lanterns look lovely at night. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by old monkey |  |
+| 灯笼是红色的。 | dēnglong shì hóngsè de. | The lantern is red. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by old monkey |  |
+| 我找到金子了！ | wǒ zhǎodào jīnzi le! | I found gold! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, old monkey |  |
+| 金子是黄色的。 | jīnzi shì huángsè de. | Gold is yellow. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, old monkey |  |
+| 珍珠是白色的。 | zhēnzhū shì báisè de. | Pearls are white. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, old monkey |  |
+| 老板要买珍珠。 | lǎobǎn yào mǎi zhēnzhū. | The shopkeeper wants to buy pearls. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, old monkey |  |
+| 玉是绿色的。 | yù shì lǜsè de. | Jade is green. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, old monkey |  |
+| 我有玉！ | wǒ yǒu yù! | I’ve got jade! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, old monkey |  |
+| 我找到人参了！ | wǒ zhǎodào rénshēn le! | I found ginseng! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, old monkey |  |
+| 老板要买人参。 | lǎobǎn yào mǎi rénshēn. | The shopkeeper wants to buy ginseng. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, old monkey |  |
+| 我有铲子！ | wǒ yǒu chǎnzi! | I’ve got a spade! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, old monkey |  |
+| 我也要铲子。 | wǒ yě yào chǎnzi. | I want a spade too. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, old monkey |  |
+| 我有船，也有网。 | wǒ yǒu chuán, yě yǒu wǎng. | I’ve got a boat, and a net too. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by fisherman, old fisherman |  |
+| 网里有很多鱼！ | wǎng lǐ yǒu hěn duō yú! | There are lots of fish in the net! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by fisherman, old fisherman |  |
+| 我的船很大。 | wǒ de chuán hěn dà. | My boat is big. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by fisherman, old fisherman, docker, boatman |  |
+| 猫要吃鱼！ | māo yào chī yú! | The cat wants to eat the fish! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by fisherman, old fisherman |  |
+| 我的鸡在哪里？ | wǒ de jī zài nǎlǐ? | Where’s my chicken? | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by villager, auntie |  |
+| 鸡吃米。 | jī chī mǐ. | Chickens eat rice. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by villager, auntie |  |
+| 我的猫在哪里？ | wǒ de māo zài nǎlǐ? | Where’s my cat? | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by child |  |
+| 狗是我的朋友。 | gǒu shì wǒ de péngyou. | The dog is my friend. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by child |  |
+| 我有一只狗。 | wǒ yǒu yì zhī gǒu. | I’ve got a dog. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by child |  |
+| 我戴帽子，不热。 | wǒ dài màozi, bù rè. | I wear a hat, so I’m not hot. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by farmer |  |
+| 你的头上有叶子！ | nǐ de tóu shàng yǒu yèzi! | There’s a leaf on your head! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by farmer, little monkey, monkey |  |
+| 我的头很热。 | wǒ de tóu hěn rè. | My head is so hot. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by farmer |  |
+| 我有一只鹅。 | wǒ yǒu yì zhī é. | I’ve got a goose. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by villager, auntie, farmer |  |
+| 鹅是白色的。 | é shì báisè de. | Geese are white. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by farmer, docker, boatman |  |
+| 我要买米。 | wǒ yào mǎi mǐ. | I want to buy rice. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by granny |  |
+| 我要喝茶。 | wǒ yào hē chá. | I want a cup of tea. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by granny, passer-by, traveller |  |
+| 茶很热！ | chá hěn rè! | The tea is hot! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by granny |  |
+| 我要买鞋。 | wǒ yào mǎi xié. | I want to buy some shoes. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by granny |  |
+| 今天人很多。 | jīntiān rén hěn duō. | There are lots of people about today. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by passer-by, traveller |  |
+| 这里有很多人。 | zhèlǐ yǒu hěn duō rén. | There are lots of people here. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by passer-by, traveller |  |
+| 你的鞋很好看！ | nǐ de xié hěn hǎokàn! | Your shoes look great! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by passer-by, traveller, little monkey, monkey |  |
+| 你的帽子很好看！ | nǐ de màozi hěn hǎokàn! | Your hat looks great! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by passer-by, traveller, little monkey, monkey |  |
+| 你的家在哪里？ | nǐ de jiā zài nǎlǐ? | Where’s your home? | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by passer-by, traveller |  |
+| 我要看书。 | wǒ yào kàn shū. | I want to read a book. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by pupil, teacher, stallholder, passer-by |  |
+| 书里有什么？ | shū lǐ yǒu shénme? | What’s in the book? | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by pupil, teacher, stallholder, passer-by |  |
+| 你会写吗？ | nǐ huì xiě ma? | Can you write? | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by pupil, teacher, stallholder, passer-by, little monkey, monkey |  |
+| 我会写我的名字！ | wǒ huì xiě wǒ de míngzi! | I can write my name! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by pupil, teacher, stallholder, passer-by, little monkey, monkey |  |
+| 你说什么？ | nǐ shuō shénme? | What did you say? | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by pupil, teacher, stallholder, passer-by, storyteller, little monkey, monkey |  |
+| 我要听歌。 | wǒ yào tīng gē. | I want to hear a song. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by pupil, teacher, stallholder, passer-by, little monkey, monkey |  |
+| 这是很老的歌。 | zhè shì hěn lǎo de gē. | It’s a very old song. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by storyteller, woodcutter, old monkey |  |
+| 臭豆腐太臭了！ | chòudòufu tài chòu le! | Stinky tofu is far too smelly! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by passer-by |  |
+| 我要吃臭豆腐！ | wǒ yào chī chòudòufu! | I want to eat stinky tofu! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by passer-by |  |
+| 灯笼上有飞蛾。 | dēnglong shàng yǒu fēi'é. | There are moths on the lantern. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by passer-by, monkey |  |
+| 晚上有很多飞蛾。 | wǎnshang yǒu hěn duō fēi'é. | There are lots of moths at night. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by passer-by, monkey |  |
+| 我的斧头很老了。 | wǒ de fǔtou hěn lǎo le. | My axe is very old. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by woodcutter |  |
+| 你有斧头吗？ | nǐ yǒu fǔtou ma? | Have you got an axe? | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by woodcutter, the senior pupil, the immortal’s boy |  |
+| 师父说什么？ | shīfu shuō shénme? | What does the master say? | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by the senior pupil, the immortal’s boy, old monkey |  |
+| 师父有很多药。 | shīfu yǒu hěn duō yào. | The master has lots of medicine. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by the senior pupil, the immortal’s boy, old monkey |  |
+| 你要药吗？ | nǐ yào yào ma? | Do you want some medicine? | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by the senior pupil, the immortal’s boy |  |
+| 我在这里很多年了。 | wǒ zài zhèlǐ hěn duō nián le. | I’ve been here for many years. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by storyteller, the senior pupil, the immortal’s boy, old monkey |  |
+| 一年有春天、夏天、秋天和冬天。 | yī nián yǒu chūntiān, xiàtiān, qiūtiān hé dōngtiān. | A year has spring, summer, autumn and winter. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by a little pupil, a pupil, little monkey |  |
+| 山上有很多松树。 | shān shàng yǒu hěn duō sōngshù. | There are lots of pine trees on the mountain. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by woodcutter, a little pupil, a pupil, little monkey |  |
+| 松树冬天也是绿色的。 | sōngshù dōngtiān yě shì lǜsè de. | Pine trees are green even in winter. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by a little pupil, a pupil, little monkey |  |
+| 夏天很热。 | xiàtiān hěn rè. | Summer is hot. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by a little pupil, a pupil, little monkey |  |
+| 夏天有很多水果。 | xiàtiān yǒu hěn duō shuǐguǒ. | There’s lots of fruit in summer. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by a little pupil, a pupil, hungry monkey, little monkey |  |
+| 秋天有很多叶子。 | qiūtiān yǒu hěn duō yèzi. | There are lots of leaves in autumn. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by a little pupil, a pupil, little monkey |  |
+| 秋天的叶子很好看。 | qiūtiān de yèzi hěn hǎokàn. | The autumn leaves are lovely. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by a little pupil, a pupil, little monkey |  |
+| 冬天有雪。 | dōngtiān yǒu xuě. | There’s snow in winter. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by a little pupil, a pupil, little monkey |  |
+| 雪是白色的。 | xuě shì báisè de. | Snow is white. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by a little pupil, a pupil |  |
+| 我们去做雪人吧！ | wǒmen qù zuò xuěrén ba! | Let’s go and make a snowman! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by a pupil, a little pupil |  |
+| 雪人很大！ | xuěrén hěn dà! | The snowman is big! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by a pupil, a little pupil |  |
+| 很冷！我要火！ | hěn lěng! wǒ yào huǒ! | It’s so cold! I want a fire! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by a pupil, a little pupil, little monkey, monkey |  |
+| 火很热。 | huǒ hěn rè. | The fire is hot. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by a little pupil, a pupil |  |
+| 天上有很多星星。 | tiān shàng yǒu hěn duō xīngxing. | There are lots of stars in the sky. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by a pupil, little monkey |  |
+| 今天的月亮很大。 | jīntiān de yuèliang hěn dà. | The moon is big tonight. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by a pupil, little monkey |  |
+| 晚上有月亮，也有星星。 | wǎnshang yǒu yuèliang, yě yǒu xīngxing. | At night there’s the moon, and the stars too. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by a pupil, little monkey |  |
+| 天上有云。 | tiān shàng yǒu yún. | There are clouds in the sky. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by a pupil, little monkey |  |
+| 云是白色的。 | yún shì báisè de. | Clouds are white. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by a pupil, little monkey |  |
+| 天上有鹤！ | tiān shàng yǒu hè! | There are cranes in the sky! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by a pupil, little monkey |  |
+| 鹤会飞。 | hè huì fēi. | Cranes can fly. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by a pupil, little monkey |  |
+| 鸟会飞。 | niǎo huì fēi. | Birds can fly. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by a pupil, little monkey |  |
+| 我也要飞！ | wǒ yě yào fēi! | I want to fly too! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by a pupil, little monkey |  |
+| 十一，十二，十三！ | shíyī, shí'èr, shísān! | Eleven, twelve, thirteen! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by a pupil, monkey |  |
+| 十四，十五，十六！ | shísì, shíwǔ, shíliù! | Fourteen, fifteen, sixteen! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by a pupil, monkey |  |
+| 十七，十八，十九，二十！ | shíqī, shíbā, shíjiǔ, èrshí! | Seventeen, eighteen, nineteen, twenty! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by a pupil, monkey |  |
+| 二十，十九，十八，十七！ | èrshí, shíjiǔ, shíbā, shíqī! | Twenty, nineteen, eighteen, seventeen! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by a pupil, monkey |  |
+| 十六，十五，十四，十三！ | shíliù, shíwǔ, shísì, shísān! | Sixteen, fifteen, fourteen, thirteen! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by a pupil, monkey |  |
+| 十二，十一，十！ | shí'èr, shíyī, shí! | Twelve, eleven, ten! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by a pupil, monkey |  |
+| 你回来了！我们很快乐！ | nǐ huílai le! wǒmen hěn kuàilè! | You’re back! We’re so happy! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, hungry monkey, little monkey, big monkey, old monkey |  |
+| 你回来了，不要走了！ | nǐ huílai le, bù yào zǒu le! | You’re back: don’t go away again! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, hungry monkey, little monkey, big monkey, old monkey |  |
+| 我不哭了！ | wǒ bù kū le! | I’m not crying any more! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by little monkey, monkey |  |
+| 小猴子不哭。 | xiǎo hóuzi bù kū. | Little monkeys don’t cry. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by little monkey, monkey |  |
+| 妖怪走了！ | yāoguài zǒu le! | The demons have gone! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by little monkey, monkey |  |
+| 我不怕妖怪！ | wǒ bù pà yāoguài! | I’m not scared of demons! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by little monkey, monkey |  |
+| 我不要笼子！ | wǒ bù yào lóngzi! | I don’t want a cage! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by little monkey, monkey |  |
+| 笼子很小。 | lóngzi hěn xiǎo. | The cages were tiny. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by little monkey, monkey |  |
+| 猴子有很多毛。 | hóuzi yǒu hěn duō máo. | Monkeys have lots of fur. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by little monkey, monkey |  |
+| 你的毛很好看。 | nǐ de máo hěn hǎokàn. | Your fur looks lovely. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by little monkey, monkey |  |
+| 你的刀很大！ | nǐ de dāo hěn dà! | Your broadsword is huge! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by little monkey, monkey |  |
+| 我也要刀！ | wǒ yě yào dāo! | I want a broadsword too! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by little monkey, monkey |  |
+| 这是我们的车。 | zhè shì wǒmen de chē. | This is our cart. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by little monkey, monkey |  |
+| 车很大！ | chē hěn dà! | The cart is big! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by little monkey, monkey |  |
+| 钥匙在哪里？ | yàoshi zài nǎlǐ? | Where’s the key? | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by little demon |  |
+| 我有钥匙！ | wǒ yǒu yàoshi! | I’ve got the key! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by little demon |  |
+| 笼子里有猴子。 | lóngzi lǐ yǒu hóuzi. | There are monkeys in the cages. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by little demon |  |
+| 我要学功夫！ | wǒ yào xué gōngfu! | I want to learn kung fu! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by a little pupil, little monkey, monkey |  |
+| 我的孩子回来了！ | wǒ de háizi huílai le! | My child is back! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by little monkey |  |
+| 今天风很大。 | jīntiān fēng hěn dà. | It’s windy today. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by a little pupil, a pupil, monkey, little monkey |  |
+| 我要扫叶子。 | wǒ yào sǎo yèzi. | I’m going to sweep up the leaves. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by a little pupil, monkey |  |
+| 我们有木筏，没有船。 | wǒmen yǒu mùfá, méiyǒu chuán. | We’ve got a raft, but no boat. | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey |  |
+| 我没有钱！ | wǒ méiyǒu qián! | I haven’t got any money! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by child, hungry monkey |  |
+| 我要吃米饭！ | wǒ yào chī mǐfàn! | I want to eat rice! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by granny, hungry monkey |  |
+| 我要吃包子！ | wǒ yào chī bāozi! | I want to eat a steamed bun! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by passer-by, traveller, hungry monkey |  |
+| 人的房子很大吗？ | rén de fángzi hěn dà ma? | Are people’s houses big? | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, old monkey |  |
+| 人有猫和狗吗？ | rén yǒu māo hé gǒu ma? | Do people have cats and dogs? | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, little monkey |  |
 
 ## Questions
 
