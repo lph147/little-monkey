@@ -367,7 +367,7 @@ const LEAP_MS = 450;   // how long a leap takes, when someone stops following yo
 const FLY_MS = 1500;   // how long those flying off together take, one a little after another (the fly step)
 let flyers = null;     // those flying off now: {a, from: their squares, to, t0} (drawFlyers, js/draw.js)
 const STEP_OPTIONS = {quiz:['label'], tour:['ask','label'], carry:['howMany','inHand','each','ask','took'], hit:['with','times'], eat:['note'], sail:['ask','go'], practise:['label','pic'], climb:['pulls','label','pic'], fetch:['asks','right','wrong','wrongNote','listen','done'], spy:['things','rounds','listen','found','wrong','done','ask','going','stopped'], call:['by','things','listen','hop','right','done'], isItHere:['things'], stall:['customers'], guessMe:['label'], turnInto:['label','ms','word','keep'], coins:['note'], pay:['note'], goTo:['at','facing'], say:['teach','hint','showTasks','ok','by'], newWord:['note','met'], leap:['from','to'], fly:['to'], card:['note'], give:['note'], battle:['win','out','meet','boss','back','lost','retry'], bag:['note'], shells:['note'], match:['stop','notYet','words'], reply:['about','pic'],
-  change:['at'], collect:['for','count','note','each','full','quiet'], leadTo:['you'], hold:['for'], lesson:['by'], grab:['label','missed'], follow:['park'], walk:['from','to','ms','stomp'], sleep:['room'], sell:['first'], decorate:['by', 'line']};   // extra settings a step can have
+  change:['at'], collect:['for','count','note','each','full','quiet'], leadTo:['you'], hold:['for'], lesson:['by'], grab:['label','missed'], follow:['park'], walk:['from','to','ms','stomp','into'], sleep:['room'], sell:['first'], decorate:['by', 'line']};   // extra settings a step can have
 const COUNTING = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];   // counting aloud as you collect things (the collect step), and in number lessons
 const COUNT_GAME = 3;   // counting questions in a counting game (the countGame step)
 const COUNT_MS = 900;   // a count said as each one's done, one after another (the carry step's each): how long it has, at least, before the next begins
@@ -861,7 +861,8 @@ const STEPS = {   // what each step in the content's do-lists does; who is the c
   // towards you (decided 7 November 2026, after playing it: he just appeared, off the screen): from a square (from: where
   // they come out, if not where they are, such as his cave's mouth), to another (to: [x, y], or 'you': the nearest square
   // beside you, then they turn to face you, and you them), each step so long (ms), each a heavy footstep that shakes the
-  // ground (stomp). They stay there (parkAt), for a move that says parked, such as while you fight him.
+  // ground (stomp). They stay there (parkAt), for a move that says parked, such as while you fight him. Or into a doorway
+  // (into), as the immortal's boy goes back in.
   async walk(s){
     placeCharacters();
     const n = NPCS.find(c => c.id === s.walk);
@@ -875,6 +876,7 @@ const STEPS = {   // what each step in the content's do-lists does; who is the c
       if (s.stomp){ await sleep(ms * .55); SFX.bump(); shakeT = performance.now() - 420; await sleep(ms * .45); }   // (as its foot comes down)
       else await sleep(ms);
     }
+    if (s.into){ const [x, y] = s.into; n.mv = {fx:n.x, fy:n.y, t0:performance.now(), dur:ms}; n.dir = dirOf(x - n.x, y - n.y); n.parity = (n.parity || 0) ^ 1; n.x = x; n.y = y; await sleep(ms); }   // (into: one step more, into a square you can't walk into, such as a doorway, before the story takes them off the map)
     n.mv = null;
     if (s.to === 'you'){ n.dir = dirOf(pl.x - n.x, pl.y - n.y); pl.dir = OPP[n.dir]; pl.turnT = performance.now(); S.pos = {...S.pos, dir:pl.dir}; save(); }
     parkAt(n);
@@ -1507,13 +1509,17 @@ const smallTalkFor = n => (AREA.smallTalk || []).find(t => (PEOPLE.has(n.id) || 
 const chatOk = k => { const l = AREA.lines[k]; return !!l && l.zh.split(' ').every(w => !WORDS[w] || lvl(w) >= 1); };
 const chatterFor = n => [...new Set((AREA.chatter || []).filter(c => c.who.includes(n.id) && (!c.if || matches(c.if))).flatMap(c => c.say))].filter(chatOk);
 const chatFrom = {};   // character id → the part their chatter goes round after
+// The weather's line for someone (smallTalk's say, or one of its also: each person their own, always the same one, so
+// a place's people don't all say the same thing; decided 16 December 2026, after playing it).
+const smallTalkLine = (n, t) => { const ks = [t.say, ...(t.also || [])].filter(chatOk); return ks.length ? ks[[...n.id].reduce((a, c) => a + c.charCodeAt(0), 0) % ks.length] : t.say; };
 const talkPart = n => {
   const p = (AREA.talk[n.id] || []).find(p => !p.if || matches(p.if)), quiet = p && p.do.every(s => CHAT_STEPS.includes(stepKind(s)) && !s.teach), st = quiet && !p.if && smallTalkFor(n);
-  if (st) return {do:[{say:st.say}, ...(st.reply ? [{reply:st.reply}] : [])]};
+  const first = st ? {do:[{say:smallTalkLine(n, st)}, ...(st.reply ? [{reply:st.reply}] : [])]} : p;   // (the weather in place of what they'd say anyway, while there's some)
   const more = quiet && !(AREA.bubbles[n.id] || []).find(b => matches(b.if)) ? chatterFor(n) : [];
-  if (!more.length) return p;
-  if (chatFrom[n.id] !== p){ chatFrom[n.id] = p; chatTurn[n.id] = -1; }   // (what they say anyway first, whenever it changes)
-  return {do:[{chat:[...(p.do.length === 1 && p.do[0].chat ? p.do[0].chat : [p.do]), ...more]}]};   // (what they'd say anyway, its steps, then the chatter)
+  if (!more.length) return first;
+  const key = st ? 'weather:' + first.do[0].say : p;
+  if (chatFrom[n.id] !== key){ chatFrom[n.id] = key; chatTurn[n.id] = -1; }   // (what they say anyway first, whenever it changes, such as rain starting)
+  return {do:[{chat:[...(first.do.length === 1 && first.do[0].chat ? first.do[0].chat : [first.do]), ...more]}]};   // (what they'd say anyway, or the weather, then the chatter)
 };
 // How many more questions you need to answer before a character gives you another new word (the area's wordGap: so many
 // after the last new word you caught, anywhere; here().wordTurn, when you caught it). A talk part that teaches one says

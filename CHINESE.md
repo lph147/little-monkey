@@ -135,6 +135,11 @@ shown where the word list has them.
 | 我是山羊，我会跳！ | wǒ shì shānyáng, wǒ huì tiào! | I’m a goat. I can jump! |  |  |
 | 我是松鼠，我吃松子。 | wǒ shì sōngshǔ, wǒ chī sōngzǐ. | I’m a squirrel. I eat pine nuts. |  |  |
 | 我是蜂王。 | wǒ shì fēngwáng. | I’m the queen bee. |  |  |
+| 下雨了，我要回家！ | xià yǔ le, wǒ yào huíjiā! | It’s raining, I’m going home! |  |  |
+| 花和草在喝水。 | huā hé cǎo zài hē shuǐ. | The flowers and the grass are having a drink. |  |  |
+| 下雨了！去树下面吧！ | xià yǔ le! qù shù xiàmiàn ba! | It’s raining! Let’s go under the trees! |  |  |
+| 下雨了，很冷。 | xià yǔ le, hěn lěng. | It’s raining, and it’s cold. |  |  |
+| 雨太大了，我要回家！ | yǔ tài dà le, wǒ yào huíjiā! | The rain’s too heavy, I’m going home! |  |  |
 | 我要两个碗！ | wǒ yào liǎng gè wǎn! | I want two bowls! |  |  |
 | 我要三个碗！ | wǒ yào sān gè wǎn! | I want three bowls! |  |  |
 | 我要四个碗！ | wǒ yào sì gè wǎn! | I want four bowls! |  |  |
@@ -1053,6 +1058,11 @@ Once you know 大 and 小, a wild creature can be a big one or a little one: its
 | 我也要刀！ | wǒ yě yào dāo! | I want a broadsword too! |  |  |
 | 这是我们的车。 | zhè shì wǒmen de chē. | This is our cart. |  |  |
 | 车很大！ | chē hěn dà! | The cart is big! |  |  |
+| 下雨了，我要回家！ | xià yǔ le, wǒ yào huíjiā! | It’s raining, I’m going home! |  |  |
+| 花和草在喝水。 | huā hé cǎo zài hē shuǐ. | The flowers and the grass are having a drink. |  |  |
+| 下雨了！去树下面吧！ | xià yǔ le! qù shù xiàmiàn ba! | It’s raining! Let’s go under the trees! |  |  |
+| 下雨了，很冷。 | xià yǔ le, hěn lěng. | It’s raining, and it’s cold. |  |  |
+| 雨太大了，我要回家！ | yǔ tài dà le, wǒ yào huíjiā! | The rain’s too heavy, I’m going home! |  |  |
 | 我要两个碗！ | wǒ yào liǎng gè wǎn! | I want two bowls! |  |  |
 | 我要三个碗！ | wǒ yào sān gè wǎn! | I want three bowls! |  |  |
 | 我要四个碗！ | wǒ yào sì gè wǎn! | I want four bowls! |  |  |
@@ -1889,6 +1899,11 @@ Once you know 大 and 小, a wild creature can be a big one or a little one: its
 | 二十，十九，十八，十七！ | èrshí, shíjiǔ, shíbā, shíqī! | Twenty, nineteen, eighteen, seventeen! |  |  |
 | 十六，十五，十四，十三！ | shíliù, shíwǔ, shísì, shísān! | Sixteen, fifteen, fourteen, thirteen! |  |  |
 | 十二，十一，十！ | shí'èr, shíyī, shí! | Twelve, eleven, ten! |  |  |
+| 下雨了，我要回家！ | xià yǔ le, wǒ yào huíjiā! | It’s raining, I’m going home! |  |  |
+| 花和草在喝水。 | huā hé cǎo zài hē shuǐ. | The flowers and the grass are having a drink. |  |  |
+| 下雨了！去树下面吧！ | xià yǔ le! qù shù xiàmiàn ba! | It’s raining! Let’s go under the trees! |  |  |
+| 下雨了，很冷。 | xià yǔ le, hěn lěng. | It’s raining, and it’s cold. |  |  |
+| 雨太大了，我要回家！ | yǔ tài dà le, wǒ yào huíjiā! | The rain’s too heavy, I’m going home! |  |  |
 | 我要两个碗！ | wǒ yào liǎng gè wǎn! | I want two bowls! |  |  |
 | 我要三个碗！ | wǒ yào sān gè wǎn! | I want three bowls! |  |  |
 | 我要四个碗！ | wǒ yào sì gè wǎn! | I want four bowls! |  |  |
@@ -3072,6 +3087,11 @@ Sentences that haven't been checked yet: new ones waiting to go into the game, a
 | 我要吃包子！ | wǒ yào chī bāozi! | I want to eat a steamed bun! | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by passer-by, traveller, hungry monkey |  |
 | 人的房子很大吗？ | rén de fángzi hěn dà ma? | Are people’s houses big? | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, old monkey |  |
 | 人有猫和狗吗？ | rén yǒu māo hé gǒu ma? | Do people have cats and dogs? | New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by monkey, little monkey |  |
+| 下雨了，我要回家！ | xià yǔ le, wǒ yào huíjiā! | It’s raining, I’m going home! | New on 16 December 2026 (in the game): said while it rains, by someone with nothing new for you (each their own rain line, in turn with their everyday lines) |  |
+| 花和草在喝水。 | huā hé cǎo zài hē shuǐ. | The flowers and the grass are having a drink. | New on 16 December 2026 (in the game): said while it rains, by someone with nothing new for you (each their own rain line, in turn with their everyday lines) |  |
+| 下雨了！去树下面吧！ | xià yǔ le! qù shù xiàmiàn ba! | It’s raining! Let’s go under the trees! | New on 16 December 2026 (in the game): said while it rains, by someone with nothing new for you (each their own rain line, in turn with their everyday lines) |  |
+| 下雨了，很冷。 | xià yǔ le, hěn lěng. | It’s raining, and it’s cold. | New on 16 December 2026 (in the game): said while it rains, by someone with nothing new for you (each their own rain line, in turn with their everyday lines) |  |
+| 雨太大了，我要回家！ | yǔ tài dà le, wǒ yào huíjiā! | The rain’s too heavy, I’m going home! | New on 16 December 2026 (in the game): said while it rains, by someone with nothing new for you (each their own rain line, in turn with their everyday lines) |  |
 
 ## Questions
 

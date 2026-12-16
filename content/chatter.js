@@ -235,8 +235,18 @@ const CHATTER = {
   airRice: {zh:'我 要 吃 米饭 ！', en:'I want to eat rice!'},
   airBuns: {zh:'我 要 吃 包子 ！', en:'I want to eat a steamed bun!'},
   airPeopleHouses: {zh:'人 的 房子 很 大 吗 ？', en:'Are people’s houses big?'},
-  airPeoplePets: {zh:'人 有 猫 和 狗 吗 ？', en:'Do people have cats and dogs?'}
+  airPeoplePets: {zh:'人 有 猫 和 狗 吗 ？', en:'Do people have cats and dogs?'},
+  // While it rains (the areas' smallTalk: each person or monkey says one of them, its own, js/world.js)
+  airRainHome: {zh:'下 雨 了 ， 我 要 回家 ！', en:'It’s raining, I’m going home!'},
+  airRainDrink: {zh:'花 和 草 在 喝 水 。', en:'The flowers and the grass are having a drink.'},
+  airRainTree: {zh:'下 雨 了 ！ 去 树 下面 吧 ！', en:'It’s raining! Let’s go under the trees!'},
+  airRainCold: {zh:'下 雨 了 ， 很 冷 。', en:'It’s raining, and it’s cold.'},
+  airRainHeavyHome: {zh:'雨 太 大 了 ， 我 要 回家 ！', en:'The rain’s too heavy, I’m going home!'}
 };
+// What else people say while it rains, besides the area's own 下雨了！ and 雨太大了！ (decided 16 December 2026, after
+// playing it: everyone in the teacher's cave said 下雨了！ and nothing else): light rain and heavy rain.
+const RAIN_TALK = {light:['airRainHome', 'airRainDrink', 'airRainTree', 'airRainCold'], heavy:['airRainHeavyHome', 'airRainTree']};
+const rainLines = () => chatterLines([{say:[...RAIN_TALK.light, ...RAIN_TALK.heavy]}]);
 // The lines an area's chatter says, for its lines.
 const chatterLines = groups => Object.fromEntries([...new Set(groups.flatMap(g => g.say))].map(k => [k, CHATTER[k]]));
 // The lines by what they're about, to share out.

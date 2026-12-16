@@ -315,8 +315,10 @@ const DRAFTS = [
   const who = {};
   for (const a of get('AREAS.map(A => (A.chatter || []).map(c => ({say: c.say, who: c.who.map(id => (ch => ch && ch.name ? ch.name.en : ch && WORD_BANK[ch.look] ? WORD_BANK[ch.look].en : id)(A.characters.find(ch => ch.id === id)))})))'))
     for (const c of a) for (const k of c.say) for (const n of c.who) (who[k] = who[k] || new Set()).add(n);
+  const rain = new Set(get('[...RAIN_TALK.light, ...RAIN_TALK.heavy]'));
   for (const [k, l] of Object.entries(get('CHATTER')))
-    DRAFTS.push({zh: l.zh, en: l.en, where: `New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by ${[...who[k]].map(n => n.toLowerCase()).join(', ')}`});
+    DRAFTS.push({zh: l.zh, en: l.en, where: rain.has(k) ? 'New on 16 December 2026 (in the game): said while it rains, by someone with nothing new for you (each their own rain line, in turn with their everyday lines)'
+      : `New on 15 December 2026 (in the game), words in the air: an everyday line, said now and then by ${[...who[k]].map(n => n.toLowerCase()).join(', ')}`});
 }
 
 // Chapter 1, written but not built yet (the script was agreed on 17 October 2026). Its words aren't in the

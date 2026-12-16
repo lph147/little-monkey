@@ -54,7 +54,7 @@ test('the human world can be played from sailing in to the end of Area 2', async
   }
   const plan = {buy: null, count: 1};   // what to buy in the next shop; how many to pick up
   function answer(){   // do what a player would on the card that's open
-    if (talking()){ run('pressA()'); return; }
+    if (talking()){ run("if (talkBox.querySelector('.turnhint')) talkMove(pl.dir === 'up' ? 'down' : 'up')"); run('pressA()'); return; }   // (asked to turn, a player turns first: js/cards.js)
     const order = get('stallNow');   // (minding the stall: as many as the customer asked for)
     if (sheet.querySelector('.howmany')){ sheet.querySelector(`.opt[data-i="${(order ? order.n : plan.count || 1) - 1}"]`).click(); return; }   // how many to pick up: as many as they asked for
     const opts = sheet.querySelectorAll('.opt').filter(o => !o.hidden && !o.disabled);

@@ -149,7 +149,8 @@ const on = (sel, fn) => { const el = sheet.querySelector(sel); if (el) el.onclic
 const more = $('#more');
 let cardsOpened = 0, moreAt = '';   // (moreAt: the card, and its size, that ▼ More was last placed for)
 function moreCue(){
-  const left = modal.hidden ? 0 : (sheet.scrollHeight || 0) - (sheet.clientHeight || 0) - (sheet.scrollTop || 0);
+  const over = modal.hidden ? 0 : (sheet.scrollHeight || 0) - (sheet.clientHeight || 0), left = over - (sheet.scrollTop || 0);
+  if (sheet.classList && sheet.classList.contains('scrolls') !== over > 4) sheet.classList.toggle('scrolls', over > 4);   // (its row of buttons a strip of paper only if it scrolls: css/game.css)
   if (left <= 4){ if (!more.hidden) more.hidden = true; return; }
   if (more.hidden) more.hidden = false;
   const bar = [...sheet.children].find(c => c.classList && c.classList.contains('actions'));
@@ -283,13 +284,17 @@ function sayLine(who, line, opts){
     q('[data-a=say]').onclick = () => { finishTyping(); say(text, null, id); };
     const en = q('[data-a=en]');
     if (en) en.onclick = () => { finishTyping(); q('.sentence-en').hidden = false; en.remove(); };
-    const next = () => { if (tipStep()) return; stopTyping(); talkNext = null; talkMove = null; SFX.blip(); closeTalk(); res(); };   // (A, B or ▼ with a tip showing that has a next tip: that tip first)
+    let turned = false;   // (asked to turn: A does nothing till you have, the hint giving a little shake, so pressing A through the conversation never answers it for you; decided 16 December 2026, after playing it)
+    const next = () => {
+      if (opts.turn && !turned){ const h = q('.turnhint'); if (h){ h.classList.remove('nudge'); void h.offsetWidth; h.classList.add('nudge'); } SFX.bump(); return; }
+      if (tipStep()) return; stopTyping(); talkNext = null; talkMove = null; SFX.blip(); closeTalk(); res();
+    };   // (A, B or ▼ with a tip showing that has a next tip: that tip first)
     q('[data-a=ok]').onclick = next;
     talkNext = next;
     // turn: what to do, as you turn to face the way they say with the D-pad (its arrows: you turn on the spot, as with
     // a tap), and press A once you're facing it, such as the master's classes on 北边 and 南边 (the face step, js/year.js)
     // a little picture of you in the box turns with you, as the box may be over you on the map
-    if (opts.turn) talkMove = d => { if (!DV[d] || pl.dir === d) return; pl.dir = d; S.pos.dir = d; pl.turnT = performance.now(); SFX.turn(); const me = q('.turnme'); if (me) me.src = youFacing(); };
+    if (opts.turn) talkMove = d => { if (!DV[d] || pl.dir === d) return; turned = true; pl.dir = d; S.pos.dir = d; pl.turnT = performance.now(); SFX.turn(); const me = q('.turnme'); if (me) me.src = youFacing(); };
   });
 }
 // You, facing the way you face now, as a picture for the speech box (the face step's question: js/year.js).

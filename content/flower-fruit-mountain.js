@@ -325,7 +325,7 @@ const FLOWER_FRUIT_MOUNTAIN = {
     sleep:[{who:'monkeys', place:'cave', at:[[3, 1, 'bed'], [5, 1, 'bed'], [10, 1, 'bed'], [12, 1, 'bed'],
       [1, 4, 'right'], [14, 4, 'left'], [2, 8, 'right'], [13, 8, 'left'], [1, 11, 'right'], [14, 11, 'left'], [3, 10, 'right'], [12, 10, 'left'], [10, 12, 'left'], [4, 12, 'right']]}]},
   // What a monkey with nothing new to say says instead, while it's raining (as people's small talk in the human world).
-  smallTalk: [{if:{raining:'heavy'}, monkeys:true, say:'rainTooHeavy'}, {if:{raining:true}, monkeys:true, say:'raining'}],
+  smallTalk: [{if:{raining:'heavy'}, monkeys:true, say:'rainTooHeavy', also:RAIN_TALK.heavy}, {if:{raining:true}, monkeys:true, say:'raining', also:RAIN_TALK.light}],
   // Words in the air: everyday lines, said in turn by someone with nothing new for you (js/world.js, content/chatter.js).
   chatter: FFM_CHATTER,
   // The map (地图, js/map.js; decided 31 October 2026, from mockups): MAP opens it once you have it (has): in chapter 1, when
@@ -3094,7 +3094,7 @@ const FLOWER_FRUIT_MOUNTAIN = {
 
   // What the characters say. The English shows under a sentence the first time you see it.
   lines: {
-    ...chatterLines(FFM_CHATTER),   // (words in the air: content/chatter.js)
+    ...chatterLines(FFM_CHATTER), ...rainLines(),   // (words in the air: content/chatter.js)
     jobBowls2: {zh:'我 要 两 个 碗 ！', en:'I want two bowls!'},
     jobBowls3: {zh:'我 要 三 个 碗 ！', en:'I want three bowls!'},
     jobBowls4: {zh:'我 要 四 个 碗 ！', en:'I want four bowls!'},

@@ -520,8 +520,8 @@ const ACROSS_THE_SEA = {
   // Words in the air: everyday lines, said in turn by someone with nothing new for you (js/world.js, content/chatter.js).
   chatter: ATS_CHATTER,
   smallTalk: [
-    {if:{raining:'heavy'}, monkeys:true, say:'rainTooHeavy'},   // (rain, now and then, light or heavy, and night, as the day goes round:
-    {if:{raining:true}, monkeys:true, say:'raining'},           // js/daynight.js; the troop too, at home)
+    {if:{raining:'heavy'}, monkeys:true, say:'rainTooHeavy', also:RAIN_TALK.heavy},   // (rain, now and then, light or heavy, and night, as the day goes round:
+    {if:{raining:true}, monkeys:true, say:'raining', also:RAIN_TALK.light},           // js/daynight.js; the troop too, at home)
     {if:{night:true}, say:'goodEvening'},
     {if:{chapter:1, grown:0, season:0, place:'cave'}, say:'springHere'},
     {if:{chapter:1, grown:0, season:1}, say:'hotToday'},
@@ -1047,8 +1047,8 @@ const ACROSS_THE_SEA = {
     {if:{season:3, newYear:1, evening:0, grown:0}, do:[{set:{evening:1}}, {sound:'chime'},
       {message:'The last night of the year. Time for bed!'}]},
     // at the cave's door: the stone doors rumble open, and a boy comes out (the immortal's pupil)
-    {if:{place:'pillars', door:0, around:[15, 6, 'pillars', 2]}, do:[{set:{door:1}}, {sound:'rumble'},
-      {message:'With a deep rumble, the stone doors swing open. A boy comes out!'}, {talkTo:'doorBoy'}]},
+    {if:{place:'pillars', door:0, around:[15, 6, 'pillars', 2]}, do:[{sound:'rumble'}, {set:{door:1}}, {walk:'doorBoy', from:[15, 5], to:[15, 6], ms:420},
+      {message:'With a deep rumble, the stone doors swing open. A boy comes out!'}, {talkTo:'doorBoy'}]},   // (out of the doorway, decided 16 December 2026, after playing it: he just appeared)
     // years go by in the town, once you know its words: you live among people, learning to talk like them, but nobody is
     // looking for the immortals (a match game of the town's and the village's words)
     // chapter 2: a game saved at the end of chapter 1, before chapter 2 was built (the master had sent you home): it begins now
@@ -2225,7 +2225,7 @@ const ACROSS_THE_SEA = {
   ],
 
   lines: {
-    ...chatterLines(ATS_CHATTER),   // (words in the air: content/chatter.js)
+    ...chatterLines(ATS_CHATTER), ...rainLines(),   // (words in the air: content/chatter.js)
     jobBowls2: {zh:'我 要 两 个 碗 ！', en:'I want two bowls!'},
     jobBowls3: {zh:'我 要 三 个 碗 ！', en:'I want three bowls!'},
     jobBowls4: {zh:'我 要 四 个 碗 ！', en:'I want four bowls!'},
@@ -2632,7 +2632,7 @@ const ACROSS_THE_SEA = {
     // the boy at the cave's door: who are you? (you're dressed as a person, but…) The master is waiting for you
     doorBoy: [
       {if:{door:1}, do:[{say:'whoAreYou'}, {gap:{sentence:'我 是 猴子', en:'I’m a monkey.', word:'猴子', others:['人', '鸟'], pic:'猴子'}},
-        {say:'masterWaits'}, {set:{door:2}}, {message:'The boy goes back in through the open doors. Follow him: face the doors, and press A.'}]},
+        {say:'masterWaits'}, {walk:'doorBoy', into:[15, 5], ms:420}, {set:{door:2}}, {message:'The boy goes back in through the open doors. Follow him: face the doors, and press A.'}]},   // (in through the doorway as you watch)
       {do:[{say:'masterWaits'}]}
     ],
     // the master: who he is (师父), your name (名字); the chores first; his lecture, and seven years; his riddle (头); at

@@ -14,15 +14,28 @@ const ONES = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'n
 // loose beside it (as the word pictures of 十一 to 二十 have them, tools/draw-pictures.js). n: how many; untied: the
 // first ten still loose (being tied: k, how far, 0 to 1, the string going round last).
 const STICKS = {wood:'#C8955A', light:'#E2B47A', end:'#8A5A2B', ink:'#3A2614', string:'#D83A3A', knot:'#9A1F1F', H:20};
+// The loose sticks go in fives, as tally marks do: four standing and the fifth across them, a gate (decided 16 December
+// 2026, after playing it: eight or nine in a row were hard to count), each gate GATE pixels on from the last.
+const GATE = 24;
 function sticksCanvas(n, {untied = false, k = 1} = {}){
   const bundles = untied ? 0 : Math.floor(n / 10), loose = n - bundles * 10, H = STICKS.H;
-  const W = Math.max(4, 2 + bundles * 14 + loose * 5);
+  const gates = Math.floor(loose / 5), rest = loose % 5;
+  const W = Math.max(4, 2 + bundles * 14 + gates * GATE + rest * 5 - (gates && !rest ? GATE - 21 : 0));
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const g = c.getContext('2d');
   let x = 1;
   for (let i = 0; i < bundles; i++){ bundleAt(g, x, 1, H - 2, i === bundles - 1 ? k : 1); x += 14; }
-  for (let i = 0; i < loose; i++) stickAt(g, x + i * 5, 1, H - 2);   // (a gap between each, so you can count them)
+  for (let i = 0; i < loose; i++){
+    const gx = x + 1 + Math.floor(i / 5) * GATE, j = i % 5;
+    if (j < 4) stickAt(g, gx + j * 5, 1, H - 2);   // (a gap between each, so you can count them)
+    else crossAt(g, gx - 1, gx + 16, 2, H - 4);   // the fifth, across the four
+  }
   return c;
+}
+function crossAt(g, xa, xb, y, h){   // a loose stick lying across others, from the bottom left (xa) to the top right (xb)
+  const at = r => Math.round(xa + (xb - xa) * (h - 1 - r) / (h - 1));
+  for (let r = -1; r <= h; r++) R(g, at(Math.max(0, Math.min(h - 1, r))) - 1, y + r, 4, 1, STICKS.ink);
+  for (let r = 0; r < h; r++){ const cx = at(r), end = r === 0 || r === h - 1; R(g, cx, y + r, 2, 1, end ? STICKS.end : STICKS.wood); if (!end) R(g, cx, y + r, 1, 1, STICKS.light); }
 }
 function stickAt(g, x, y, h){   // a loose stick, two pixels wide, outlined, its ends darker
   R(g, x, y, 4, h, STICKS.ink);

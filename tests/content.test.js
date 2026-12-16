@@ -501,7 +501,7 @@ test('every line is said somewhere', () => {
     ...(AREA.hideSeek ? [AREA.hideSeek.count, AREA.hideSeek.coming, AREA.hideSeek.found, ...AREA.hideSeek.spots.map(p => p.say)] : []),
     ...AREA.characters.filter(c => c.calls).map(c => c.calls), ...AREA.characters.filter(c => c.nightCalls).map(c => c.nightCalls),   // (calling out what they sell as you walk past, and at night: callOut, js/world.js)
     ...allSteps().filter(([, s]) => s.recap || s.face).flatMap(([, s]) => [s.count, s.line, ...Object.values(s.lines || {})].filter(Boolean)),   // (the master's classes: js/year.js)
-    ...(AREA.smallTalk || []).map(t => t.say),   // (what people say about the weather, js/world.js)
+    ...(AREA.smallTalk || []).flatMap(t => [t.say, ...(t.also || [])]),   // (what people say about the weather, js/world.js)
     ...(AREA.animalsPlay ? [AREA.animalsPlay.say] : []),   // (what an animal says as it comes out to play: wildAppears, js/world.js)
     ...Object.values(AREA.races || {}).flatMap(r => [r.start, r.end].filter(Boolean)),
     ...allSteps().filter(([, s]) => s.countTens).flatMap(([, s]) => s.countTens),   // (counting by tens: each ten said, js/sea.js)

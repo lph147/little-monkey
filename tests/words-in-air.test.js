@@ -28,7 +28,8 @@ test('every everyday line is said by someone, in an area where they are', () => 
   const g = loadGame();
   const all = get(g, 'Object.keys(CHATTER)'), used = new Set();
   for (const n of get(g, 'AREAS.map(a => a.number)')){
-    const {chatter, ids, lines} = get(g, `(A => ({chatter: A.chatter, ids: A.characters.map(c => c.id), lines: A.lines}))(AREAS[${n - 1}])`);
+    const {chatter, ids, lines, rain} = get(g, `(A => ({chatter: A.chatter, ids: A.characters.map(c => c.id), lines: A.lines, rain: (A.smallTalk || []).flatMap(t => t.also || [])}))(AREAS[${n - 1}])`);
+    for (const k of rain){ assert.ok(lines[k], `Area ${n}'s lines need ${k}`); used.add(k); }   // (said while it rains: the areas' smallTalk)
     for (const c of chatter){
       for (const id of c.who) assert.ok(ids.includes(id), `Area ${n}'s chatter: there's no ${id} there`);
       for (const k of c.say){ assert.ok(lines[k], `Area ${n}'s lines need ${k}`); used.add(k); }
@@ -86,4 +87,16 @@ test('the troop at home in a later area says the earlier areas’ everyday lines
   const lines = get(g, "(talkPart({id:'troopA'}).do[0].chat || []).filter(k => typeof k === 'string')");
   assert.ok(lines.includes('airBanana'), 'Flower Fruit Mountain’s');
   assert.ok(lines.includes('airSweepLeaves'), 'and the human world’s 扫');
+});
+
+test('while it rains, the weather is one of their lines in turn, not all they say, and people don’t all say the same', async () => {
+  const g = game(START('a1p8.json'));
+  g.run("enterPlace('homeGround'); S.clock.n = 0; S.clock.t = RAIN_AT(0) * DAY_MS + RAIN_MS / 2; for (const w of ['雨', '回家', '冷', '花', '草', '喝', '水', '树']) if (WORDS[w]) S.w[w] = {lv: 2, ok: 2}");
+  assert.equal(g.run('rainingHere()'), true);
+  const rain = get(g, "['raining', ...RAIN_TALK.light].map(k => L[k].t.join(''))");
+  const first = await talk(g, 'troop3'), second = await talk(g, 'troop3');
+  assert.ok(rain.includes(first[0]), `the rain first: ${first[0]}`);
+  assert.ok(!rain.includes(second[0]), `then their everyday lines: ${second[0]}`);
+  const said = get(g, "ALL_NPCS.filter(n => isMonkey(CHARACTER.get(n.id) || {})).map(n => smallTalkFor(n) && smallTalkLine(n, smallTalkFor(n))).filter(Boolean)");
+  assert.ok(new Set(said).size > 1, `different monkeys, different rain lines: ${[...new Set(said)]}`);
 });

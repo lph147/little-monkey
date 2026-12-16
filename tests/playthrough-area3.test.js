@@ -47,7 +47,7 @@ test('the Eastern Sea can be played from the dive to the end of Area 3', async (
     throw new Error('the game kept setting timers');
   }
   function answer(){   // do what a player would on the card that's open
-    if (talking()){ run('pressA()'); return; }
+    if (talking()){ run("if (talkBox.querySelector('.turnhint')) talkMove(pl.dir === 'up' ? 'down' : 'up')"); run('pressA()'); return; }   // (asked to turn, a player turns first: js/cards.js)
     if (sheet.querySelector('.tells')){   // telling your staff what to do: the right thing
       const right = get('AREA.telling[__tellId].right');
       sheet.querySelectorAll('.tells .opt').find(b => b.querySelector('.hz').textContent === right).click(); return;

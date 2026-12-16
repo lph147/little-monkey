@@ -44,7 +44,7 @@ test('Flower Fruit Mountain can be played from start to finish', async () => {
 
   const plan = {buy: null, eat: false};   // what to choose in the shop, and whether to eat an apple
   function answer(){   // do what a player would on the card that's open
-    if (talking()){ run('pressA()'); return; }   // a line in the speech box: A moves on
+    if (talking()){ run("if (talkBox.querySelector('.turnhint')) talkMove(pl.dir === 'up' ? 'down' : 'up')"); run('pressA()'); return; }   // (asked to turn, a player turns first: js/cards.js)   // a line in the speech box: A moves on
     const opts = sheet.querySelectorAll('.opt').filter(o => !o.hidden && !o.disabled);
     if (opts.length){
       const eat = sheet.querySelector('[data-a=eat]');

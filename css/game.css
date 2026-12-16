@@ -403,7 +403,8 @@ rt.hid{visibility:hidden}
 .oldscroll .card .c{height:40px;transition:filter .7s,opacity .7s}
 .oldscroll .card .pix{width:36px;height:36px}
 .oldscroll .card .hz{min-height:1.25em;opacity:0;transition:opacity .5s}
-.oldscroll .card.shine .hz{opacity:1}
+.oldscroll .card.shine .hz,.sealpage .card .hz{opacity:1}
+.sealpage .card .hz{white-space:nowrap;font-size:1.15rem}   /* (on a page being sealed, a word with no picture shows its characters: decided 16 December 2026, after playing it, the asking questions page looked empty) */
 .oldscroll .card.shine{animation:comeback .8s ease-out}
 @keyframes comeback{40%{transform:scale(1.2)}}
 .seal.stamp{position:absolute;right:8px;bottom:6px;width:2.1em;height:2.1em;font-size:1.6rem;animation:stamp .45s .35s both cubic-bezier(.3,1.6,.5,1)}
@@ -1533,6 +1534,8 @@ rt.hid{visibility:hidden}
 .counton .py{font-size:1.1rem}
 .counton .note{margin:.1rem 0 0;text-align:center}
 .talk .turnhint{grid-column:1 / -1;margin:.1rem 0 0;font-size:.85rem;color:var(--muted);display:flex;align-items:center;gap:.5rem}
+.talk .turnhint.nudge{animation:nudge .45s ease-out;color:var(--ink);font-weight:700}   /* (A before you've turned) */
+@keyframes nudge{0%,100%{translate:0}20%{translate:-5px}40%{translate:5px}60%{translate:-3px}80%{translate:3px}}
 .talk .turnhint .turnme{width:2.4rem;height:2.4rem;flex:none;image-rendering:pixelated;background:var(--bg);border:1px solid var(--line);border-radius:.4rem;padding:.15rem}   /* you, turning as you do */
 .scene.courtyard,.sheet:has(> .scene) > .scene.courtyard{background:var(--backdrop-courtyard) center / cover;image-rendering:pixelated;image-rendering:crisp-edges}   /* the immortal's courtyard, for sparring (js/year.js) */
 .scene.courtyardSnow,.sheet:has(> .scene) > .scene.courtyardSnow{background:var(--backdrop-courtyardSnow) center / cover;image-rendering:pixelated;image-rendering:crisp-edges}   /* and under snow */
@@ -1650,6 +1653,11 @@ button.tipsrow{cursor:pointer}
   --who:#8E5E00; --where:#2F6497; --plate:#A9822F;
   color:var(--ink); color-scheme:light;
 }
+/* The row of buttons along a card's bottom stays there as the card scrolls (.sheet>.actions), so it hides what's under it
+   with a strip of paper; a card that doesn't scroll (moreCue in js/cards.js, .scrolls) has none, and the card's own paper
+   shows right down to its edge (decided 16 December 2026, after playing it: the strip was a different, flat colour). */
+.sheet:not(.scrolls)>.actions{background:none;box-shadow:none}
+.sheet.scrolls>.actions{background:var(--grain,none) 0 0/128px 128px,linear-gradient(#E9D3A2,#DCC28C)}
 .sheet,.talk,.saybox{
   border-color:#4A3219;
   background:radial-gradient(circle at 9% 14%,rgba(150,100,40,.20) 0 14px,transparent 46px),

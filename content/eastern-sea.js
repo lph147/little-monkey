@@ -358,7 +358,7 @@ const EASTERN_SEA = {
   pastAnimals: {chapter:1, not:['seaTurtle']},   // (the sea turtle is under the sea with you: decided 16 November 2026, after the owner's review, as it was on the shore at home too)
   running: {knows:'跑'},
   // While it rains at home, the troop talks about the rain (as on Flower Fruit Mountain), instead of what they usually say.
-  smallTalk: [{if:{raining:'heavy'}, monkeys:true, say:'rainTooHeavy'}, {if:{raining:true}, monkeys:true, say:'raining'}],
+  smallTalk: [{if:{raining:'heavy'}, monkeys:true, say:'rainTooHeavy', also:RAIN_TALK.heavy}, {if:{raining:true}, monkeys:true, say:'raining', also:RAIN_TALK.light}],
   // Words in the air: everyday lines, said in turn by someone with nothing new for you (js/world.js, content/chatter.js).
   chatter: ES_CHATTER,
   areaMap: {has:{knows:'地图'}, notYet:'You don’t have a map yet.', word:'地图', note:'Every place you go is drawn on your map.'},
@@ -1093,7 +1093,7 @@ const EASTERN_SEA = {
   // What's said here (drafts for the native speaker: CHINESE.md), and your monkey's line as you eat a durian you've
   // brought (its food, as in Area 2).
   lines: {
-    ...chatterLines(ES_CHATTER),   // (words in the air: content/chatter.js)
+    ...chatterLines(ES_CHATTER), ...rainLines(),   // (words in the air: content/chatter.js)
     jobBowls2: {zh:'我 要 两 个 碗 ！', en:'I want two bowls!'},
     jobBowls3: {zh:'我 要 三 个 碗 ！', en:'I want three bowls!'},
     jobBowls4: {zh:'我 要 四 个 碗 ！', en:'I want four bowls!'},
